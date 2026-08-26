@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image'; // 1. Added Image import
 import { PRODUCTS } from '@/data/products';
 import { ArrowRight, Layers } from 'lucide-react';
 
@@ -61,9 +62,23 @@ export default async function CatalogPage({
             className="group bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div>
-              <div className="w-full aspect-video bg-slate-100 rounded-xl mb-4 flex items-center justify-center border border-slate-100">
-                <Layers className="w-8 h-8 text-slate-300 group-hover:text-emerald-500 transition-colors" />
+              {/* 2. Replaced icon container with Next.js Image */}
+              <div className="relative w-full aspect-video bg-slate-100 rounded-xl mb-4 overflow-hidden border border-slate-100">
+                {product.image ? (
+                  <Image
+                    src={product.image}
+                    alt={product.title}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center">
+                    <Layers className="w-8 h-8 text-slate-300 group-hover:text-emerald-500 transition-colors" />
+                  </div>
+                )}
               </div>
+
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
                 {product.subCategory}
               </span>

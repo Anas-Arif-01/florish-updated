@@ -23,7 +23,7 @@ export const PRODUCTS: Product[] = [
     category: 'flooring',
     subCategory: 'Solid Wood Floor',
     specs: { material: 'Natural Solid Wood', origin: 'Okan' },
-    image: '/images/products/solid-wood.jpg'
+    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'solid-wood-kasai',
@@ -32,7 +32,7 @@ export const PRODUCTS: Product[] = [
     category: 'flooring',
     subCategory: 'Solid Wood Floor',
     specs: { material: 'Natural Solid Wood', origin: 'Kasai Wood' },
-    image: '/images/products/solid-wood.jpg'
+    image: 'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'solid-wood-oak',
@@ -41,7 +41,7 @@ export const PRODUCTS: Product[] = [
     category: 'flooring',
     subCategory: 'Solid Wood Floor',
     specs: { material: 'Natural Solid Wood', origin: 'Oak Wood' },
-    image: '/images/products/solid-wood.jpg'
+    image: 'https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'chinese-laminate-flooring',
@@ -54,7 +54,7 @@ export const PRODUCTS: Product[] = [
       thickness: ['8mm', '10mm', '12mm'],
       finishes: ['Matt', 'Semi Gloss', 'High Gloss', '3-Strip', 'EIR Surface', 'Square Edge', 'Herringbone']
     },
-    image: '/images/products/laminate.jpg'
+    image: 'https://images.unsplash.com/photo-1622396481328-9b1b78cdd9fd?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'german-laminate-flooring',
@@ -63,7 +63,7 @@ export const PRODUCTS: Product[] = [
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { origin: 'Germany', material: 'HDF Laminate' },
-    image: '/images/products/laminate.jpg'
+    image: 'https://images.unsplash.com/photo-1534349735944-2b3a6f7a268f?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'turkish-laminate-flooring',
@@ -72,7 +72,7 @@ export const PRODUCTS: Product[] = [
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { origin: 'Turkey', material: 'HDF Laminate' },
-    image: '/images/products/laminate.jpg'
+    image: 'https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'krono-swiss-laminate-flooring',
@@ -81,7 +81,7 @@ export const PRODUCTS: Product[] = [
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { origin: 'Switzerland', material: 'HDF High Density Laminate' },
-    image: '/images/products/laminate.jpg'
+    image: 'https://images.unsplash.com/photo-1541123437800-1bb1317badc2?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'spc-flooring-collection',
@@ -90,7 +90,7 @@ export const PRODUCTS: Product[] = [
     category: 'flooring',
     subCategory: 'SPC Flooring',
     specs: { material: 'Stone Plastic Composite', types: ['Standard Plank', 'Herringbone SPC'] },
-    image: '/images/products/spc.jpg'
+    image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'vinyl-flooring-collection',
@@ -99,7 +99,7 @@ export const PRODUCTS: Product[] = [
     category: 'flooring',
     subCategory: 'Vinyl Flooring',
     specs: { types: ['Roll Vinyl Flooring', 'Carpet Tile Flooring'] },
-    image: '/images/products/vinyl.jpg'
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'gym-decking-flooring',
@@ -108,7 +108,7 @@ export const PRODUCTS: Product[] = [
     category: 'flooring',
     subCategory: 'Specialty Flooring',
     specs: { types: ['Gym Flooring', 'Decking Flooring'] },
-    image: '/images/products/decking.jpg'
+    image: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=1200&auto=format&fit=crop'
   },
 
   // --- WALL COVERINGS & PANELS ---
@@ -122,7 +122,7 @@ export const PRODUCTS: Product[] = [
       origin: 'Chinese, Korean, Malaysian, German',
       finishes: ['Plain', 'Motive', 'Texture', 'Contemporary', 'Floral']
     },
-    image: '/images/products/wallpaper.jpg'
+    image: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'custom-wall-murals',
@@ -131,7 +131,7 @@ export const PRODUCTS: Product[] = [
     category: 'wall-coverings',
     subCategory: 'Murals',
     specs: { material: 'Custom Printed Wall Mural' },
-    image: '/images/products/mural.jpg'
+    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'architectural-wall-panels',
@@ -140,7 +140,7 @@ export const PRODUCTS: Product[] = [
     category: 'wall-coverings',
     subCategory: 'Wall Panels',
     specs: { types: ['WPC Panels', 'PS Panels', '3D Panels'] },
-    image: '/images/products/panels.jpg'
+    image: 'https://images.unsplash.com/photo-1615874959474-d609969a20ed?q=80&w=1200&auto=format&fit=crop'
   },
 
   // --- CEILINGS ---
@@ -151,7 +151,7 @@ export const PRODUCTS: Product[] = [
     category: 'ceiling',
     subCategory: 'Ceilings',
     specs: { types: ['Gypsum Ceiling', 'Dampr Ceiling', 'POP Ceiling', 'PVC Ceiling'] },
-    image: '/images/products/ceiling.jpg'
+    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop'
   },
 
   // --- WINDOW COVERINGS ---
@@ -173,7 +173,7 @@ export const PRODUCTS: Product[] = [
         'PVC Blind'
       ]
     },
-    image: '/images/products/blinds.jpg'
+    image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop'
   },
   {
     id: 'window-curtains',
@@ -182,7 +182,7 @@ export const PRODUCTS: Product[] = [
     category: 'window-coverings',
     subCategory: 'Curtains',
     specs: { material: 'Fabric & Sheer Drape' },
-    image: '/images/products/curtains.jpg'
+    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop'
   },
 
   // --- DOORS ---
@@ -193,6 +193,6 @@ export const PRODUCTS: Product[] = [
     category: 'doors',
     subCategory: 'Doors',
     specs: { types: ['PVC Folding Door', 'Solid Wooden Door', 'Aluminium Sliding Door'] },
-    image: '/images/products/doors.jpg'
+    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200&auto=format&fit=crop'
   }
 ];
