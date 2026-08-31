@@ -1,0 +1,465 @@
+'use client';
+
+import React, { useState, useEffect, useCallback } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { 
+  ChevronLeft, 
+  ChevronRight, 
+  CheckCircle2, 
+  Award, 
+  Users, 
+  Zap, 
+  Truck, 
+  ShieldCheck, 
+  ArrowUpRight,
+  Layers,
+  Sparkles,
+  Grid,
+  Eye,
+  DoorClosed,
+  Compass
+} from 'lucide-react';
+
+interface HeroSlide {
+  id: string;
+  badge: string;
+  title: string;
+  titleItalic: string;
+  description: string;
+  ctaText: string;
+  ctaLink: string;
+  image: string;
+}
+
+const ABOUT_HERO_SLIDES: HeroSlide[] = [
+  {
+    id: 'wooden-flooring',
+    badge: 'Premium Surfaces',
+    title: 'Warmth & Craftsmanship with',
+    titleItalic: 'Solid Hardwood & Laminate.',
+    description: 'Engineered oak, German HDF laminate, and rigid core SPC flooring built to last.',
+    ctaText: 'Explore Flooring Catalog',
+    ctaLink: '/catalog?category=flooring',
+    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2000&auto=format&fit=crop',
+  },
+  {
+    id: 'wall-panels',
+    badge: 'Architectural Finishes',
+    title: 'Texture & Elegance via',
+    titleItalic: 'Decorative 3D Panels.',
+    description: 'Acoustic wood slatted paneling, 3D accents, and luxury wall treatments.',
+    ctaText: 'View Wall Coverings',
+    ctaLink: '/catalog?category=wall-coverings',
+    image: 'https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=2000&auto=format&fit=crop',
+  },
+  {
+    id: 'custom-interiors',
+    badge: 'Complete Fit-Outs',
+    title: 'Complete Solutions for',
+    titleItalic: 'Residential & Commercial.',
+    description: 'Motorized roller blinds, ceiling systems, and PVC folding doors supplied and installed.',
+    ctaText: 'Request Consultation',
+    ctaLink: 'https://wa.me/923000000000',
+    image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2000&auto=format&fit=crop',
+  },
+];
+
+function AboutHero() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const nextSlide = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % ABOUT_HERO_SLIDES.length);
+  }, []);
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev - 1 + ABOUT_HERO_SLIDES.length) % ABOUT_HERO_SLIDES.length);
+  };
+
+  useEffect(() => {
+    const timer = setInterval(nextSlide, 7000);
+    return () => clearInterval(timer);
+  }, [nextSlide]);
+
+  const activeSlide = ABOUT_HERO_SLIDES[currentIndex];
+
+  return (
+    <section className="relative w-full min-h-[40vh] md:min-h-[50vh] bg-stone-950 text-stone-100 flex items-center justify-center overflow-hidden py-8 md:py-12 px-4 sm:px-6 lg:px-8">
+      {/* Background Carousel Images */}
+      {ABOUT_HERO_SLIDES.map((slide, idx) => {
+        const isActive = idx === currentIndex;
+        return (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              isActive ? 'opacity-100 z-0' : 'opacity-0 z-0 pointer-events-none'
+            }`}
+          >
+            <Image
+              src={slide.image}
+              alt={slide.title}
+              fill
+              priority={idx === 0}
+              className={`object-cover transition-transform duration-[8000ms] ease-out ${
+                isActive ? 'scale-105' : 'scale-100'
+              }`}
+            />
+            {/* Dark Aesthetic Gradients */}
+            <div className="absolute inset-0 bg-stone-950/60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-transparent to-stone-950/40" />
+            <div className="absolute inset-0 bg-gradient-to-r from-stone-950/80 via-stone-950/40 to-transparent" />
+          </div>
+        );
+      })}
+
+      {/* Hero Content */}
+      <div className="max-w-7xl mx-auto relative z-20 w-full flex flex-col justify-between h-full pt-2">
+        <div className="max-w-2xl my-auto">
+          {/* Badge */}
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-300 uppercase tracking-wider mb-2.5 bg-amber-950/70 border border-amber-800/60 px-3 py-1 rounded-full backdrop-blur-md">
+            <Compass className="w-3 h-3 text-amber-400" /> {activeSlide.badge}
+          </div>
+
+          {/* Heading */}
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-2.5 font-serif leading-tight">
+            {activeSlide.title}{' '}
+            <span className="font-normal text-amber-200/90 italic">
+              {activeSlide.titleItalic}
+            </span>
+          </h1>
+
+          {/* Short Description */}
+          <p className="text-sm sm:text-base text-stone-300 max-w-xl font-light leading-relaxed mb-5">
+            {activeSlide.description}
+          </p>
+
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href={activeSlide.ctaLink}
+              className="px-6 py-2.5 bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold rounded-lg text-xs uppercase tracking-wider transition-all shadow-md"
+            >
+              {activeSlide.ctaText}
+            </Link>
+            <a
+              href="https://wa.me/923000000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-6 py-2.5 bg-stone-900/80 hover:bg-stone-800 text-stone-200 border border-stone-700/80 font-medium rounded-lg text-xs uppercase tracking-wider backdrop-blur-md transition-colors"
+            >
+              Get Consultation
+            </a>
+          </div>
+        </div>
+
+        {/* Slide Controls */}
+        <div className="flex items-center justify-between pt-4 mt-6 border-t border-stone-800/60">
+          <div className="flex items-center gap-1.5">
+            {ABOUT_HERO_SLIDES.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentIndex(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  idx === currentIndex ? 'w-6 bg-amber-400' : 'w-2 bg-stone-700 hover:bg-stone-500'
+                }`}
+              />
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              onClick={prevSlide}
+              aria-label="Previous Slide"
+              className="p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white hover:bg-amber-600 hover:border-amber-600 transition-all backdrop-blur-md"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              onClick={nextSlide}
+              aria-label="Next Slide"
+              className="p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white hover:bg-amber-600 hover:border-amber-600 transition-all backdrop-blur-md"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default function AboutPage() {
+  const benefits = [
+    {
+      icon: Award,
+      title: 'Premium Quality',
+      description: 'Imported materials from certified manufacturers across China, Germany, Turkey, Switzerland, and Korea.',
+    },
+    {
+      icon: Zap,
+      title: 'Fast Installation',
+      description: 'Professional installation teams with years of experience ensuring timely project completion.',
+    },
+    {
+      icon: Truck,
+      title: 'Reliable Delivery',
+      description: 'Quick and dependable delivery across Karachi with careful handling and proper packaging.',
+    },
+    {
+      icon: ShieldCheck,
+      title: 'Warranty & Support',
+      description: 'Comprehensive warranty on all products with dedicated after-sales support and maintenance.',
+    },
+    {
+      icon: Users,
+      title: 'Expert Consultation',
+      description: 'Experienced professionals providing design recommendations tailored to your space.',
+    },
+    {
+      icon: CheckCircle2,
+      title: 'Custom Solutions',
+      description: 'Personalized interior solutions tailored to your specific architectural requirements and budget.',
+    },
+  ];
+
+  const values = [
+    {
+      title: 'Quality First',
+      description: 'We never compromise on quality, sourcing materials directly from trusted international manufacturers.',
+    },
+    {
+      title: 'Customer Satisfaction',
+      description: 'Your satisfaction is our priority. We provide seamless service from consultation to final handover.',
+    },
+    {
+      title: 'Design Innovation',
+      description: 'We stay updated with global design trends and continuous developments in surface technology.',
+    },
+    {
+      title: 'Uncompromised Integrity',
+      description: 'Transparent pricing, honest communication, and reliable project timelines across every build.',
+    },
+  ];
+
+  const products = [
+    { name: 'Flooring', desc: 'Solid wood, German HDF laminate, SPC rigid core, vinyl & specialty flooring', icon: Layers },
+    { name: 'Wall Coverings', desc: 'Imported wallpapers, custom murals, decorative 3D panels & acoustic walls', icon: Sparkles },
+    { name: 'Ceilings', desc: 'False ceiling systems, gypsum boards, Dampr acoustic tiles & POP finishes', icon: Grid },
+    { name: 'Window Coverings', desc: 'Motorized roller blinds, wooden blinds, zebra blinds, custom curtains & drapes', icon: Eye },
+    { name: 'Doors', desc: 'PVC folding doors, solid wooden doors, aluminum sliding doors & hardware', icon: DoorClosed },
+  ];
+
+  return (
+    <main className="min-h-screen bg-stone-50 text-stone-800 font-sans antialiased">
+      {/* Animated Hero Section */}
+      <AboutHero />
+
+      {/* Mission & Vision */}
+      <section className="py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <span className="text-xs font-medium uppercase text-amber-700 tracking-widest block mb-2">
+                Our Purpose
+              </span>
+              <h2 className="text-3xl md:text-4xl font-serif font-light text-stone-900 mb-6">
+                Our Mission & Vision
+              </h2>
+              <p className="text-stone-600 mb-4 leading-relaxed">
+                At Flourish Interiors, our mission is to provide exceptional interior surface solutions that enhance the beauty, functionality, and long-term value of residential and commercial spaces.
+              </p>
+              <p className="text-stone-600 leading-relaxed">
+                Specializing in hardwood flooring, German HDF laminate, SPC vinyl, and architectural wall paneling, we partner directly with certified global manufacturers to deliver precision craftsmanship across Karachi.
+              </p>
+            </div>
+            <div className="bg-amber-50/60 rounded-2xl p-10 border border-amber-200/80 flex items-center justify-center text-center">
+              <div>
+                <div className="w-16 h-16 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center mx-auto mb-4">
+                  <Award className="w-8 h-8 text-amber-700" />
+                </div>
+                <h3 className="font-serif text-xl text-stone-900 mb-2">Uncompromising Quality</h3>
+                <p className="text-sm text-stone-600 max-w-xs mx-auto">
+                  Hand-selected materials imported from certified international suppliers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="bg-stone-100/50 border-y border-stone-200 py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="text-xs font-medium uppercase text-amber-700 tracking-widest block mb-2">
+              The Flourish Difference
+            </span>
+            <h2 className="text-3xl md:text-4xl font-serif font-light text-stone-900 mb-3">
+              Why Choose Flourish Interiors
+            </h2>
+            <p className="text-stone-600 max-w-2xl mx-auto">
+              Trusted by hundreds of homeowners, architects, and businesses across Karachi
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {benefits.map((benefit, index) => {
+              const Icon = benefit.icon;
+              return (
+                <div
+                  key={index}
+                  className="bg-white rounded-xl p-6 border border-stone-200 hover:border-amber-400 transition-colors shadow-sm"
+                >
+                  <Icon className="w-10 h-10 text-amber-600 mb-3" />
+                  <h3 className="font-serif text-lg text-stone-900 mb-2">{benefit.title}</h3>
+                  <p className="text-sm text-stone-600 leading-relaxed">{benefit.description}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Products & Services */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="text-xs font-medium uppercase text-amber-700 tracking-widest block mb-2">
+              Comprehensive Portfolio
+            </span>
+            <h2 className="text-3xl md:text-4xl font-serif font-light text-stone-900 mb-3">
+              Our Material Range
+            </h2>
+            <p className="text-stone-600 max-w-2xl mx-auto">
+              We offer a complete suite of architectural and interior surface solutions
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {products.map((product, index) => {
+              const ProductIcon = product.icon;
+              return (
+                <div key={index} className="bg-stone-50 rounded-2xl p-6 border border-stone-200">
+                  <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center mb-4">
+                    <ProductIcon className="w-6 h-6 text-amber-700" />
+                  </div>
+                  <h3 className="font-serif text-xl text-stone-900 mb-2">{product.name}</h3>
+                  <p className="text-stone-600 text-sm leading-relaxed">{product.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link
+              href="/catalog"
+              className="inline-flex items-center gap-2 px-8 py-3 bg-stone-900 hover:bg-stone-800 text-white font-medium rounded-lg transition-colors text-sm"
+            >
+              Explore Our Catalog
+              <ArrowUpRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Core Values */}
+      <section className="bg-stone-900 text-stone-100 py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-4xl font-serif font-light text-white mb-3">
+              Our Core Values
+            </h2>
+            <p className="text-stone-300 max-w-xl mx-auto">
+              The principles that guide every project and customer interaction
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8">
+            {values.map((value, index) => (
+              <div key={index} className="flex gap-4 p-6 bg-stone-800/50 rounded-xl border border-stone-800">
+                <CheckCircle2 className="w-6 h-6 text-amber-500 flex-shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-serif text-xl text-white mb-2">{value.title}</h3>
+                  <p className="text-stone-300 text-sm leading-relaxed">{value.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Experience & Expertise */}
+      <section className="py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="bg-stone-100/70 rounded-2xl p-10 border border-stone-200 text-center flex items-center justify-center">
+              <div>
+                <div className="w-16 h-16 rounded-2xl bg-amber-100 border border-amber-300 flex items-center justify-center mx-auto mb-4">
+                  <Users className="w-8 h-8 text-amber-700" />
+                </div>
+                <h3 className="font-serif text-xl text-stone-900 mb-2">Dedicated Craftsmen</h3>
+                <p className="text-sm text-stone-600 max-w-xs mx-auto">
+                  Skilled installation crews trained for specialized wall and floor finishes.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <span className="text-xs font-medium uppercase text-amber-700 tracking-widest block mb-2">
+                Proven Track Record
+              </span>
+              <h2 className="text-3xl md:text-4xl font-serif font-light text-stone-900 mb-6">
+                Experience & Expertise
+              </h2>
+              <p className="text-stone-600 mb-6 leading-relaxed">
+                Our team brings extensive expertise in the interior design and surface material industry. We work directly with leading international brands to supply top-tier interior products.
+              </p>
+              <ul className="space-y-3">
+                {[
+                  'Direct procurement from premium international manufacturers',
+                  'Certified installation technicians for seamless finish',
+                  'Free design consultation and site assessments',
+                  'Dedicated customer support and ongoing service'
+                ].map((item, idx) => (
+                  <li key={idx} className="flex items-center gap-3 text-stone-700 text-sm">
+                    <CheckCircle2 className="w-5 h-5 text-amber-600 flex-shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact CTA */}
+      <section className="bg-gradient-to-r from-stone-900 to-stone-800 text-stone-100 py-16">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl font-serif font-light text-white mb-4">
+            Ready to Transform Your Space?
+          </h2>
+          <p className="text-stone-300 text-lg mb-8 max-w-2xl mx-auto">
+            Get in touch with our team today for a free consultation and personalized quote for your project.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="https://wa.me/923000000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center px-8 py-3 bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-lg transition-colors"
+            >
+              WhatsApp Us
+            </a>
+            <a
+              href="mailto:info@flourishinteriors.com"
+              className="inline-flex items-center justify-center px-8 py-3 border-2 border-amber-600 text-amber-400 hover:bg-amber-600 hover:text-white font-medium rounded-lg transition-colors"
+            >
+              Email Us
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

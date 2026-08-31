@@ -1,7 +1,45 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { PRODUCTS } from '@/data/products';
-import { MessageSquare, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ChevronRight, CheckCircle2 } from 'lucide-react';
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const slug = (await params).slug;
+  const product = PRODUCTS.find((p) => p.slug === slug);
+
+  if (!product) {
+    return {
+      title: 'Product Not Found | Flourish Interiors',
+      description: 'The product you are looking for is not available.',
+    };
+  }
+
+  return {
+    title: `${product.title} | Flourish Interiors`,
+    description: product.description,
+    keywords: `${product.title}, ${product.category}, ${product.subCategory}, interior design`,
+    openGraph: {
+      title: product.title,
+      description: product.description,
+      type: 'website',
+      url: `https://flourishinteriors.com/catalog/${product.slug}`,
+      images: [
+        {
+          url: product.image,
+          width: 1200,
+          height: 630,
+          alt: product.title,
+        },
+      ],
+    },
+  };
+}
 
 export async function generateStaticParams() {
   return PRODUCTS.map((product) => ({
@@ -9,98 +47,226 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function ProductDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const resolvedParams = await params;
-  const product = PRODUCTS.find((p) => p.slug === resolvedParams.slug);
+export default async function ProductPage({ params }: Props) {
+  const slug = (await params).slug;
+  const product = PRODUCTS.find((p) => p.slug === slug);
 
   if (!product) {
     notFound();
   }
 
-  const whatsappMsg = `Hi Flourish Interiors, I am interested in *${product.title}* (${product.subCategory}). Could you please share detailed pricing and samples?`;
-  const whatsappUrl = `https://wa.me/923000000000?text=${encodeURIComponent(whatsappMsg)}`;
+  const relatedProducts = PRODUCTS.filter(
+    (p) => p.category === product.category && p.id !== product.id
+  ).slice(0, 3);
+
+  const categoryLabel = {
+    flooring: 'Flooring',
+    'wall-coverings': 'Wall Coverings',
+    ceiling: 'Ceilings',
+    'window-coverings': 'Window Coverings',
+    doors: 'Doors',
+  }[product.category];
 
   return (
-    <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <Link
-        href="/catalog"
-        className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-emerald-600 mb-6 transition-colors"
-      >
-        <ArrowLeft className="w-4 h-4 mr-1" /> Back to Catalog
-      </Link>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-10 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <div className="relative aspect-square rounded-xl bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center">
-          <span className="text-slate-400 text-sm font-medium">Sample Preview</span>
+    <main className="bg-white">
+      {/* Breadcrumb */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+        <div className="flex items-center gap-2 text-sm">
+          <Link href="/" className="text-emerald-600 hover:text-emerald-700 font-medium">Home</Link>
+          <ChevronRight className="w-4 h-4 text-slate-400" />
+          <Link href="/catalog" className="text-emerald-600 hover:text-emerald-700 font-medium">Catalog</Link>
+          <ChevronRight className="w-4 h-4 text-slate-400" />
+          <Link href={`/catalog?category=${product.category}`} className="text-emerald-600 hover:text-emerald-700 font-medium">{categoryLabel}</Link>
+          <ChevronRight className="w-4 h-4 text-slate-400" />
+          <span className="text-slate-600 font-medium">{product.title}</span>
         </div>
+      </div>
 
-        <div className="flex flex-col justify-between">
-          <div>
-            <span className="inline-block text-xs uppercase font-bold tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full mb-3">
-              {product.subCategory}
-            </span>
-            <h1 className="text-3xl font-extrabold text-slate-900 mb-4">{product.title}</h1>
-
-            <div className="bg-slate-50 rounded-xl p-5 border border-slate-200/60 mb-6">
-              <h2 className="text-sm font-bold text-slate-800 mb-3 uppercase tracking-wide">
-                Product Specifications
-              </h2>
-              <ul className="space-y-2 text-xs text-slate-700">
-                {product.specs.origin && (
-                  <li className="flex items-center">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 mr-2 flex-shrink-0" />
-                    <span><strong>Origin:</strong> {product.specs.origin}</span>
-                  </li>
-                )}
-                {product.specs.material && (
-                  <li className="flex items-center">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 mr-2 flex-shrink-0" />
-                    <span><strong>Material:</strong> {product.specs.material}</span>
-                  </li>
-                )}
-                {product.specs.thickness && (
-                  <li className="flex items-start">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 mr-2 mt-0.5 flex-shrink-0" />
-                    <span><strong>Thickness Options:</strong> {product.specs.thickness.join(', ')}</span>
-                  </li>
-                )}
-                {product.specs.finishes && (
-                  <li className="flex items-start">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 mr-2 mt-0.5 flex-shrink-0" />
-                    <span><strong>Available Finishes:</strong> {product.specs.finishes.join(', ')}</span>
-                  </li>
-                )}
-                {product.specs.types && (
-                  <li className="flex items-start">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-500 mr-2 mt-0.5 flex-shrink-0" />
-                    <span><strong>Sub-Types / Styles:</strong> {product.specs.types.join(', ')}</span>
-                  </li>
-                )}
-              </ul>
+      {/* Product Details */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+        <div className="grid md:grid-cols-2 gap-8 lg:gap-12 mb-12">
+          {/* Image Section */}
+          <div className="flex flex-col gap-4">
+            <div className="relative w-full aspect-square bg-slate-100 rounded-2xl overflow-hidden border border-slate-200">
+              <Image
+                src={product.image}
+                alt={product.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover"
+                priority
+              />
             </div>
           </div>
 
-          <div className="space-y-3">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 px-6 rounded-xl text-sm transition-all shadow-sm"
-            >
-              <MessageSquare className="w-4 h-4" /> Get Quotation on WhatsApp
-            </a>
-            <Link
-              href="/quote"
-              className="w-full block text-center bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-3 px-6 rounded-xl text-sm transition-colors"
-            >
-              Calculate Estimated Area Coverage
-            </Link>
+          {/* Details Section */}
+          <div className="flex flex-col gap-6">
+            {/* Category Badge */}
+            <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded w-fit">
+              {product.subCategory}
+            </span>
+
+            {/* Title */}
+            <h1 className="text-4xl font-bold text-slate-900">{product.title}</h1>
+
+            {/* Description */}
+            <p className="text-lg text-slate-600 leading-relaxed">{product.description}</p>
+
+            {/* Price */}
+            <div className="bg-emerald-50 border-2 border-emerald-200 rounded-lg p-4">
+              <p className="text-sm text-slate-600 mb-1">Starting Price</p>
+              <p className="text-2xl font-bold text-emerald-600">{product.priceRange}</p>
+            </div>
+
+            {/* Specifications */}
+            {Object.keys(product.specs).filter(key => product.specs[key as keyof typeof product.specs]).length > 0 && (
+              <div className="space-y-4">
+                <h2 className="text-xl font-bold text-slate-900">Specifications</h2>
+                <div className="bg-slate-50 rounded-lg p-6 space-y-4 border border-slate-200">
+                  {product.specs.origin && (
+                    <div>
+                      <p className="text-sm font-semibold text-slate-700 mb-1">Origin</p>
+                      <p className="text-slate-600">{product.specs.origin}</p>
+                    </div>
+                  )}
+                  {product.specs.material && (
+                    <div>
+                      <p className="text-sm font-semibold text-slate-700 mb-1">Material</p>
+                      <p className="text-slate-600">{product.specs.material}</p>
+                    </div>
+                  )}
+                  {product.specs.thickness && product.specs.thickness.length > 0 && (
+                    <div>
+                      <p className="text-sm font-semibold text-slate-700 mb-2">Available Thickness</p>
+                      <div className="flex flex-wrap gap-2">
+                        {product.specs.thickness.map((t, idx) => (
+                          <span key={idx} className="px-3 py-1 bg-white border border-slate-200 rounded text-sm text-slate-600">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {product.specs.finishes && product.specs.finishes.length > 0 && (
+                    <div>
+                      <p className="text-sm font-semibold text-slate-700 mb-2">Available Finishes</p>
+                      <div className="flex flex-wrap gap-2">
+                        {product.specs.finishes.map((f, idx) => (
+                          <span key={idx} className="px-3 py-1 bg-white border border-slate-200 rounded text-sm text-slate-600">
+                            {f}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {product.specs.types && product.specs.types.length > 0 && (
+                    <div>
+                      <p className="text-sm font-semibold text-slate-700 mb-2">Available Types</p>
+                      <div className="flex flex-wrap gap-2">
+                        {product.specs.types.map((t, idx) => (
+                          <span key={idx} className="px-3 py-1 bg-white border border-slate-200 rounded text-sm text-slate-600">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {product.specs.warranty && (
+                    <div>
+                      <p className="text-sm font-semibold text-slate-700 mb-1">Warranty</p>
+                      <p className="text-slate-600">{product.specs.warranty}</p>
+                    </div>
+                  )}
+                  {product.specs.installation && (
+                    <div>
+                      <p className="text-sm font-semibold text-slate-700 mb-1">Installation</p>
+                      <p className="text-slate-600">{product.specs.installation}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Features */}
+            {product.features.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="text-xl font-bold text-slate-900">Key Features</h2>
+                <ul className="space-y-2">
+                  {product.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-slate-700">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Applications */}
+            {product.applications.length > 0 && (
+              <div className="space-y-4">
+                <h2 className="text-xl font-bold text-slate-900">Applications</h2>
+                <div className="flex flex-wrap gap-2">
+                  {product.applications.map((app, idx) => (
+                    <span key={idx} className="px-3 py-1.5 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200">
+                      {app}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t border-slate-200">
+              <a
+                href={`https://wa.me/923000000000?text=Hi Flourish Interiors, I am interested in ${product.title}. Could you please share detailed pricing and samples?`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition-colors text-center"
+              >
+                Request Quote on WhatsApp
+              </a>
+              <Link
+                href="/quote"
+                className="flex-1 px-6 py-3 border-2 border-emerald-600 text-emerald-600 font-semibold rounded-lg hover:bg-emerald-50 transition-colors text-center"
+              >
+                Calculate Coverage
+              </Link>
+            </div>
           </div>
         </div>
+
+        {/* Related Products */}
+        {relatedProducts.length > 0 && (
+          <div className="pt-12 border-t border-slate-200">
+            <h2 className="text-3xl font-bold text-slate-900 mb-8">Related Products</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {relatedProducts.map((relatedProduct) => (
+                <Link
+                  key={relatedProduct.id}
+                  href={`/catalog/${relatedProduct.slug}`}
+                  className="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-all"
+                >
+                  <div className="relative w-full aspect-video bg-slate-100 overflow-hidden">
+                    <Image
+                      src={relatedProduct.image}
+                      alt={relatedProduct.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-bold text-slate-900 group-hover:text-emerald-600 transition-colors line-clamp-2">
+                      {relatedProduct.title}
+                    </h3>
+                    <p className="text-sm text-emerald-600 font-semibold mt-2">{relatedProduct.priceRange}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </main>
   );
