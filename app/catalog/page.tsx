@@ -120,11 +120,8 @@ export default async function CatalogPage({
                   </p>
                 </div>
 
-                {/* Price & CTA */}
+                {/* Details CTA */}
                 <div className="pt-3 border-t border-stone-100 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-1 rounded">
-                    {product.priceRange}
-                  </span>
                   <span className="text-xs font-semibold text-stone-700">View Details →</span>
                 </div>
               </div>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { BriefcaseBusiness, Camera, Globe2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -28,37 +28,37 @@ export default function Footer() {
                 href="https://facebook.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors text-xs font-bold"
+                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors"
                 aria-label="Facebook"
               >
-                f
+                <Globe2 className="w-4 h-4" />
               </a>
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors text-xs font-bold"
+                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors"
                 aria-label="Instagram"
               >
-                📷
+                <Camera className="w-4 h-4" />
               </a>
               <a
                 href="https://linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors text-xs font-bold"
+                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors"
                 aria-label="LinkedIn"
               >
-                in
+                <BriefcaseBusiness className="w-4 h-4" />
               </a>
               <a
                 href="https://whatsapp.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors text-xs font-bold"
+                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors"
                 aria-label="WhatsApp"
               >
-                💬
+                <MessageCircle className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -112,18 +112,25 @@ export default function Footer() {
             <h3 className="font-bold text-slate-100 mb-4">Contact Us</h3>
             <div className="space-y-4">
               <a
-                href="tel:+923000000000"
+                href="tel:+923299906666"
                 className="flex items-start gap-3 text-sm text-slate-400 hover:text-emerald-500 transition-colors group"
               >
                 <Phone className="w-4 h-4 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                <span>+92 300 0000 000</span>
+                <span>03299906666</span>
               </a>
               <a
-                href="mailto:info@flourishinteriors.com"
+                href="tel:+923364666696"
+                className="flex items-start gap-3 text-sm text-slate-400 hover:text-emerald-500 transition-colors group"
+              >
+                <Phone className="w-4 h-4 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform" />
+                <span>03364666696</span>
+              </a>
+              <a
+                href="mailto:Flourish.interiors.pk@gmail.com"
                 className="flex items-start gap-3 text-sm text-slate-400 hover:text-emerald-500 transition-colors group"
               >
                 <Mail className="w-4 h-4 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform" />
-                <span>info@flourishinteriors.com</span>
+                <span>Flourish.interiors.pk@gmail.com</span>
               </a>
               <div className="flex items-start gap-3 text-sm text-slate-400">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />

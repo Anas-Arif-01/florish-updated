@@ -60,7 +60,7 @@ const ABOUT_HERO_SLIDES: HeroSlide[] = [
     titleItalic: 'Residential & Commercial.',
     description: 'Motorized roller blinds, ceiling systems, and PVC folding doors supplied and installed.',
     ctaText: 'Request Consultation',
-    ctaLink: 'https://wa.me/923000000000',
+    ctaLink: 'https://wa.me/923299906666',
     image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2000&auto=format&fit=crop',
   },
 ];
@@ -142,7 +142,7 @@ function AboutHero() {
               {activeSlide.ctaText}
             </Link>
             <a
-              href="https://wa.me/923000000000"
+              href="https://wa.me/923299906666"
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-2.5 bg-stone-900/80 hover:bg-stone-800 text-stone-200 border border-stone-700/80 font-medium rounded-lg text-xs uppercase tracking-wider backdrop-blur-md transition-colors"
@@ -238,7 +238,7 @@ export default function AboutPage() {
     },
     {
       title: 'Uncompromised Integrity',
-      description: 'Transparent pricing, honest communication, and reliable project timelines across every build.',
+      description: 'Clear communication and reliable project timelines across every build.',
     },
   ];
 
@@ -444,7 +444,7 @@ export default function AboutPage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://wa.me/923000000000"
+              href="https://wa.me/923299906666"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-8 py-3 bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-lg transition-colors"
@@ -452,7 +452,7 @@ export default function AboutPage() {
               WhatsApp Us
             </a>
             <a
-              href="mailto:info@flourishinteriors.com"
+              href="mailto:Flourish.interiors.pk@gmail.com"
               className="inline-flex items-center justify-center px-8 py-3 border-2 border-amber-600 text-amber-400 hover:bg-amber-600 hover:text-white font-medium rounded-lg transition-colors"
             >
               Email Us
