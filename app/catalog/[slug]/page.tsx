@@ -97,6 +97,21 @@ export default async function ProductPage({ params }: Props) {
                 priority
               />
             </div>
+            {product.gallery && product.gallery.length > 1 && (
+              <div className="grid grid-cols-4 gap-2">
+                {product.gallery.map((image, index) => (
+                  <div key={image} className="relative aspect-square bg-slate-100 rounded-lg overflow-hidden border border-slate-200">
+                    <Image
+                      src={image}
+                      alt={`${product.title} view ${index + 1}`}
+                      fill
+                      sizes="(max-width: 768px) 25vw, 12vw"
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Details Section */}
@@ -111,12 +126,6 @@ export default async function ProductPage({ params }: Props) {
 
             {/* Description */}
             <p className="text-lg text-slate-600 leading-relaxed">{product.description}</p>
-
-            {/* Price */}
-            <div className="bg-emerald-50 border-2 border-emerald-200 rounded-lg p-4">
-              <p className="text-sm text-slate-600 mb-1">Starting Price</p>
-              <p className="text-2xl font-bold text-emerald-600">{product.priceRange}</p>
-            </div>
 
             {/* Specifications */}
             {Object.keys(product.specs).filter(key => product.specs[key as keyof typeof product.specs]).length > 0 && (
@@ -219,7 +228,7 @@ export default async function ProductPage({ params }: Props) {
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 pt-4 border-t border-slate-200">
               <a
-                href={`https://wa.me/923000000000?text=Hi Flourish Interiors, I am interested in ${product.title}. Could you please share detailed pricing and samples?`}
+                href={`https://wa.me/923299906666?text=Hi Flourish Interiors, I am interested in ${product.title}. Could you please share product details and samples?`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex-1 px-6 py-3 bg-emerald-600 text-white font-semibold rounded-lg hover:bg-emerald-700 transition-colors text-center"
@@ -260,7 +269,6 @@ export default async function ProductPage({ params }: Props) {
                     <h3 className="font-bold text-slate-900 group-hover:text-emerald-600 transition-colors line-clamp-2">
                       {relatedProduct.title}
                     </h3>
-                    <p className="text-sm text-emerald-600 font-semibold mt-2">{relatedProduct.priceRange}</p>
                   </div>
                 </Link>
               ))}

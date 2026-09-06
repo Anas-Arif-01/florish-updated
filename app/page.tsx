@@ -67,6 +67,7 @@ export default function HomePage() {
   const filteredProducts = activeCategory === 'all'
     ? PRODUCTS
     : PRODUCTS.filter(p => p.category === activeCategory);
+  const featuredProducts = filteredProducts.slice(0, 8);
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-800 font-sans antialiased">
@@ -212,7 +213,7 @@ export default function HomePage() {
 
           {/* Product Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-10">
-            {filteredProducts.map((product) => (
+            {featuredProducts.map((product) => (
               <Link
                 key={product.id}
                 href={`/catalog/${product.slug}`}
@@ -229,11 +230,6 @@ export default function HomePage() {
                   <div className="absolute top-3 left-3">
                     <span className="bg-white/95 backdrop-blur-sm text-stone-800 text-[10px] uppercase font-semibold px-3 py-1 rounded-md border border-stone-200 shadow-sm">
                       {product.subCategory}
-                    </span>
-                  </div>
-                  <div className="absolute top-3 right-3">
-                    <span className="bg-amber-600/90 text-white text-[10px] uppercase font-semibold px-2.5 py-1 rounded-md">
-                      {product.priceRange.split('-')[0].trim()}
                     </span>
                   </div>
                 </div>
@@ -322,7 +318,7 @@ export default function HomePage() {
               </div>
               <h3 className="font-serif text-lg text-white mb-2">Quotation</h3>
               <p className="text-stone-300 text-sm">
-                Receive detailed quotation with pricing, timeline, and warranty information
+                Receive a detailed quotation with timeline and warranty information
               </p>
             </div>
 
@@ -408,7 +404,7 @@ export default function HomePage() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
-              href="https://wa.me/923000000000"
+              href="https://wa.me/923299906666"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center px-8 py-3 bg-amber-600 hover:bg-amber-700 text-white font-medium rounded-lg transition-colors"

@@ -3,7 +3,7 @@
 import { MessageCircle } from 'lucide-react';
 
 export default function WhatsAppButton() {
-  const whatsappUrl = `https://wa.me/923000000000?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/923299906666?text=${encodeURIComponent(
     'Hi Flourish Interiors! I would like to inquire about your product catalog and services.'
   )}`;
 

@@ -22,7 +22,7 @@ export default function Navbar() {
             <Info className="w-4 h-4" /> About
           </Link>
           <a
-            href="https://wa.me/923000000000"
+            href="https://wa.me/923299906666"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-amber-50 text-amber-700 hover:bg-amber-100 rounded-lg text-xs font-semibold transition-colors"

@@ -11,8 +11,8 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
-  const whatsappMsg = `Hi Flourish Interiors, I am interested in *${product.title}* (${product.subCategory}). Could you please share detailed pricing and sample availability?`;
-  const whatsappUrl = `https://wa.me/923000000000?text=${encodeURIComponent(whatsappMsg)}`;
+  const whatsappMsg = `Hi Flourish Interiors, I am interested in *${product.title}* (${product.subCategory}). Could you please share product details and sample availability?`;
+  const whatsappUrl = `https://wa.me/923299906666?text=${encodeURIComponent(whatsappMsg)}`;
 
   return (
     <div className="group bg-[#161C22] border border-slate-800 rounded-2xl overflow-hidden shadow-xl hover:border-amber-400/40 transition-all duration-300 flex flex-col justify-between">
