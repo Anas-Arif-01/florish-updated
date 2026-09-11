@@ -71,9 +71,34 @@ const LOCAL_IMAGES = {
     'Turkish wooden flooring (2).jpeg',
     'Turkish wooden flooring (3).jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
-  wallCoverings: Array.from({ length: 15 }, (_, index) =>
-    `/images/products/wall-coverings/Wall coverings${index === 0 ? '' : ` (${index + 1})`}.jpeg`
-  ),
+  wallCoverings: [
+    
+    '/images/products/wall-coverings/Wall coverings.jpeg',
+    '/images/products/wall-coverings/Wall coverings (2).jpeg',
+    '/images/products/wall-coverings/Wall coverings (3).jpeg',
+    '/images/products/wall-coverings/Wall coverings (4).jpeg',
+    '/images/products/wall-coverings/Wall coverings (5).jpeg',
+    '/images/products/wall-coverings/Wall coverings (6).jpeg',
+    '/images/products/wall-coverings/Wall coverings (7).jpeg',
+    '/images/products/wall-coverings/Wall coverings (8).jpeg',
+    '/images/products/wall-coverings/Wall coverings (9).jpeg',
+    '/images/products/wall-coverings/Wall coverings (10).jpeg',
+    '/images/products/wall-coverings/Wall coverings (11).jpeg',
+    '/images/products/wall-coverings/Wall coverings (12).jpeg',
+    '/images/products/wall-coverings/Wall coverings (13).jpeg',
+    '/images/products/wall-coverings/Wall coverings (14).jpeg',
+    '/images/products/wall-coverings/Wall coverings (15).jpeg',
+    '/images/products/wall-coverings/Wall coverings(17).jpeg',
+    '/images/products/wall-coverings/Wall coverings(18).jpeg',
+    '/images/products/wall-coverings/Wall coverings(19).jpeg',
+    '/images/products/wall-coverings/Wall coverings(20).jpeg',
+    '/images/products/wall-coverings/Wall coverings(21).jpeg',
+    '/images/products/wall-coverings/Wall coverings(22).jpeg',
+    '/images/products/wall-coverings/Wall coverings(23).jpeg',
+    '/images/products/wall-coverings/Wall coverings(24).jpeg',
+    '/images/products/wall-coverings/Wall coverings(25).jpeg',
+    '/images/products/wall-coverings/Wall coverings(26).jpeg',
+  ],
   curtains: Array.from({ length: 4 }, (_, index) =>
     `/images/products/window-coverings/Curtains${index === 0 ? '' : ` (${index + 1})`}.jpeg`
   ),
