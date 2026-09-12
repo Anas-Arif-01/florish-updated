@@ -12,11 +12,15 @@ export default function Footer() {
           {/* Brand Section */}
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center font-bold text-base">
-                F
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm flex items-center justify-center ring-1 ring-amber-200">
+                <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" aria-hidden="true">
+                  <path d="M3 11.5L12 4l9 7.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M5.5 10.5V19h13v-8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M10.5 19v-6h3v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
               </div>
               <span className="font-extrabold text-slate-100 text-lg">
-                Flourish <span className="text-emerald-500">Interiors</span>
+                Flourish <span className="text-amber-400">Interiors</span>
               </span>
             </Link>
             <p className="text-sm text-slate-400 mb-4">
@@ -25,37 +29,37 @@ export default function Footer() {
             {/* Social Links */}
             <div className="flex gap-3">
               <a
-                href="https://facebook.com"
+                href="https://www.facebook.com/share/1EVHaAm5ZZ/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-slate-800 text-slate-200 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm"
                 aria-label="Facebook"
               >
                 <Globe2 className="w-4 h-4" />
               </a>
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/flourishinteriorsandkitchen?utm_source=qr&stkn=Y3RwdTlzb2Jrc3Ji"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-slate-800 text-slate-200 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm"
                 aria-label="Instagram"
               >
                 <Camera className="w-4 h-4" />
               </a>
               <a
-                href="https://linkedin.com"
+                href="https://www.linkedin.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-slate-800 text-slate-200 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm"
                 aria-label="LinkedIn"
               >
                 <BriefcaseBusiness className="w-4 h-4" />
               </a>
               <a
-                href="https://whatsapp.com"
+                href="https://wa.me/923299906666"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-emerald-600 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-slate-800 text-slate-200 hover:bg-emerald-600 hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm"
                 aria-label="WhatsApp"
               >
                 <MessageCircle className="w-4 h-4" />
@@ -135,8 +139,9 @@ export default function Footer() {
               <div className="flex items-start gap-3 text-sm text-slate-400">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
                 <span>
-                  Karachi, Pakistan<br />
-                  <span className="text-xs text-stone-500">Premium Interior Solutions</span>
+                  Grand Trunk (G.T.) Road, Zone 5,<br />
+                  Federal Capital Islamabad, Pakistan<br />
+                  <span className="text-xs text-stone-500">Serving clients all over Pakistan</span>
                 </span>
               </div>
             </div>

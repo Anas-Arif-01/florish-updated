@@ -235,12 +235,6 @@ export default async function ProductPage({ params }: Props) {
               >
                 Request Quote on WhatsApp
               </a>
-              <Link
-                href="/quote"
-                className="flex-1 px-6 py-3 border-2 border-emerald-600 text-emerald-600 font-semibold rounded-lg hover:bg-emerald-50 transition-colors text-center"
-              >
-                Calculate Coverage
-              </Link>
             </div>
           </div>
         </div>

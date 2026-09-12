@@ -11,6 +11,7 @@ export interface Product {
     finishes?: string[];
     material?: string;
     types?: string[];
+    finish?: string;
     warranty?: string;
     installation?: string;
   };
@@ -41,12 +42,12 @@ const LOCAL_IMAGES = {
     'Chiness square edge economy series (8).jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
   decking: [
-    'Decking flooring..jpeg',
-    'Decking flooring. (2).jpeg',
-    'Decking flooring. (3).jpeg',
-    'Decking flooring. (4).jpeg',
-    'Decking flooring. (5).jpeg',
-    'Decking flooring. (6).jpeg',
+    'decking-flooring-1.jpeg',
+    'decking-flooring-2.jpeg',
+    'decking-flooring-3.jpeg',
+    'decking-flooring-4.jpeg',
+    'decking-flooring-5.jpeg',
+    'decking-flooring-6.jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
   eirLaminate: [
     'EIR surface Laminate HDF 8”x 48” v grove.jpeg',
@@ -62,54 +63,75 @@ const LOCAL_IMAGES = {
     'EIR surface Laminate HDF 8”x 48” v grove (11).jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
   turkishFloor: [
-    'Turkish wooden floor.jpeg',
-    'Turkish wooden floor (2).jpeg',
-    'Turkish wooden floor (3).jpeg',
+    'turkish-wooden-floor-1.jpeg',
+    'turkish-wooden-floor-2.jpeg',
+    'turkish-wooden-floor-3.jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
   turkishWoodenFlooring: [
-    'Turkish wooden flooring.jpeg',
-    'Turkish wooden flooring (2).jpeg',
-    'Turkish wooden flooring (3).jpeg',
+    'turkish-wooden-flooring-1.jpeg',
+    'turkish-wooden-flooring-2.jpeg',
+    'turkish-wooden-flooring-3.jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
   wallCoverings: [
-    
-    '/images/products/wall-coverings/Wall coverings.jpeg',
-    '/images/products/wall-coverings/Wall coverings (2).jpeg',
-    '/images/products/wall-coverings/Wall coverings (3).jpeg',
-    '/images/products/wall-coverings/Wall coverings (4).jpeg',
-    '/images/products/wall-coverings/Wall coverings (5).jpeg',
-    '/images/products/wall-coverings/Wall coverings (6).jpeg',
-    '/images/products/wall-coverings/Wall coverings (7).jpeg',
-    '/images/products/wall-coverings/Wall coverings (8).jpeg',
-    '/images/products/wall-coverings/Wall coverings (9).jpeg',
-    '/images/products/wall-coverings/Wall coverings (10).jpeg',
-    '/images/products/wall-coverings/Wall coverings (11).jpeg',
-    '/images/products/wall-coverings/Wall coverings (12).jpeg',
-    '/images/products/wall-coverings/Wall coverings (13).jpeg',
-    '/images/products/wall-coverings/Wall coverings (14).jpeg',
-    '/images/products/wall-coverings/Wall coverings (15).jpeg',
-    '/images/products/wall-coverings/Wall coverings(17).jpeg',
-    '/images/products/wall-coverings/Wall coverings(18).jpeg',
-    '/images/products/wall-coverings/Wall coverings(19).jpeg',
-    '/images/products/wall-coverings/Wall coverings(20).jpeg',
-    '/images/products/wall-coverings/Wall coverings(21).jpeg',
-    '/images/products/wall-coverings/Wall coverings(22).jpeg',
-    '/images/products/wall-coverings/Wall coverings(23).jpeg',
-    '/images/products/wall-coverings/Wall coverings(24).jpeg',
-    '/images/products/wall-coverings/Wall coverings(25).jpeg',
-    '/images/products/wall-coverings/Wall coverings(26).jpeg',
+    '/images/products/wall-coverings/wall-covering-1.jpeg',
+    '/images/products/wall-coverings/wall-covering-2.jpeg',
+    '/images/products/wall-coverings/wall-covering-3.jpeg',
+    '/images/products/wall-coverings/wall-covering-4.jpeg',
+    '/images/products/wall-coverings/wall-covering-5.jpeg',
+    '/images/products/wall-coverings/wall-covering-6.jpeg',
+    '/images/products/wall-coverings/wall-covering-7.jpeg',
+    '/images/products/wall-coverings/wall-covering-8.jpeg',
+    '/images/products/wall-coverings/wall-covering-9.jpeg',
+    '/images/products/wall-coverings/wall-covering-10.jpeg',
+    '/images/products/wall-coverings/wall-covering-11.jpeg',
+    '/images/products/wall-coverings/wall-covering-12.jpeg',
+    '/images/products/wall-coverings/wall-covering-13.jpeg',
+    '/images/products/wall-coverings/wall-covering-14.jpeg',
+    '/images/products/wall-coverings/wall-covering-15.jpeg',
+    '/images/products/wall-coverings/wall-covering-17.jpeg',
+    '/images/products/wall-coverings/wall-covering-18.jpeg',
+    '/images/products/wall-coverings/wall-covering-19.jpeg',
+    '/images/products/wall-coverings/wall-covering-20.jpeg',
+    '/images/products/wall-coverings/wall-covering-21.jpeg',
+    '/images/products/wall-coverings/wall-covering-22.jpeg',
+    '/images/products/wall-coverings/wall-covering-23.jpeg',
+    '/images/products/wall-coverings/wall-covering-24.jpeg',
+    '/images/products/wall-coverings/wall-covering-25.jpeg',
+    '/images/products/wall-coverings/wall-covering-26.jpeg',
   ],
-  curtains: Array.from({ length: 4 }, (_, index) =>
-    `/images/products/window-coverings/Curtains${index === 0 ? '' : ` (${index + 1})`}.jpeg`
-  ),
+  wallPanels: [
+    '/images/products/wall-coverings/ivory-panel-1.jpeg',
+    '/images/products/wall-coverings/ivory-panel-2.jpeg',
+    '/images/products/wall-coverings/ivory-panel-3.jpeg',
+    '/images/products/wall-coverings/beige-panel-1.jpeg',
+    '/images/products/wall-coverings/charcoal-panel-1.jpeg',
+    '/images/products/wall-coverings/charcoal-panel-2.jpeg',
+    '/images/products/wall-coverings/stone-panel-1.jpeg',
+    '/images/products/wall-coverings/stone-panel-2.jpeg',
+    '/images/products/wall-coverings/walnut-panel-1.jpeg',
+    '/images/products/wall-coverings/white-panel-1.jpeg',
+    '/images/products/wall-coverings/white-panel-2.jpeg',
+    '/images/products/wall-coverings/wood-panel-1.jpeg',
+    '/images/products/wall-coverings/wood-panel-2.jpeg',
+    '/images/products/wall-coverings/wood-panel-3.jpeg',
+    '/images/products/wall-coverings/wood-panel-4.jpeg',
+    '/images/products/wall-coverings/taupe-panel-1.jpeg',
+    '/images/products/wall-coverings/taupe-panel-2.jpeg',
+  ],
+  curtains: [
+    '/images/products/window-coverings/curtains-1.jpeg',
+    '/images/products/window-coverings/curtains-2.jpeg',
+    '/images/products/window-coverings/curtains-3.jpeg',
+    '/images/products/window-coverings/curtains-4.jpeg',
+  ],
   windowCoverings: [
-    '/images/products/window-coverings/Window coverings.jpeg',
-    '/images/products/window-coverings/Window coverings (2).jpeg',
-    '/images/products/window-coverings/window-coverings.jpeg',
+    '/images/products/window-coverings/window-coverings-1.jpeg',
+    '/images/products/window-coverings/window-coverings-2.jpeg',
+    '/images/products/window-coverings/window-coverings-3.jpeg',
   ],
   doors: [
-    '/images/products/window-coverings/Door.jpeg',
-    '/images/products/window-coverings/Door (2).jpeg',
+    '/images/products/window-coverings/door-1.jpeg',
+    '/images/products/window-coverings/door-2.jpeg',
   ],
 };
 
@@ -271,7 +293,7 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['100% Natural Wood', 'High Durability', 'Elegant Finish', 'Water Resistant Coating'],
     applications: ['Living Rooms', 'Bedrooms', 'Offices', 'Commercial Spaces'],
-    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop'
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4o5c_Q2KTz8Qp5piQO6PFwNel3yHuHs6J8GBnoyP_UQ&s=10'
   },
   {
     id: 'solid-wood-kasai',
@@ -288,7 +310,7 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Premium Quality', 'Rich Natural Color', 'Excellent Grain Pattern', 'Scratch Resistant'],
     applications: ['Luxury Homes', 'Villas', 'High-End Offices', 'Hotels'],
-    image: 'https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?q=80&w=1200&auto=format&fit=crop'
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPQWzgslmCW-If8h_kxhPAm2nKj3TSkRG-fUcGve3Ksw&s=10'
   },
   {
     id: 'solid-wood-oak',
@@ -305,7 +327,7 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Time-Tested Quality', 'Natural Beauty', 'High Hardness', 'Versatile Design'],
     applications: ['Residential Spaces', 'Traditional Homes', 'Libraries', 'Study Rooms'],
-    image: 'https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?q=80&w=1200&auto=format&fit=crop'
+    image: 'https://www.floorsdirectltd.co.uk/media/catalog/product/cache/7970fcf057957355aad0d8b359bae463/image/6681d8a/natural-oak-brushed-and-oiled-90mm-18mm-solid-wood-flooring.jpg'
   },
   {
     id: 'chinese-laminate-flooring',
@@ -340,7 +362,7 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['German Engineering', 'High Durability', 'Authentic Look', 'Eco-Friendly'],
     applications: ['Premium Homes', 'Office Buildings', 'Retail Spaces', 'Restaurants'],
-    image: 'https://images.unsplash.com/photo-1534349735944-2b3a6f7a268f?q=80&w=1200&auto=format&fit=crop'
+    image: 'https://ebonywoods.pk/wp-content/uploads/2025/02/Italian-Walnut-542076-1-433x516.jpg'
   },
   {
     id: 'turkish-laminate-flooring',
@@ -408,6 +430,23 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Soft Underfoot', 'Sound Dampening', 'Comfortable', 'Budget-Friendly'],
     applications: ['Bedrooms', 'Living Rooms', 'Offices', 'Schools', 'Healthcare Facilities'],
     image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop'
+  },
+  {
+    id: 'grass-carpet',
+    slug: 'grass-carpet',
+    title: 'Grass Carpet',
+    description: 'Natural-looking grass carpet designed to create lush, modern outdoor and indoor green spaces with a soft texture, visual warmth, and easy maintenance.',
+    category: 'flooring',
+    subCategory: 'Grass Carpet',
+    specs: {
+      material: 'Synthetic Grass Carpet',
+      finish: 'Natural Green Finish',
+      warranty: '2-3 Years',
+      installation: 'Professional Installation Available'
+    },
+    features: ['Natural Green Look', 'Soft and Comfortable Surface', 'Weather Resistant', 'Low Maintenance'],
+    applications: ['Balconies', 'Terraces', 'Garden Areas', 'Indoor Accent Spaces', 'Commercial Lounge Areas'],
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8cjmXorXp9N92Zyq1R89TJEJWqOuwiNYdUc7mxHWuWoxOwKWLL4vEoyM&s=10'
   },
   {
     id: 'gym-decking-flooring',
@@ -584,7 +623,8 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['3D Design', 'Sound Insulation', 'Weather Resistant', 'Modern Aesthetic'],
     applications: ['Accent Walls', 'Office Reception', 'Commercial Interiors', 'Modern Homes', 'Restaurants'],
-    image: 'https://images.unsplash.com/photo-1615874959474-d609969a20ed?q=80&w=1200&auto=format&fit=crop'
+    image: LOCAL_IMAGES.wallPanels[0],
+    gallery: LOCAL_IMAGES.wallPanels
   },
 
   // --- CEILINGS ---

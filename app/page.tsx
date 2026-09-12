@@ -12,16 +12,60 @@ import {
   Eye, 
   DoorClosed, 
   ArrowUpRight, 
-  Calculator, 
   ShieldCheck, 
-  Ruler, 
   Truck,
-  CheckCircle2,
   Filter,
   Award,
   Zap,
-  Users
+  Star,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
+
+const TESTIMONIALS = [
+  {
+    name: 'Ansar Javed',
+    meta: 'Homeowner, Islamabad',
+    rating: 5,
+    content:
+      'An exceptional experience with Flourish Interiors. The team was cooperative, committed, and genuinely focused on delivering quality products and a smooth process from start to finish.',
+  },
+  {
+    name: 'Farooqmalaysia21',
+    meta: 'Interior Client',
+    rating: 5,
+    content:
+      'From the moment we visited, we were impressed by the wide range of premium materials and the helpful guidance throughout the selection process.',
+  },
+  {
+    name: 'Sabih Qazi',
+    meta: 'Residential Project',
+    rating: 5,
+    content:
+      'Excellent experience with very professional people. They guided us very well and made the entire journey feel easy and stress-free.',
+  },
+  {
+    name: 'Adnan Shamim',
+    meta: 'Wall Design Client',
+    rating: 5,
+    content:
+      'The wall designs and installation quality were outstanding. The team helped us choose the right look for our space and executed it beautifully.',
+  },
+  {
+    name: 'Sana Bilal',
+    meta: 'Villa Owner',
+    rating: 5,
+    content:
+      'Our experience was smooth, professional, and incredibly detailed. The recommendations were practical and the final finish exceeded expectations.',
+  },
+  {
+    name: 'Hammad Raza',
+    meta: 'Office Renovation',
+    rating: 5,
+    content:
+      'We wanted a premium yet functional finish for our office and Flourish Interiors delivered exactly that with thoughtful guidance and quality products.',
+  },
+];
 
 const CATEGORIES = [
   {
@@ -63,11 +107,27 @@ const CATEGORIES = [
 
 export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState<string>('all');
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
 
   const filteredProducts = activeCategory === 'all'
     ? PRODUCTS
     : PRODUCTS.filter(p => p.category === activeCategory);
   const featuredProducts = filteredProducts.slice(0, 8);
+  const testimonialGroups = [] as typeof TESTIMONIALS[];
+
+  for (let i = 0; i < TESTIMONIALS.length; i += 4) {
+    testimonialGroups.push(TESTIMONIALS.slice(i, i + 4));
+  }
+
+  const currentTestimonialGroup = testimonialGroups[testimonialIndex] ?? testimonialGroups[0];
+
+  const nextTestimonials = () => {
+    setTestimonialIndex((current) => (current + 1) % testimonialGroups.length);
+  };
+
+  const prevTestimonials = () => {
+    setTestimonialIndex((current) => (current - 1 + testimonialGroups.length) % testimonialGroups.length);
+  };
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-800 font-sans antialiased">
@@ -83,7 +143,7 @@ export default function HomePage() {
               Why Choose Flourish Interiors
             </h2>
             <p className="text-stone-600 max-w-2xl mx-auto">
-              Trusted by hundreds of homeowners and businesses across Karachi
+              Trusted by homeowners and businesses across Pakistan.
             </p>
           </div>
 
@@ -103,7 +163,7 @@ export default function HomePage() {
             <div className="bg-white rounded-xl p-6 border border-stone-200 hover:border-amber-400 transition-colors">
               <Truck className="w-10 h-10 text-amber-600 mb-3" />
               <h3 className="font-serif text-lg text-stone-900 mb-2">Reliable Delivery</h3>
-              <p className="text-sm text-stone-600">Quick and dependable delivery across Karachi with careful handling and proper packaging</p>
+              <p className="text-sm text-stone-600">Quick and dependable nationwide delivery with careful handling and proper packaging</p>
             </div>
 
             <div className="bg-white rounded-xl p-6 border border-stone-200 hover:border-amber-400 transition-colors">
@@ -336,7 +396,7 @@ export default function HomePage() {
       </section>
 
       {/* --- CUSTOMER TESTIMONIALS SECTION --- */}
-      <section className="bg-white py-16">
+      <section className="bg-stone-100/70 py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <span className="text-xs font-medium uppercase text-amber-700 tracking-widest block mb-2">
@@ -345,49 +405,60 @@ export default function HomePage() {
             <h2 className="text-3xl md:text-4xl font-serif font-light text-stone-900 mb-3">
               What Our Clients Say
             </h2>
-            <p className="text-stone-600">
-              Real feedback from satisfied homeowners and businesses
+            <p className="text-stone-600 max-w-2xl mx-auto">
+              Real testimonials from homeowners and businesses who trusted Flourish Interiors with their spaces.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-stone-50 rounded-xl p-8 border border-stone-200">
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-amber-600">★</span>
-                ))}
-              </div>
-              <p className="text-stone-700 mb-4">
-                "Flourish Interiors transformed our home with premium flooring and wall treatments. The team was professional and the quality exceeded our expectations."
-              </p>
-              <p className="font-medium text-stone-900">Ahmed Hassan</p>
-              <p className="text-stone-600 text-sm">Clifton, Karachi</p>
+          <div className="relative">
+            <div className="mb-6 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                onClick={prevTestimonials}
+                aria-label="Previous testimonials"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 shadow-sm transition hover:border-amber-300 hover:text-amber-700"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={nextTestimonials}
+                aria-label="Next testimonials"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-700 shadow-sm transition hover:border-amber-300 hover:text-amber-700"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
             </div>
 
-            <div className="bg-stone-50 rounded-xl p-8 border border-stone-200">
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-amber-600">★</span>
-                ))}
-              </div>
-              <p className="text-stone-700 mb-4">
-                "We used Flourish for our office space and the results were outstanding. Beautiful finishes and excellent after-sales service."
-              </p>
-              <p className="font-medium text-stone-900">Farida Khan</p>
-              <p className="text-stone-600 text-sm">DHA, Karachi</p>
-            </div>
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+              {currentTestimonialGroup.map((review) => (
+                <article
+                  key={review.name}
+                  className="flex h-full flex-col rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-amber-300 hover:shadow-lg"
+                >
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 via-orange-300 to-rose-300 text-sm font-bold text-white shadow-sm">
+                        {review.name.charAt(0)}
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-stone-900">{review.name}</h3>
+                        <p className="text-xs text-stone-500">{review.meta}</p>
+                      </div>
+                    </div>
+                  </div>
 
-            <div className="bg-stone-50 rounded-xl p-8 border border-stone-200">
-              <div className="flex gap-1 mb-4">
-                {[...Array(5)].map((_, i) => (
-                  <span key={i} className="text-amber-600">★</span>
-                ))}
-              </div>
-              <p className="text-stone-700 mb-4">
-                "Professional installation, timely delivery, and great attention to detail. Highly recommended for anyone looking for quality interiors!"
-              </p>
-              <p className="font-medium text-stone-900">Samir Ali</p>
-              <p className="text-stone-600 text-sm">Gulshan-e-Iqbal, Karachi</p>
+                  <div className="mb-4 flex items-center gap-1">
+                    {[...Array(review.rating)].map((_, index) => (
+                      <Star key={`${review.name}-star-${index}`} className="h-4 w-4 fill-amber-400 text-amber-400" />
+                    ))}
+                  </div>
+
+                  <p className="flex-1 text-sm leading-7 text-stone-700">
+                    “{review.content}”
+                  </p>
+                </article>
+              ))}
             </div>
           </div>
         </div>

@@ -1,13 +1,13 @@
 import Link from 'next/link';
-import { Layers, PhoneCall, Info } from 'lucide-react';
+import { Layers, PhoneCall, Info, House } from 'lucide-react';
 
 export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-amber-600 text-white flex items-center justify-center font-bold text-base">
-            F
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm flex items-center justify-center ring-1 ring-amber-200">
+            <House className="w-5 h-5" />
           </div>
           <span className="font-extrabold text-stone-900 text-lg tracking-tight">
             Flourish <span className="text-amber-600 font-normal">Interiors</span>

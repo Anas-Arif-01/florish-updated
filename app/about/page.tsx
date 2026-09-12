@@ -204,7 +204,7 @@ export default function AboutPage() {
     {
       icon: Truck,
       title: 'Reliable Delivery',
-      description: 'Quick and dependable delivery across Karachi with careful handling and proper packaging.',
+      description: 'Quick and dependable nationwide delivery with careful handling and proper packaging for projects across Pakistan.',
     },
     {
       icon: ShieldCheck,
@@ -270,7 +270,7 @@ export default function AboutPage() {
                 At Flourish Interiors, our mission is to provide exceptional interior surface solutions that enhance the beauty, functionality, and long-term value of residential and commercial spaces.
               </p>
               <p className="text-stone-600 leading-relaxed">
-                Specializing in hardwood flooring, German HDF laminate, SPC vinyl, and architectural wall paneling, we partner directly with certified global manufacturers to deliver precision craftsmanship across Karachi.
+                Specializing in hardwood flooring, German HDF laminate, SPC vinyl, and architectural wall paneling, we partner directly with certified global manufacturers to deliver precision craftsmanship across Pakistan.
               </p>
             </div>
             <div className="bg-amber-50/60 rounded-2xl p-10 border border-amber-200/80 flex items-center justify-center text-center">
@@ -299,7 +299,7 @@ export default function AboutPage() {
               Why Choose Flourish Interiors
             </h2>
             <p className="text-stone-600 max-w-2xl mx-auto">
-              Trusted by hundreds of homeowners, architects, and businesses across Karachi
+              Trusted by homeowners, architects, and businesses across Pakistan.
             </p>
           </div>
 

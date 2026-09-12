@@ -19,13 +19,13 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: 'Flourish Interiors - Premium Flooring, Wall Coverings & Design Solutions',
   description: 'Premium interior solutions including imported flooring, wall coverings, ceilings, window treatments, and doors. Professional installation and consultation services available.',
-  keywords: 'flooring, laminate, wood flooring, wall coverings, false ceiling, window blinds, interior design, Karachi',
+  keywords: 'flooring, laminate, wood flooring, wall coverings, false ceiling, window blinds, interior design, Islamabad, Pakistan',
   authors: [{ name: 'Flourish Interiors' }],
   openGraph: {
     title: 'Flourish Interiors - Premium Interior Design Solutions',
     description: 'Transform your space with our premium flooring, wall coverings, ceilings, and design solutions.',
     type: 'website',
-    url: 'https://flourishinteriors.com',
+    url: 'https://flourishinteriors.com.pk',
     images: [
       {
         url: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop',
@@ -52,7 +52,8 @@ export default function RootLayout({
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#059669" />
-        <link rel="icon" href="/favicon.ico" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
       </head>
       <body className="bg-stone-50 text-stone-800 font-sans antialiased min-h-screen flex flex-col">
         <Navbar />
