@@ -23,23 +23,23 @@ export interface Product {
 
 const LOCAL_IMAGES = {
   chineseUGroove: [
-    'Chiness 12+2mm  u grove plank size 5”x 48”.jpeg',
-    'Chiness 12+2mm  u grove plank size 5”x 48” (2).jpeg',
-    'Chiness 12+2mm  u grove plank size 5”x 48” (3).jpeg',
-    'Chiness 12+2mm  u grove plank size 5”x 48” (4).jpeg',
-    'Chiness 12+2mm  u grove plank size 5”x 48” (5).jpeg',
-    'Chiness 12+2mm  u grove plank size 5”x 48” (6).jpeg',
-    'Chiness 12+2mm  u grove plank size 5”x 48” (7).jpeg',
+    'chinese-12-2-u-groove-1.jpeg',
+    'chinese-12-2-u-groove-2.jpeg',
+    'chinese-12-2-u-groove-3.jpeg',
+    'chinese-12-2-u-groove-4.jpeg',
+    'chinese-12-2-u-groove-5.jpeg',
+    'chinese-12-2-u-groove-6.jpeg',
+    'chinese-12-2-u-groove-7.jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
   chineseSquareEdge: [
-    'Chiness square edge economy series.jpeg',
-    'Chiness square edge economy series (2).jpeg',
-    'Chiness square edge economy series (3).jpeg',
-    'Chiness square edge economy series (4).jpeg',
-    'Chiness square edge economy series (5).jpeg',
-    'Chiness square edge economy series (6).jpeg',
-    'Chiness square edge economy series (7).jpeg',
-    'Chiness square edge economy series (8).jpeg',
+    'chinese-square-edge-1.jpeg',
+    'chinese-square-edge-2.jpeg',
+    'chinese-square-edge-3.jpeg',
+    'chinese-square-edge-4.jpeg',
+    'chinese-square-edge-5.jpeg',
+    'chinese-square-edge-6.jpeg',
+    'chinese-square-edge-7.jpeg',
+    'chinese-square-edge-8.jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
   decking: [
     'decking-flooring-1.jpeg',
@@ -50,17 +50,17 @@ const LOCAL_IMAGES = {
     'decking-flooring-6.jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
   eirLaminate: [
-    'EIR surface Laminate HDF 8”x 48” v grove.jpeg',
-    'EIR surface Laminate HDF 8”x 48” v grove (2).jpeg',
-    'EIR surface Laminate HDF 8”x 48” v grove (3).jpeg',
-    'EIR surface Laminate HDF 8”x 48” v grove (4).jpeg',
-    'EIR surface Laminate HDF 8”x 48” v grove (5).jpeg',
-    'EIR surface Laminate HDF 8”x 48” v grove (6).jpeg',
-    'EIR surface Laminate HDF 8”x 48” v grove (7).jpeg',
-    'EIR surface Laminate HDF 8”x 48” v grove (8).jpeg',
-    'EIR surface Laminate HDF 8”x 48” v grove (9).jpeg',
-    'EIR surface Laminate HDF 8”x 48” v grove (10).jpeg',
-    'EIR surface Laminate HDF 8”x 48” v grove (11).jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-1.jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-2.jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-3.jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-4.jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-5.jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-6.jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-7.jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-8.jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-9.jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-10.jpeg',
+    'eir-surface-laminate-hdf-8x48-v-groove-11.jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
   turkishFloor: [
     'turkish-wooden-floor-1.jpeg',
@@ -166,8 +166,8 @@ function createLocalProduct(
 const LOCAL_CATALOG_PRODUCTS: Product[] = [
   ...LOCAL_IMAGES.chineseUGroove.map((image, index) => createLocalProduct(
     `chinese-u-groove-sample-${index + 1}`,
-    `Chinese U-Groove Laminate ${index + 1}`,
-    'A 12+2mm Chinese U-groove laminate plank in a 5 x 48 inch format, selected for a clean timber appearance and practical everyday durability.',
+    'Chinese U-Groove Laminate Collection',
+    'A refined 12+2mm laminate collection in a wide 5 x 48 inch format, crafted to bring a sleek timber look with practical durability for modern interiors.',
     'flooring',
     'Laminate Floor',
     image,
@@ -177,8 +177,8 @@ const LOCAL_CATALOG_PRODUCTS: Product[] = [
   )),
   ...LOCAL_IMAGES.chineseSquareEdge.map((image, index) => createLocalProduct(
     `chinese-square-edge-sample-${index + 1}`,
-    `Chinese Square Edge Laminate ${index + 1}`,
-    'A Chinese square-edge economy laminate option offering adaptable wood tones and dependable performance for residential and commercial interiors.',
+    'Chinese Square Edge Laminate Collection',
+    'A dependable square-edge laminate range designed for value-conscious projects, offering versatile tones, easy upkeep, and a clean contemporary wood aesthetic.',
     'flooring',
     'Laminate Floor',
     image,
@@ -188,8 +188,8 @@ const LOCAL_CATALOG_PRODUCTS: Product[] = [
   )),
   ...LOCAL_IMAGES.eirLaminate.map((image, index) => createLocalProduct(
     `eir-hdf-laminate-sample-${index + 1}`,
-    `EIR Surface HDF Laminate ${index + 1}`,
-    'An EIR surface HDF laminate with tactile embossed grain and a V-groove profile for a refined natural-wood character in contemporary spaces.',
+    'EIR Surface HDF Laminate Collection',
+    'An embossed wood-grain laminate collection with a V-groove profile, delivering a natural timber character and elevated finish for contemporary interiors.',
     'flooring',
     'Laminate Floor',
     image,
@@ -199,8 +199,8 @@ const LOCAL_CATALOG_PRODUCTS: Product[] = [
   )),
   ...LOCAL_IMAGES.turkishFloor.map((image, index) => createLocalProduct(
     `turkish-wooden-floor-sample-${index + 1}`,
-    `Turkish Wooden Floor ${index + 1}`,
-    'A Turkish wooden floor selection with natural grain, warm tones, and an elegant finish for residential and hospitality interiors.',
+    'Turkish Wooden Floor Collection',
+    'A warm Turkish engineered wood collection celebrated for natural grain movement, elegant tonal variation, and a premium finish suited to residential and hospitality interiors.',
     'flooring',
     'Wooden Floor',
     image,
@@ -210,8 +210,8 @@ const LOCAL_CATALOG_PRODUCTS: Product[] = [
   )),
   ...LOCAL_IMAGES.turkishWoodenFlooring.map((image, index) => createLocalProduct(
     `turkish-wooden-flooring-sample-${index + 1}`,
-    `Turkish Wooden Flooring ${index + 1}`,
-    'Premium Turkish wooden flooring with expressive plank patterns and a refined finish for projects that call for authentic timber warmth.',
+    'Turkish Wooden Flooring Collection',
+    'Premium Turkish wooden flooring with expressive plank character and a refined finish, ideal for projects seeking authentic timber warmth and a luxurious feel.',
     'flooring',
     'Wooden Floor',
     image,
@@ -221,8 +221,8 @@ const LOCAL_CATALOG_PRODUCTS: Product[] = [
   )),
   ...LOCAL_IMAGES.decking.map((image, index) => createLocalProduct(
     `decking-flooring-sample-${index + 1}`,
-    `Decking Flooring ${index + 1}`,
-    'A durable decking flooring option for outdoor living and high-use areas, with a textured surface suited to practical everyday movement.',
+    'Decking Flooring Collection',
+    'A durable decking flooring range for outdoor living, terraces, and high-use spaces, built with a textured surface that balances strength, comfort, and low maintenance.',
     'flooring',
     'Specialty Flooring',
     image,
@@ -232,8 +232,8 @@ const LOCAL_CATALOG_PRODUCTS: Product[] = [
   )),
   ...LOCAL_IMAGES.wallCoverings.map((image, index) => createLocalProduct(
     `wall-covering-sample-${index + 1}`,
-    `Wall Covering Sample ${index + 1}`,
-    'A decorative wall-covering sample for creating a considered feature wall, adding texture, pattern, and visual depth to residential or commercial interiors.',
+    'Decorative Wall Covering Collection',
+    'A curated wallpaper and wall-covering collection designed to introduce texture, pattern, and visual depth to sophisticated residential and commercial interiors.',
     'wall-coverings',
     'Wall Coverings',
     image,
@@ -243,8 +243,8 @@ const LOCAL_CATALOG_PRODUCTS: Product[] = [
   )),
   ...LOCAL_IMAGES.windowCoverings.map((image, index) => createLocalProduct(
     `window-covering-sample-${index + 1}`,
-    `Window Covering Sample ${index + 1}`,
-    'A custom window-covering option for balancing daylight, privacy, and interior style across residential, office, and hospitality spaces.',
+    'Window Blinds Collection',
+    'A tailored window-covering collection created to balance light control, privacy, and contemporary styling across homes, offices, and hospitality interiors.',
     'window-coverings',
     'Window Blinds',
     image,
@@ -254,8 +254,8 @@ const LOCAL_CATALOG_PRODUCTS: Product[] = [
   )),
   ...LOCAL_IMAGES.curtains.map((image, index) => createLocalProduct(
     `curtain-sample-${index + 1}`,
-    `Custom Curtain Sample ${index + 1}`,
-    'A custom curtain and drapery sample in a refined fabric direction, designed to bring softness, privacy, and light control to finished interiors.',
+    'Custom Curtain Collection',
+    'An elegant curtain and drapery collection that adds softness, privacy, and refined layering to modern and classic interiors alike.',
     'window-coverings',
     'Curtains',
     image,
@@ -263,17 +263,17 @@ const LOCAL_CATALOG_PRODUCTS: Product[] = [
     ['Custom Tailoring', 'Light Control', 'Heat Insulation', 'Designer Finish'],
     ['Living Rooms', 'Bedrooms', 'Theater Rooms', 'Corporate Offices']
   )),
-  ...LOCAL_IMAGES.doors.map((image, index) => createLocalProduct(
-    `door-sample-${index + 1}`,
-    `Door Collection Sample ${index + 1}`,
-    'A door collection sample for practical room transitions, combining a considered finish with smooth operation and a clean architectural profile.',
-    'doors',
-    'Doors',
-    image,
-    'Interior Door System',
-    ['Smooth Operation', 'Multiple Finishes', 'Space-Conscious Design', 'Professional Installation'],
-    ['Room Dividers', 'Closets', 'Wardrobes', 'Balcony Access']
-  )),
+  // ...LOCAL_IMAGES.doors.map((image, index) => createLocalProduct(
+  //   `door-sample-${index + 1}`,
+  //   'Interior Door Collection',
+  //   'A refined door collection designed for smooth operation, architectural clarity, and finishing details that complement contemporary living spaces.',
+  //   'doors',
+  //   'Doors',
+  //   image,
+  //   'Interior Door System',
+  //   ['Smooth Operation', 'Multiple Finishes', 'Space-Conscious Design', 'Professional Installation'],
+  //   ['Room Dividers', 'Closets', 'Wardrobes', 'Balcony Access']
+  // )),
 ];
 
 const BASE_PRODUCTS: Product[] = [
@@ -330,24 +330,6 @@ const BASE_PRODUCTS: Product[] = [
     image: 'https://www.floorsdirectltd.co.uk/media/catalog/product/cache/7970fcf057957355aad0d8b359bae463/image/6681d8a/natural-oak-brushed-and-oiled-90mm-18mm-solid-wood-flooring.jpg'
   },
   {
-    id: 'chinese-laminate-flooring',
-    slug: 'chinese-laminate-flooring',
-    title: 'Chinese Laminate Flooring',
-    description: 'High-quality laminate flooring from China offering budget-friendly elegance. Multiple finishes and thickness options for every interior design need.',
-    category: 'flooring',
-    subCategory: 'Laminate Floor',
-    specs: {
-      origin: 'China',
-      thickness: ['8mm', '10mm', '12mm'],
-      finishes: ['Matt', 'Semi Gloss', 'High Gloss', '3-Strip', 'EIR Surface', 'Square Edge', 'Herringbone'],
-      warranty: '3-5 Years',
-      installation: 'Professional Installation Available'
-    },
-    features: ['Affordable Pricing', 'Scratch Resistant', 'Water Resistant', 'Easy Maintenance', 'Wide Color Range'],
-    applications: ['Apartments', 'Budget Projects', 'Commercial Spaces', 'High Traffic Areas'],
-    image: 'https://images.unsplash.com/photo-1622396481328-9b1b78cdd9fd?q=80&w=1200&auto=format&fit=crop'
-  },
-  {
     id: 'german-laminate-flooring',
     slug: 'german-laminate-flooring',
     title: 'German Laminate Flooring',
@@ -368,68 +350,71 @@ const BASE_PRODUCTS: Product[] = [
     id: 'turkish-laminate-flooring',
     slug: 'turkish-laminate-flooring',
     title: 'Turkish Laminate Flooring',
-    description: 'Mid-range Turkish laminate flooring delivering excellent value and style. Perfect balance between cost and quality for modern interiors.',
+    description: 'Premium Turkey-style laminate flooring with a realistic wood-look finish, dependable durability, and a refined aesthetic suited to contemporary residential and commercial interiors.',
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { 
       origin: 'Turkey', 
       material: 'HDF Laminate',
+      thickness: ['7mm', '8mm'],
+      finishes: ['Wood Grain Finish', 'Natural Oak Look', 'Modern Timber Look'],
       warranty: '7 Years',
       installation: 'Professional Installation Available'
     },
-    features: ['Quality Construction', 'Wide Design Range', 'Durable Surface', 'Cost-Effective'],
-    applications: ['Modern Homes', 'Offices', 'Retail Stores', 'Healthcare Facilities'],
-    image: 'https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=1200&auto=format&fit=crop'
+    features: ['Realistic Wood Finish', 'Excellent Quality', 'Durable Construction', 'Easy to Maintain'],
+    applications: ['Living Rooms', 'Bedrooms', 'Offices', 'Retail Spaces', 'Hospitality Interiors'],
+    image: 'https://image.made-in-china.com/2f0j00apVvbQrBJEqw/Turkey-Style-Laminate-Flooring-Excellent-Quality-Vinyl-Flooring-Wooden-Floor-8mm-7mm.webp'
   },
   {
     id: 'krono-swiss-laminate-flooring',
     slug: 'krono-swiss-laminate-flooring',
     title: 'Krono Swiss Laminate Flooring',
-    description: 'Luxury Swiss laminate flooring from renowned manufacturer. Premium quality, innovative designs, and exceptional durability for discerning customers.',
+    description: 'Luxury Swiss laminate flooring combining refined detailing, durable construction, and elegant timber-inspired aesthetics for premium residential and commercial projects.',
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { 
       origin: 'Switzerland', 
       material: 'HDF High Density Laminate',
+      finishes: ['Timber Look', 'Natural Grain', 'Premium Finish'],
       warranty: '15 Years',
       installation: 'Professional Installation Available'
     },
     features: ['Swiss Quality', 'Innovative Design', 'Superior Durability', 'Luxury Appeal'],
     applications: ['Premium Villas', 'Executive Offices', 'Luxury Hotels', 'High-End Retail'],
-    image: 'https://images.unsplash.com/photo-1541123437800-1bb1317badc2?q=80&w=1200&auto=format&fit=crop'
+    image: 'https://www.imperialfloor.gr/portal-img/product_image/1/4492-2.jpg'
   },
   {
     id: 'spc-flooring-collection',
     slug: 'spc-flooring-collection',
     title: 'SPC Stone Polymer Flooring',
-    description: 'Modern SPC flooring combining stone and polymer for ultimate waterproofing. Ideal for kitchens, bathrooms, and areas prone to moisture.',
+    description: 'High-performance SPC flooring designed for waterproof durability, modern finishes, and long-lasting performance in high-traffic residential and commercial spaces.',
     category: 'flooring',
     subCategory: 'SPC Flooring',
     specs: { 
       material: 'Stone Plastic Composite', 
-      types: ['Standard Plank', 'Herringbone SPC'],
+      types: ['Standard Plank', 'Herringbone SPC', 'Interlocking Planks'],
       warranty: '10 Years',
       installation: 'Professional Installation Available'
     },
-    features: ['100% Waterproof', 'Rigid Structure', 'Easy Installation', 'UV Resistant'],
+    features: ['100% Waterproof', 'Rigid Structure', 'Easy Installation', 'UV Resistant', 'Low Maintenance'],
     applications: ['Kitchens', 'Bathrooms', 'Swimming Pools', 'Wet Areas', 'Commercial Kitchens'],
-    image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=1200&auto=format&fit=crop'
+    image: 'https://5.imimg.com/data5/SELLER/Default/2020/12/LB/BS/YN/18245834/spc-flooring-interlocking-planks.jpg'
   },
   {
     id: 'vinyl-flooring-collection',
     slug: 'vinyl-flooring-collection',
     title: 'Vinyl & Carpet Tile Flooring',
-    description: 'Versatile vinyl and carpet tile solutions for diverse interior needs. Combines comfort, style, and practical maintenance for residential and commercial spaces.',
+    description: 'Versatile vinyl and carpet tile flooring offering slip resistance, comfort underfoot, and a practical finish for residential, office, and commercial interiors.',
     category: 'flooring',
     subCategory: 'Vinyl Flooring',
     specs: { 
-      types: ['Roll Vinyl Flooring', 'Carpet Tile Flooring'],
+      types: ['Roll Vinyl Flooring', 'Carpet Tile Flooring', 'Anti-Slip Vinyl'],
       warranty: '3-5 Years',
       installation: 'Professional Installation Available'
     },
-    features: ['Soft Underfoot', 'Sound Dampening', 'Comfortable', 'Budget-Friendly'],
-    applications: ['Bedrooms', 'Living Rooms', 'Offices', 'Schools', 'Healthcare Facilities'],
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop'
+    features: ['Soft Underfoot', 'Sound Dampening', 'Comfortable', 'Budget-Friendly', 'Anti-Slip Surface'],
+    applications: ['Bedrooms', 'Living Rooms', 'Offices', 'Schools', 'Healthcare Facilities', 'Commercial Lobbies'],
+    image: 'https://image.made-in-china.com/202f0j00GgNosbrnLckq/Anti-Slip-Carpet-Vinyl-Flooring-Nylon-Carpet-Tile.webp'
   },
   {
     id: 'grass-carpet',
@@ -452,17 +437,17 @@ const BASE_PRODUCTS: Product[] = [
     id: 'gym-decking-flooring',
     slug: 'gym-decking-flooring',
     title: 'Gym & Outdoor Decking Flooring',
-    description: 'Specialized flooring for high-performance environments. Engineered for impact absorption and weather resistance in gyms and outdoor spaces.',
+    description: 'Robust decking and gym flooring made for active spaces, combining impact resistance, slip safety, and weather-ready performance for indoor and outdoor use.',
     category: 'flooring',
     subCategory: 'Specialty Flooring',
     specs: { 
-      types: ['Gym Flooring', 'Decking Flooring'],
+      types: ['Gym Flooring', 'Decking Flooring', 'Outdoor Composite Deck'],
       warranty: '5-7 Years',
       installation: 'Professional Installation Available'
     },
     features: ['Impact Resistant', 'Weather Resistant', 'Safety Features', 'Professional Grade'],
     applications: ['Fitness Centers', 'Sports Facilities', 'Outdoor Decks', 'Playgrounds', 'Commercial Kitchens'],
-    image: 'https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=1200&auto=format&fit=crop'
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQayap2Yuul7PrszfIfodKpHxy5hg8BAfq0Q1Gan2Q04A&s=10'
   },
   {
     id: 'chinese-u-groove-laminate',
@@ -607,7 +592,7 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Fully Customizable', 'High Resolution Printing', 'Durable Material', 'Artistic Expression'],
     applications: ['Feature Walls', 'Commercial Spaces', 'Retail Stores', 'Creative Studios', 'Children Rooms'],
-    image: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?q=80&w=1200&auto=format&fit=crop'
+    image: 'https://primedecor.pk/cdn/shop/files/362_940x.jpg?v=1732742963'
   },
   {
     id: 'architectural-wall-panels',
@@ -642,7 +627,7 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Lightweight', 'Easy Maintenance', 'Fire Resistant', 'Sound Dampening', 'Wire Management'],
     applications: ['Living Rooms', 'Offices', 'Retail Shops', 'Healthcare Facilities', 'Restaurants'],
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1200&auto=format&fit=crop'
+    image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLTMXuhJIyzAqIFkl44x5exwsHXyb0MUmWMbXpQXRVD0S0cShjgJ2KV3Ux&s=10'
   },
 
   // --- WINDOW COVERINGS ---
@@ -691,23 +676,23 @@ const BASE_PRODUCTS: Product[] = [
   },
 
   // --- DOORS ---
-  {
-    id: 'folding-sliding-doors',
-    slug: 'folding-sliding-doors',
-    title: 'Folding & Sliding Doors',
-    description: 'Space-saving door solutions for modern interiors. Premium folding and sliding doors in wood and aluminum for seamless transitions.',
-    category: 'doors',
-    subCategory: 'Doors',
-    specs: { 
-      types: ['PVC Folding Door', 'Solid Wooden Door', 'Aluminium Sliding Door'],
-      warranty: '3-5 Years',
-      installation: 'Professional Installation Required'
-    },
-    features: ['Space-Saving', 'Smooth Operation', 'Weather Resistant', 'Security Features', 'Multiple Finishes'],
-    applications: ['Closets', 'Room Dividers', 'Wardrobes', 'Shower Enclosures', 'Balcony Access'],
-    image: LOCAL_IMAGES.doors[0],
-    gallery: LOCAL_IMAGES.doors
-  }
+  // {
+  //   id: 'folding-sliding-doors',
+  //   slug: 'folding-sliding-doors',
+  //   title: 'Folding & Sliding Doors',
+  //   description: 'Space-saving door solutions for modern interiors. Premium folding and sliding doors in wood and aluminum for seamless transitions.',
+  //   category: 'doors',
+  //   subCategory: 'Doors',
+  //   specs: { 
+  //     types: ['PVC Folding Door', 'Solid Wooden Door', 'Aluminium Sliding Door'],
+  //     warranty: '3-5 Years',
+  //     installation: 'Professional Installation Required'
+  //   },
+  //   features: ['Space-Saving', 'Smooth Operation', 'Weather Resistant', 'Security Features', 'Multiple Finishes'],
+  //   applications: ['Closets', 'Room Dividers', 'Wardrobes', 'Shower Enclosures', 'Balcony Access'],
+  //   image: LOCAL_IMAGES.doors[0],
+  //   gallery: LOCAL_IMAGES.doors
+  // }
 ];
 
 export const PRODUCTS: Product[] = [...BASE_PRODUCTS, ...LOCAL_CATALOG_PRODUCTS];

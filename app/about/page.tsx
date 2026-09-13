@@ -18,7 +18,9 @@ import {
   Grid,
   Eye,
   DoorClosed,
-  Compass
+  Compass,
+  UserCircle2,
+  Quote
 } from 'lucide-react';
 
 interface HeroSlide {
@@ -38,7 +40,7 @@ const ABOUT_HERO_SLIDES: HeroSlide[] = [
     badge: 'Premium Surfaces',
     title: 'Warmth & Craftsmanship with',
     titleItalic: 'Solid Hardwood & Laminate.',
-    description: 'Engineered oak, German HDF laminate, and rigid core SPC flooring built to last.',
+    description: 'Engineered oak, German HDF laminate, and rigid-core SPC flooring — surfaces that carry a decade of foot traffic without carrying a scratch.',
     ctaText: 'Explore Flooring Catalog',
     ctaLink: '/catalog?category=flooring',
     image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2000&auto=format&fit=crop',
@@ -48,7 +50,7 @@ const ABOUT_HERO_SLIDES: HeroSlide[] = [
     badge: 'Architectural Finishes',
     title: 'Texture & Elegance via',
     titleItalic: 'Decorative 3D Panels.',
-    description: 'Acoustic wood slatted paneling, 3D accents, and luxury wall treatments.',
+    description: 'Acoustic wood slatted paneling, 3D accents, and luxury wall treatments that turn a plain wall into the first thing people notice.',
     ctaText: 'View Wall Coverings',
     ctaLink: '/catalog?category=wall-coverings',
     image: 'https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=2000&auto=format&fit=crop',
@@ -58,7 +60,7 @@ const ABOUT_HERO_SLIDES: HeroSlide[] = [
     badge: 'Complete Fit-Outs',
     title: 'Complete Solutions for',
     titleItalic: 'Residential & Commercial.',
-    description: 'Motorized roller blinds, ceiling systems, and PVC folding doors supplied and installed.',
+    description: 'Motorized roller blinds, ceiling systems, and PVC folding doors — supplied, fitted, and finished by one team, start to finish.',
     ctaText: 'Request Consultation',
     ctaLink: 'https://wa.me/923299906666',
     image: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2000&auto=format&fit=crop',
@@ -267,10 +269,13 @@ export default function AboutPage() {
                 Our Mission & Vision
               </h2>
               <p className="text-stone-600 mb-4 leading-relaxed">
-                At Flourish Interiors, our mission is to provide exceptional interior surface solutions that enhance the beauty, functionality, and long-term value of residential and commercial spaces.
+                Flourish Interiors exists for one reason: spaces should feel as good as they look. We deal in solid hardwood flooring, German-engineered HDF laminate, rigid-core SPC vinyl, and architectural wall paneling — sourced directly from certified manufacturers across Germany, Turkey, Switzerland, Korea, and China, not resold through layers of middlemen. That means better pricing, verified quality, and surfaces built to hold up under real life, not just showroom lighting.
+              </p>
+              <p className="text-stone-600 mb-4 leading-relaxed">
+                From concept to final handover, we manage the entire journey ourselves — design consultation, material selection, procurement, and precision installation — for architects, developers, homeowners, and businesses across Pakistan. We don't outsource the parts that matter: every project gets a crew that has laid this exact material before, because a floor, a wall, or a ceiling is only as good as the hands that install it.
               </p>
               <p className="text-stone-600 leading-relaxed">
-                Specializing in hardwood flooring, German HDF laminate, SPC vinyl, and architectural wall paneling, we partner directly with certified global manufacturers to deliver precision craftsmanship across Pakistan.
+                Our vision reaches beyond any single project. We're building the name people call first — the supplier architects trust to match the sample, the timeline they can plan around, and the finish that still looks right five years after the crew has packed up and gone home.
               </p>
             </div>
             <div className="bg-amber-50/60 rounded-2xl p-10 border border-amber-200/80 flex items-center justify-center text-center">
@@ -299,7 +304,7 @@ export default function AboutPage() {
               Why Choose Flourish Interiors
             </h2>
             <p className="text-stone-600 max-w-2xl mx-auto">
-              Trusted by homeowners, architects, and businesses across Pakistan.
+              Global materials. Local mastery. Trusted by homeowners, architects, and businesses across Pakistan who need it done once, done right.
             </p>
           </div>
 
@@ -332,7 +337,7 @@ export default function AboutPage() {
               Our Material Range
             </h2>
             <p className="text-stone-600 max-w-2xl mx-auto">
-              We offer a complete suite of architectural and interior surface solutions
+              Floors, walls, ceilings, windows, doors — one supplier, one standard, zero compromises.
             </p>
           </div>
 
@@ -389,6 +394,52 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Leadership - CEO */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="text-xs font-medium uppercase text-amber-700 tracking-widest block mb-2">
+              Leadership
+            </span>
+            <h2 className="text-3xl md:text-4xl font-serif font-light text-stone-900 mb-3">
+              Meet Our CEO
+            </h2>
+            <p className="text-stone-600 max-w-2xl mx-auto">
+              The vision behind Flourish Interiors, and the standard every project is held to.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-5 gap-10 md:gap-14 items-center bg-stone-50 rounded-3xl border border-stone-200 p-8 md:p-12">
+            {/* Photo — placeholder for now, swap in the real photo when ready */}
+            <div className="md:col-span-2 flex justify-center">
+              <div className="relative w-56 h-56 md:w-64 md:h-64 rounded-2xl bg-stone-100 border-2 border-dashed border-stone-300 flex flex-col items-center justify-center text-stone-400">
+                {/*
+                  TODO: Replace this placeholder with the CEO's photo, e.g.:
+                  <Image src="/images/ceo-photo.jpg" alt="[CEO Name], CEO of Flourish Interiors" fill className="object-cover rounded-2xl" />
+                */}
+                <UserCircle2 className="w-16 h-16 mb-2" strokeWidth={1.25} />
+                <span className="text-xs uppercase tracking-wider">Photo Coming Soon</span>
+              </div>
+            </div>
+
+            {/* Bio */}
+            <div className="md:col-span-3">
+              <Quote className="w-8 h-8 text-amber-400 mb-3" />
+              <p className="text-stone-700 text-lg sm:text-xl font-serif italic leading-relaxed mb-6">
+                "Every surface we install carries our name. That's why we treat every project — big or small — like it's the only one that matters."
+              </p>
+              <h3 className="font-serif text-2xl text-stone-900 mb-1">[CEO Name]</h3>
+              <p className="text-amber-700 text-sm uppercase tracking-wider font-medium mb-4">
+                Founder & CEO
+              </p>
+              <p className="text-stone-600 leading-relaxed">
+                [CEO Name] founded Flourish Interiors on a simple belief: the surfaces of a space shape how it feels to live and work in it. With years of hands-on experience across the interior materials industry, [he/she] built direct relationships with certified manufacturers across Germany, Turkey, Switzerland, Korea, and China — cutting out the middlemen and putting quality control back in Flourish's hands. Today, that same standard sits behind every plank, panel, and finish the company delivers.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Experience & Expertise */}
       <section className="py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -440,7 +491,7 @@ export default function AboutPage() {
             Ready to Transform Your Space?
           </h2>
           <p className="text-stone-300 text-lg mb-8 max-w-2xl mx-auto">
-            Get in touch with our team today for a free consultation and personalized quote for your project.
+            One conversation is all it takes to start. Reach out today for a free consultation and a quote built around your space, not a template.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
