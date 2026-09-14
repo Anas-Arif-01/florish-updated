@@ -3,6 +3,8 @@ import { Syne, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import WhatsAppButton from '@/components/WhatsAppButton';
+import { PRODUCTS } from '@/data/products';
 
 const syne = Syne({
   subsets: ['latin'],
@@ -19,7 +21,12 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: 'Flourish Interiors - Premium Flooring, Wall Coverings & Design Solutions',
   description: 'Premium interior solutions including imported flooring, wall coverings, ceilings, window treatments, and doors. Professional installation and consultation services available.',
-  keywords: 'flooring, laminate, wood flooring, wall coverings, false ceiling, window blinds, interior design, Islamabad, Pakistan',
+  keywords: Array.from(new Set([
+    'flooring', 'laminate', 'wood flooring', 'wall coverings', 'false ceiling', 'window blinds', 'interior design', 'Islamabad', 'Pakistan',
+    ...PRODUCTS.map(p => p.title),
+    ...PRODUCTS.map(p => p.subCategory),
+    ...PRODUCTS.flatMap(p => p.features || []),
+  ])).slice(0, 80).join(', '),
   authors: [{ name: 'Flourish Interiors' }],
   openGraph: {
     title: 'Flourish Interiors - Premium Interior Design Solutions',
@@ -34,6 +41,12 @@ export const metadata: Metadata = {
         alt: 'Flourish Interiors',
       },
     ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Flourish Interiors - Premium Interior Design Solutions',
+    description: 'Transform your space with our premium flooring, wall coverings, ceilings, and design solutions.',
+    images: ['https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop'],
   },
   robots: {
     index: true,
@@ -54,12 +67,36 @@ export default function RootLayout({
         <meta name="theme-color" content="#059669" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/favicon.svg" type="image/svg+xml" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: 'Flourish Interiors',
+              url: 'https://flourishinteriors.com.pk',
+              logo: 'https://flourishinteriors.com.pk/favicon.svg',
+              sameAs: [
+                'https://www.facebook.com/',
+                'https://www.instagram.com/',
+              ],
+              contactPoint: [
+                {
+                  '@type': 'ContactPoint',
+                  telephone: '+92 329 9906666',
+                  contactType: 'customer service',
+                },
+              ],
+            }),
+          }}
+        />
       </head>
       <body className="bg-stone-50 text-stone-800 font-sans antialiased min-h-screen flex flex-col">
         <Navbar />
         <main className="flex-1">
           {children}
         </main>
+        <WhatsAppButton />
         <Footer />
       </body>
     </html>

@@ -695,4 +695,16 @@ const BASE_PRODUCTS: Product[] = [
   // }
 ];
 
-export const PRODUCTS: Product[] = [...BASE_PRODUCTS, ...LOCAL_CATALOG_PRODUCTS];
+// NOTE: Temporarily exclude specific products that reference problematic images.
+// Traced products using the images requested to be commented out:
+// - wall-covering-sample-17  (from LOCAL_IMAGES.wallCoverings[16] -> /images/products/wall-coverings/wall-covering-17.jpeg)
+// - window-covering-sample-1 (from LOCAL_IMAGES.windowCoverings[0] -> /images/products/window-coverings/window-coverings-1.jpeg)
+// - custom-window-blinds   (BASE_PRODUCTS entry using LOCAL_IMAGES.windowCoverings[0])
+const EXCLUDED_IMAGE_PATHS = [
+  '/images/products/wall-coverings/wall-covering-17.jpeg',
+  '/images/products/window-coverings/window-coverings-1.jpeg',
+];
+
+export const PRODUCTS: Product[] = [...BASE_PRODUCTS, ...LOCAL_CATALOG_PRODUCTS].filter(
+  (p) => !EXCLUDED_IMAGE_PATHS.includes(p.image as string)
+);

@@ -38,6 +38,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         },
       ],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: product.title,
+      description: product.description,
+      images: [product.image],
+    },
+    alternates: {
+      canonical: `https://flourishinteriors.com/catalog/${product.slug}`,
+    },
+    },
   };
 }
 
@@ -69,6 +79,26 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <main className="bg-white">
+      {/* Product structured data for SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: product.title,
+            description: product.description,
+            image: product.image,
+            sku: product.slug,
+            brand: {
+              '@type': 'Brand',
+              name: 'Flourish Interiors',
+            },
+            category: product.subCategory,
+            url: `https://flourishinteriors.com/catalog/${product.slug}`,
+          }),
+        }}
+      />
       {/* Breadcrumb */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         <div className="flex items-center gap-2 text-sm">

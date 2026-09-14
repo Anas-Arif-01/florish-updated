@@ -289,6 +289,7 @@ export default function AboutPage() {
                 </p>
               </div>
             </div>
+                
           </div>
         </div>
       </section>
@@ -428,13 +429,23 @@ export default function AboutPage() {
               <p className="text-stone-700 text-lg sm:text-xl font-serif italic leading-relaxed mb-6">
                 "Every surface we install carries our name. That's why we treat every project — big or small — like it's the only one that matters."
               </p>
-              <h3 className="font-serif text-2xl text-stone-900 mb-1">[CEO Name]</h3>
+              <h3 className="font-serif text-2xl text-stone-900 mb-1">Omar Zulfiqar</h3>
               <p className="text-amber-700 text-sm uppercase tracking-wider font-medium mb-4">
                 Founder & CEO
               </p>
               <p className="text-stone-600 leading-relaxed">
-                [CEO Name] founded Flourish Interiors on a simple belief: the surfaces of a space shape how it feels to live and work in it. With years of hands-on experience across the interior materials industry, [he/she] built direct relationships with certified manufacturers across Germany, Turkey, Switzerland, Korea, and China — cutting out the middlemen and putting quality control back in Flourish's hands. Today, that same standard sits behind every plank, panel, and finish the company delivers.
+                Omar Zulfiqar founded Flourish Interiors on a simple belief: the surfaces of a space shape how it feels to live and work in it. With years of hands-on experience across the interior materials industry, he built direct relationships with certified manufacturers across Germany, Turkey, Switzerland, Korea, and China — cutting out the middlemen and putting quality control back in Flourish's hands. Today, that same standard sits behind every plank, panel, and finish the company delivers.
               </p>
+
+              <div className="mt-6 p-6 bg-amber-50/40 rounded-xl border border-amber-100">
+                <h4 className="font-serif text-xl text-stone-900 mb-2">A Message from Our Founder & Creative Director</h4>
+                <p className="text-stone-700 leading-relaxed">
+                  For me, interior design has never been just about filling a space — it is about how colors, textures, and light transform the way we feel at home. I left the conventional corporate path to follow a singular passion: pushing the boundaries of traditional surface finishing and interior materials.
+                </p>
+                <p className="text-stone-700 leading-relaxed mt-3">
+                  We founded this space to challenge the standard approach to home furnishing. Every material, tile, and palette in our collection is handpicked to encourage curiosity and spark bold choices. We don’t just supply materials; we partner with you to reimagine what your space can become. Welcome to a new perspective on design.
+                </p>
+              </div>
             </div>
           </div>
         </div>

@@ -135,41 +135,71 @@ export default function HomePage() {
       {/* --- HERO SECTION WITH CAROUSEL --- */}
       <MaterialHero />
 
-      {/* --- WHY CHOOSE FLOURISH SECTION --- */}
-      <section className="bg-stone-100/50 border-y border-stone-200 py-14">
+      {/* --- WHY CHOOSE FLOURISH SECTION (DARK VARIANT) --- */}
+      <section className="bg-stone-900 text-stone-100 py-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-serif font-light text-stone-900 mb-3">
+            <h2 className="text-3xl md:text-4xl font-serif font-light text-white mb-3">
               Why Choose Flourish Interiors
             </h2>
-            <p className="text-stone-600 max-w-2xl mx-auto">
+            <p className="text-stone-300 max-w-2xl mx-auto">
               Trusted by homeowners and businesses across Pakistan.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white rounded-xl p-6 border border-stone-200 hover:border-amber-400 transition-colors">
-              <Award className="w-10 h-10 text-amber-600 mb-3" />
-              <h3 className="font-serif text-lg text-stone-900 mb-2">Premium Quality</h3>
-              <p className="text-sm text-stone-600">Imported materials from certified manufacturers across China, Germany, Turkey, Switzerland, and Korea</p>
+            <div className="bg-stone-800/60 rounded-xl p-6 border border-stone-700 transition-colors">
+              <Award className="w-10 h-10 text-amber-400 mb-3" />
+              <h3 className="font-serif text-lg text-white mb-2">Premium Quality</h3>
+              <p className="text-sm text-stone-300">Imported materials from certified manufacturers across China, Germany, Turkey, Switzerland, and Korea</p>
             </div>
 
-            <div className="bg-white rounded-xl p-6 border border-stone-200 hover:border-amber-400 transition-colors">
-              <Zap className="w-10 h-10 text-amber-600 mb-3" />
-              <h3 className="font-serif text-lg text-stone-900 mb-2">Fast Installation</h3>
-              <p className="text-sm text-stone-600">Professional installation teams with years of experience. Completed projects with guaranteed quality</p>
+            <div className="bg-stone-800/60 rounded-xl p-6 border border-stone-700 transition-colors">
+              <Zap className="w-10 h-10 text-amber-400 mb-3" />
+              <h3 className="font-serif text-lg text-white mb-2">Fast Installation</h3>
+              <p className="text-sm text-stone-300">Professional installation teams with years of experience. Completed projects with guaranteed quality</p>
             </div>
 
-            <div className="bg-white rounded-xl p-6 border border-stone-200 hover:border-amber-400 transition-colors">
-              <Truck className="w-10 h-10 text-amber-600 mb-3" />
-              <h3 className="font-serif text-lg text-stone-900 mb-2">Reliable Delivery</h3>
-              <p className="text-sm text-stone-600">Quick and dependable nationwide delivery with careful handling and proper packaging</p>
+            <div className="bg-stone-800/60 rounded-xl p-6 border border-stone-700 transition-colors">
+              <Truck className="w-10 h-10 text-amber-400 mb-3" />
+              <h3 className="font-serif text-lg text-white mb-2">Reliable Delivery</h3>
+              <p className="text-sm text-stone-300">Quick and dependable nationwide delivery with careful handling and proper packaging</p>
             </div>
 
-            <div className="bg-white rounded-xl p-6 border border-stone-200 hover:border-amber-400 transition-colors">
-              <ShieldCheck className="w-10 h-10 text-amber-600 mb-3" />
-              <h3 className="font-serif text-lg text-stone-900 mb-2">Warranty & Support</h3>
-              <p className="text-sm text-stone-600">Comprehensive warranty on all products with dedicated after-sales support and maintenance</p>
+            <div className="bg-stone-800/60 rounded-xl p-6 border border-stone-700 transition-colors">
+              <ShieldCheck className="w-10 h-10 text-amber-400 mb-3" />
+              <h3 className="font-serif text-lg text-white mb-2">Warranty & Support</h3>
+              <p className="text-sm text-stone-300">Comprehensive warranty on all products with dedicated after-sales support and maintenance</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* --- CEO MESSAGE SECTION (moved above products) --- */}
+      <section className="py-16 md:py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
+            <span className="text-xs font-medium uppercase text-amber-700 tracking-widest block mb-2">Leadership</span>
+            <h2 className="text-3xl md:text-4xl font-serif font-light text-stone-900 mb-3">A Message from Our Founder & Creative Director</h2>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 items-center bg-stone-50 rounded-2xl p-6 md:p-10 border border-stone-200">
+            <div className="w-full h-64 md:h-80 rounded-2xl bg-stone-100 flex items-center justify-center overflow-hidden">
+              {/* Replace with actual image at public/images/ceo-photo.jpg when available */}
+              <Image src="/images/ceo-photo.jpg" alt="Founder & Creative Director" width={640} height={480} className="object-cover w-full h-full rounded-2xl" />
+            </div>
+
+            <div>
+              <p className="text-stone-700 leading-relaxed text-lg">
+                For me, interior design has never been just about filling a space it is about how colors, textures, and light transform the way we feel at home. I left the conventional corporate path to follow a singular passion: pushing the boundaries of traditional surface finishing and interior materials.
+              </p>
+              <p className="text-stone-700 leading-relaxed text-lg mt-4">
+                We founded this space to challenge the standard approach to home furnishing. Every material, tile, and palette in our collection is handpicked to encourage curiosity and spark bold choices. We don’t just supply materials; we partner with you to reimagine what your space can become. Welcome to a new perspective on design.
+              </p>
+              <div className="mt-6 text-right">
+                <span className="font-serif text-sm text-stone-900">— Omar Zulfiqar</span>
+                <div className="text-xs text-stone-500">Founder & Creative Director</div>
+              </div>
             </div>
           </div>
         </div>
@@ -394,6 +424,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      
 
       {/* --- CUSTOMER TESTIMONIALS SECTION --- */}
       <section className="bg-stone-100/70 py-16 md:py-20">
