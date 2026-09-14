@@ -90,7 +90,7 @@ const CATEGORIES = [
   {
     title: 'Ceilings',
     slug: 'ceiling',
-    desc: 'False Ceiling Systems, Gypsum Boards, Dampr Acoustic Tiles & POP Finishes',
+    desc: 'False Ceiling Systems, Gypsum Boards, Damper Acoustic Tiles & POP Finishes',
     icon: Grid,
     count: '4+ Styles'
   },

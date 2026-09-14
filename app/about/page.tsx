@@ -237,7 +237,7 @@ export default function AboutPage() {
   const products = [
     { name: 'Flooring', desc: 'Solid wood, German HDF laminate, SPC rigid core, vinyl & specialty flooring', icon: Layers },
     { name: 'Wall Coverings', desc: 'Imported wallpapers, custom murals, decorative 3D panels & acoustic walls', icon: Sparkles },
-    { name: 'Ceilings', desc: 'False ceiling systems, gypsum boards, Dampr acoustic tiles & POP finishes', icon: Grid },
+    { name: 'Ceilings', desc: 'False ceiling systems, gypsum boards, damper acoustic tiles & POP finishes', icon: Grid },
     { name: 'Window Coverings', desc: 'Motorized roller blinds, wooden blinds, zebra blinds, custom curtains & drapes', icon: Eye },
     { name: 'Doors', desc: 'PVC folding doors, solid wooden doors, aluminum sliding doors & hardware', icon: DoorClosed },
   ];
