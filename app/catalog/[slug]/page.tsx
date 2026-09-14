@@ -47,7 +47,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: `https://flourishinteriors.com/catalog/${product.slug}`,
     },
-    },
   };
 }
 
