@@ -40,6 +40,18 @@ const nextConfig = {
       },
       {
         protocol: 'https',
+        hostname: 'wallux.com.sg',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.prod.website-files.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
         hostname: 'www.imperialfloor.gr',
         port: '',
         pathname: '/**',
@@ -47,6 +59,18 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'primedecor.pk',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'cdn.shopify.com',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'hallmarkfloors.com',
         port: '',
         pathname: '/**',
       },

@@ -18,42 +18,43 @@ interface HeroSlide {
 
 const HERO_SLIDES: HeroSlide[] = [
   {
-    id: 'living-room',
-    badge: 'Luxury Living Interiors',
-    title: 'Elevate Your Space with',
-    titleItalic: 'Bespoke Furniture.',
+    id: 'wallpapers',
+    badge: 'Imported Wallpapers',
+    title: 'Walls That Tell',
+    titleItalic: 'Your Story',
     description:
-      'Discover handcrafted lounge seating, solid wood accents, and warm architectural textures designed for modern living.',
-    ctaText: 'Explore Living Collection',
-    ctaLink: '#products',
+      'Imported textured, vinyl and fabric wallpapers — rich patterns and finishes for striking feature and accent walls.',
+    ctaText: 'Explore Wallpapers',
+    ctaLink: '/catalog?category=wall-coverings',
     image:
-      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop',
+      'https://wallux.com.sg/wp-content/uploads/2026/07/3d-wallpaper-hero.png',
   },
   {
-    id: 'dining-decor',
-    badge: 'Modern Architectural Finishes',
-    title: 'Crafted Elegance for',
-    titleItalic: 'Contemporary Spaces.',
+    id: 'flooring',
+    badge: 'Engineered Flooring',
+    title: 'Warmth Underfoot',
+    titleItalic: 'Engineered & Solid',
     description:
-      'Transform every corner with curated interior arrangements, premium solid hardwood, and subtle decorative elements.',
-    ctaText: 'View Furniture Catalog',
-    ctaLink: '#products',
+      'Engineered & solid hardwood flooring durable, water-resistant planks available in oak, teak and modern finishes.',
+    ctaText: 'Browse Flooring',
+    ctaLink: '/catalog?category=flooring',
     image:
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=2000&auto=format&fit=crop',
+      'https://5.imimg.com/data5/SELLER/Default/2022/12/SI/SJ/PC/42226208/wpc-flooring.jpg',
   },
   {
-    id: 'warm-lounging',
-    badge: 'Minimalist Interior Aesthetics',
-    title: 'Harmonious Design for',
-    titleItalic: 'Sophisticated Living.',
+    id: 'blinds',
+    badge: 'Window Coverings',
+    title: 'Light & Privacy',
+    titleItalic: 'Blinds & Shades',
     description:
-      'Uncompromising quality meets functional comfort. Explore warm oak finishes, textured drapes, and statement pieces.',
-    ctaText: 'Request Consultation',
-    ctaLink: '#contact',
+      'Motorized and manual blinds, roller shades and elegant drapery — tailored solutions for light control and privacy.',
+    ctaText: 'See Window Coverings',
+    ctaLink: '/catalog?category=window-coverings',
     image:
-      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop',
+      'https://cdn.prod.website-files.com/605d169147d09561b4485ec3/659c84387b8d6079ea62d48a_image1-9.jpg',
   },
 ];
+
 
 export default function CleanHero() {
   const [currentIndex, setCurrentIndex] = useState(0);

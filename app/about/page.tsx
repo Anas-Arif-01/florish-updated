@@ -43,7 +43,7 @@ const ABOUT_HERO_SLIDES: HeroSlide[] = [
     description: 'Engineered oak, German HDF laminate, and rigid-core SPC flooring — surfaces that carry a decade of foot traffic without carrying a scratch.',
     ctaText: 'Explore Flooring Catalog',
     ctaLink: '/catalog?category=flooring',
-    image: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=2000&auto=format&fit=crop',
+    image: 'https://hallmarkfloors.com/wp-content/uploads/2018/11/Crestline-Solid-Stratton-Hickory-room.jpg',
   },
   {
     id: 'wall-panels',
@@ -53,7 +53,7 @@ const ABOUT_HERO_SLIDES: HeroSlide[] = [
     description: 'Acoustic wood slatted paneling, 3D accents, and luxury wall treatments that turn a plain wall into the first thing people notice.',
     ctaText: 'View Wall Coverings',
     ctaLink: '/catalog?category=wall-coverings',
-    image: 'https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=2000&auto=format&fit=crop',
+    image: 'https://cdn.shopify.com/s/files/1/0285/0779/9624/files/decorative-wall-panels-blog-post-2-1.webp?v=1756980906',
   },
   {
     id: 'custom-interiors',
@@ -86,8 +86,7 @@ function AboutHero() {
   const activeSlide = ABOUT_HERO_SLIDES[currentIndex];
 
   return (
-    <section className="relative w-full min-h-[40vh] md:min-h-[50vh] bg-stone-950 text-stone-100 flex items-center justify-center overflow-hidden py-8 md:py-12 px-4 sm:px-6 lg:px-8">
-      {/* Background Carousel Images */}
+    <section className="relative w-full min-h-[85vh] bg-stone-950 text-stone-100 flex items-center justify-center overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
       {ABOUT_HERO_SLIDES.map((slide, idx) => {
         const isActive = idx === currentIndex;
         return (
@@ -106,7 +105,6 @@ function AboutHero() {
                 isActive ? 'scale-105' : 'scale-100'
               }`}
             />
-            {/* Dark Aesthetic Gradients */}
             <div className="absolute inset-0 bg-stone-950/60" />
             <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-transparent to-stone-950/40" />
             <div className="absolute inset-0 bg-gradient-to-r from-stone-950/80 via-stone-950/40 to-transparent" />
@@ -114,56 +112,48 @@ function AboutHero() {
         );
       })}
 
-      {/* Hero Content */}
-      <div className="max-w-7xl mx-auto relative z-20 w-full flex flex-col justify-between h-full pt-2">
-        <div className="max-w-2xl my-auto">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-amber-300 uppercase tracking-wider mb-2.5 bg-amber-950/70 border border-amber-800/60 px-3 py-1 rounded-full backdrop-blur-md">
-            <Compass className="w-3 h-3 text-amber-400" /> {activeSlide.badge}
+      <div className="max-w-7xl mx-auto relative z-20 w-full flex flex-col justify-between min-h-[60vh]">
+        <div className="max-w-3xl my-auto pt-8">
+          <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-300 uppercase tracking-widest mb-4 bg-amber-950/70 border border-amber-800/60 px-3.5 py-1.5 rounded-full backdrop-blur-md">
+            <Compass className="w-3.5 h-3.5 text-amber-400" /> {activeSlide.badge}
           </div>
 
-          {/* Heading */}
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-light tracking-tight text-white mb-2.5 font-serif leading-tight">
+          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight text-white mb-6 font-serif leading-tight">
             {activeSlide.title}{' '}
             <span className="font-normal text-amber-200/90 italic">
               {activeSlide.titleItalic}
             </span>
           </h1>
 
-          {/* Short Description */}
-          <p className="text-sm sm:text-base text-stone-300 max-w-xl font-light leading-relaxed mb-5">
+          <p className="text-lg sm:text-xl text-stone-300 max-w-2xl font-light leading-relaxed mb-8">
             {activeSlide.description}
           </p>
 
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-4">
             <Link
               href={activeSlide.ctaLink}
-              className="px-6 py-2.5 bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold rounded-lg text-xs uppercase tracking-wider transition-all shadow-md"
+              className="px-8 py-3.5 bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg"
             >
               {activeSlide.ctaText}
             </Link>
-            <a
-              href="https://wa.me/923299906666"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-2.5 bg-stone-900/80 hover:bg-stone-800 text-stone-200 border border-stone-700/80 font-medium rounded-lg text-xs uppercase tracking-wider backdrop-blur-md transition-colors"
+            <Link
+              href="#contact"
+              className="px-8 py-3.5 bg-stone-900/80 hover:bg-stone-800 text-stone-200 border border-stone-700/80 font-medium rounded-xl text-xs uppercase tracking-wider backdrop-blur-md transition-colors"
             >
-              Get Consultation
-            </a>
+              Contact Designer
+            </Link>
           </div>
         </div>
 
-        {/* Slide Controls */}
-        <div className="flex items-center justify-between pt-4 mt-6 border-t border-stone-800/60">
-          <div className="flex items-center gap-1.5">
+        <div className="flex items-center justify-between pt-8 border-t border-stone-800/60">
+          <div className="flex items-center gap-2">
             {ABOUT_HERO_SLIDES.map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === currentIndex ? 'w-6 bg-amber-400' : 'w-2 bg-stone-700 hover:bg-stone-500'
+                  idx === currentIndex ? 'w-8 bg-amber-400' : 'w-2 bg-stone-700 hover:bg-stone-500'
                 }`}
               />
             ))}
@@ -173,14 +163,14 @@ function AboutHero() {
             <button
               onClick={prevSlide}
               aria-label="Previous Slide"
-              className="p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white hover:bg-amber-600 hover:border-amber-600 transition-all backdrop-blur-md"
+              className="p-3 rounded-xl bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white hover:bg-amber-600 hover:border-amber-600 transition-all backdrop-blur-md"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={nextSlide}
               aria-label="Next Slide"
-              className="p-2 rounded-lg bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white hover:bg-amber-600 hover:border-amber-600 transition-all backdrop-blur-md"
+              className="p-3 rounded-xl bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white hover:bg-amber-600 hover:border-amber-600 transition-all backdrop-blur-md"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { BriefcaseBusiness, Camera, Globe2, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 
@@ -12,12 +13,13 @@ export default function Footer() {
           {/* Brand Section */}
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 text-white shadow-sm flex items-center justify-center ring-1 ring-amber-200">
-                <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" aria-hidden="true">
-                  <path d="M3 11.5L12 4l9 7.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M5.5 10.5V19h13v-8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M10.5 19v-6h3v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+              <div className="relative h-10 w-10 shrink-0">
+                <Image
+                  src="/flourish logo.png"
+                  alt="Flourish Interiors logo"
+                  fill
+                  className="object-contain"
+                />
               </div>
               <span className="font-extrabold text-slate-100 text-lg">
                 Flourish <span className="text-amber-400">Interiors</span>

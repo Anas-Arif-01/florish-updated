@@ -29,6 +29,7 @@ const TESTIMONIALS = [
     rating: 5,
     content:
       'An exceptional experience with Flourish Interiors. The team was cooperative, committed, and genuinely focused on delivering quality products and a smooth process from start to finish.',
+    reviewUrl: 'https://share.google/jU3Y6ub9wZ5hzKSUj',
   },
   {
     name: 'Farooqmalaysia21',
@@ -36,6 +37,7 @@ const TESTIMONIALS = [
     rating: 5,
     content:
       'From the moment we visited, we were impressed by the wide range of premium materials and the helpful guidance throughout the selection process.',
+    reviewUrl: 'https://share.google/1A5oGTX9ha543zXOo',
   },
   {
     name: 'Sabih Qazi',
@@ -43,6 +45,7 @@ const TESTIMONIALS = [
     rating: 5,
     content:
       'Excellent experience with very professional people. They guided us very well and made the entire journey feel easy and stress-free.',
+    reviewUrl: 'https://share.google/kGrnBsgE4CFBEdDXK',
   },
   {
     name: 'Adnan Shamim',
@@ -50,6 +53,7 @@ const TESTIMONIALS = [
     rating: 5,
     content:
       'The wall designs and installation quality were outstanding. The team helped us choose the right look for our space and executed it beautifully.',
+    reviewUrl: 'https://share.google/jU3Y6ub9wZ5hzKSUj',
   },
   {
     name: 'Sana Bilal',
@@ -57,6 +61,7 @@ const TESTIMONIALS = [
     rating: 5,
     content:
       'Our experience was smooth, professional, and incredibly detailed. The recommendations were practical and the final finish exceeded expectations.',
+    reviewUrl: 'https://share.google/AHiteHXpcIRKfsiTS',
   },
   {
     name: 'Hammad Raza',
@@ -185,8 +190,8 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-2 gap-8 items-center bg-stone-50 rounded-2xl p-6 md:p-10 border border-stone-200">
             <div className="w-full h-64 md:h-80 rounded-2xl bg-stone-100 flex items-center justify-center overflow-hidden">
-              {/* Replace with actual image at public/images/ceo-photo.jpg when available */}
-              <Image src="/images/ceo-photo.jpg" alt="Founder & Creative Director" width={640} height={480} className="object-cover w-full h-full rounded-2xl" />
+              {/* Replace with actual image at public/images/ceo-photo.svg when available */}
+              <Image src="/images/ceo-photo.svg" alt="Founder & Creative Director" width={640} height={480} className="object-cover w-full h-full rounded-2xl" />
             </div>
 
             <div>
