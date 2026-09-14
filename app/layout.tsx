@@ -20,7 +20,7 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: 'Flourish Interiors - Premium Flooring, Wall Coverings & Design Solutions',
-  description: 'Premium interior solutions including imported flooring, wall coverings, ceilings, window treatments, and doors. Professional installation and consultation services available.',
+  description: 'Transform your home with premium imported floors, wall and window coverings — bold materials, expert installation, and design that makes rooms feel extraordinary.',
   keywords: Array.from(new Set([
     'flooring', 'laminate', 'wood flooring', 'wall coverings', 'false ceiling', 'window blinds', 'interior design', 'Islamabad', 'Pakistan',
     ...PRODUCTS.map(p => p.title),
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   authors: [{ name: 'Flourish Interiors' }],
   openGraph: {
     title: 'Flourish Interiors - Premium Interior Design Solutions',
-    description: 'Transform your space with our premium flooring, wall coverings, ceilings, and design solutions.',
+    description: 'Transform your home with premium imported floors, wall and window coverings — bold materials, expert installation, and design that makes rooms feel extraordinary.',
     type: 'website',
     url: 'https://flourishinteriors.com.pk',
     images: [
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Flourish Interiors - Premium Interior Design Solutions',
-    description: 'Transform your space with our premium flooring, wall coverings, ceilings, and design solutions.',
+    description: 'Transform your home with premium imported floors, wall and window coverings — bold materials, expert installation, and design that makes rooms feel extraordinary.',
     images: ['https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop'],
   },
   robots: {
