@@ -69,7 +69,7 @@ const FAQS = [
   {
     question: 'Which areas do you serve?',
     answer:
-      'We provide interior materials, design guidance, and installation services across Pakistan, while our local SEO and core project focus remains centered on Islamabad, Rawalpindi, and Taxila.',
+      'We provide interior materials, design guidance, and installation services across Pakistan.',
   },
 ];
 

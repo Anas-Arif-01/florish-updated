@@ -311,7 +311,7 @@ export default function AboutPage() {
               Why Choose Flourish Interiors
             </h2>
             <p className="text-stone-600 max-w-2xl mx-auto">
-              Global materials. Local mastery. Trusted by homeowners, architects, and businesses across Pakistan, with strong local expertise in Islamabad, Rawalpindi, and Taxila.
+              Global materials. Local mastery. Trusted by homeowners, architects, and businesses across Pakistan.
             </p>
           </div>
 
