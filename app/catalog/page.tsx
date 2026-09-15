@@ -5,11 +5,11 @@ import { PRODUCTS } from '@/data/products';
 import { ArrowRight, Layers } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Product Catalog - Flooring, Wall Coverings & Interior Solutions | Flourish Interiors',
+  title: 'Product Catalog Flooring, Wall Coverings & Interior Solutions | Flourish Interiors',
   description: 'Browse our comprehensive catalog of premium flooring, wall coverings, ceilings, window blinds, and doors. Imported and curated products for residential and commercial spaces.',
   keywords: 'flooring catalog, wall coverings, ceiling systems, window blinds, interior products, Islamabad, Pakistan',
   openGraph: {
-    title: 'Product Catalog - Flourish Interiors',
+    title: 'Product Catalog Flourish Interiors',
     description: 'Premium interior products catalog',
     type: 'website',
     url: 'https://flourishinteriors.com/catalog',

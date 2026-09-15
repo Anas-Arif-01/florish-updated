@@ -621,7 +621,7 @@ const BASE_PRODUCTS: Product[] = [
     category: 'ceiling',
     subCategory: 'Ceilings',
     specs: { 
-      types: ['Gypsum Ceiling', 'Damper Ceiling', 'POP Ceiling', 'PVC Ceiling'],
+      types: ['Gypsum Ceiling', 'Dumpa Ceiling', 'POP Ceiling', 'PVC Ceiling'],
       warranty: '3-5 Years',
       installation: 'Professional Installation Required'
     },

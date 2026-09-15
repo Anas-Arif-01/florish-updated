@@ -15,7 +15,7 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-2 mb-4">
               <div className="relative h-10 w-10 shrink-0">
                 <Image
-                  src="/flourish logo.png"
+                  src="/header logo BG.png"
                   alt="Flourish Interiors logo"
                   fill
                   className="object-contain"

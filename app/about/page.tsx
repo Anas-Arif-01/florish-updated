@@ -237,7 +237,7 @@ export default function AboutPage() {
   const products = [
     { name: 'Flooring', desc: 'Solid wood, German HDF laminate, SPC rigid core, vinyl & specialty flooring', icon: Layers },
     { name: 'Wall Coverings', desc: 'Imported wallpapers, custom murals, decorative 3D panels & acoustic walls', icon: Sparkles },
-    { name: 'Ceilings', desc: 'False ceiling systems, gypsum boards, damper acoustic tiles & POP finishes', icon: Grid },
+    { name: 'Ceilings', desc: 'False ceiling systems, gypsum boards, dumpa acoustic tiles & POP finishes', icon: Grid },
     { name: 'Window Coverings', desc: 'Motorized roller blinds, wooden blinds, zebra blinds, custom curtains & drapes', icon: Eye },
     { name: 'Doors', desc: 'PVC folding doors, solid wooden doors, aluminum sliding doors & hardware', icon: DoorClosed },
   ];
@@ -262,7 +262,7 @@ export default function AboutPage() {
                 Flourish Interiors exists for one reason: spaces should feel as good as they look. We deal in solid hardwood flooring, German-engineered HDF laminate, rigid-core SPC vinyl, and architectural wall paneling — sourced directly from certified manufacturers across Germany, Turkey, Switzerland, Korea, and China, not resold through layers of middlemen. That means better pricing, verified quality, and surfaces built to hold up under real life, not just showroom lighting.
               </p>
               <p className="text-stone-600 mb-4 leading-relaxed">
-                From concept to final handover, we manage the entire journey ourselves — design consultation, material selection, procurement, and precision installation — for architects, developers, homeowners, and businesses across Pakistan. We don't outsource the parts that matter: every project gets a crew that has laid this exact material before, because a floor, a wall, or a ceiling is only as good as the hands that install it.
+                From concept to final handover, we manage the entire journey ourselves — design consultation, material selection, procurement, and precision installation — for architects, developers, homeowners, and businesses across Islamabad, Rawalpindi, and Taxila. We don't outsource the parts that matter: every project gets a crew that has laid this exact material before, because a floor, a wall, or a ceiling is only as good as the hands that install it.
               </p>
               <p className="text-stone-600 leading-relaxed">
                 Our vision reaches beyond any single project. We're building the name people call first — the supplier architects trust to match the sample, the timeline they can plan around, and the finish that still looks right five years after the crew has packed up and gone home.
@@ -280,6 +280,22 @@ export default function AboutPage() {
               </div>
             </div>
                 
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-amber-50/60 border-y border-amber-100 py-12 md:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto">
+            <span className="text-xs font-medium uppercase text-amber-700 tracking-widest block mb-2">
+              Service Area
+            </span>
+            <h2 className="text-3xl md:text-4xl font-serif font-light text-stone-900 mb-4">
+              Serving Islamabad, Rawalpindi & Taxila
+            </h2>
+            <p className="text-stone-600 leading-relaxed text-base md:text-lg">
+              We provide premium interior materials, design guidance, and professional installation services across Islamabad, Rawalpindi, and Taxila for homes, offices, builders, and commercial projects. Chat with our team today to discuss your flooring, wall coverings, ceiling, or window treatment requirements in your area.
+            </p>
           </div>
         </div>
       </section>

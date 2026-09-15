@@ -19,18 +19,18 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: 'Flourish Interiors - Premium Flooring, Wall Coverings & Design Solutions',
-  description: 'Transform your home with premium imported floors, wall and window coverings — bold materials, expert installation, and design that makes rooms feel extraordinary.',
+  title: 'Flourish Interiors Premium Flooring, Wall Coverings & Design Solutions in Islamabad, Rawalpindi & Taxila',
+  description: 'Flourish Interiors provides premium flooring, wall coverings, ceiling systems, and interior design solutions across Islamabad, Rawalpindi, and Taxila with expert installation and imported materials.',
   keywords: Array.from(new Set([
-    'flooring', 'laminate', 'wood flooring', 'wall coverings', 'false ceiling', 'window blinds', 'interior design', 'Islamabad', 'Pakistan',
+    'flooring in Islamabad', 'wall coverings in Rawalpindi', 'interior design Taxila', 'Islamabad interior solutions', 'Rawalpindi interior design', 'Taxila interior services', 'flooring', 'laminate', 'wood flooring', 'wall coverings', 'false ceiling', 'window blinds', 'interior design', 'Islamabad', 'Rawalpindi', 'Taxila', 'Pakistan',
     ...PRODUCTS.map(p => p.title),
     ...PRODUCTS.map(p => p.subCategory),
     ...PRODUCTS.flatMap(p => p.features || []),
   ])).slice(0, 80).join(', '),
   authors: [{ name: 'Flourish Interiors' }],
   openGraph: {
-    title: 'Flourish Interiors - Premium Interior Design Solutions',
-    description: 'Transform your home with premium imported floors, wall and window coverings — bold materials, expert installation, and design that makes rooms feel extraordinary.',
+    title: 'Flourish Interiors Interior Design & Materials in Islamabad, Rawalpindi & Taxila',
+    description: 'Premium flooring, wall coverings, window treatments, and design solutions for homes and businesses in Islamabad, Rawalpindi, and Taxila.',
     type: 'website',
     url: 'https://flourishinteriors.com.pk',
     images: [
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Flourish Interiors - Premium Interior Design Solutions',
-    description: 'Transform your home with premium imported floors, wall and window coverings — bold materials, expert installation, and design that makes rooms feel extraordinary.',
+    title: 'Flourish Interiors Premium Interior Design Solutions in Islamabad, Rawalpindi & Taxila',
+    description: 'Premium flooring, wall coverings, and interior material services for homes and businesses in Islamabad, Rawalpindi, and Taxila.',
     images: ['https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1200&auto=format&fit=crop'],
   },
   robots: {
@@ -76,6 +76,7 @@ export default function RootLayout({
               name: 'Flourish Interiors',
               url: 'https://flourishinteriors.com.pk',
               logo: 'https://flourishinteriors.com.pk/favicon.svg',
+              areaServed: ['Islamabad', 'Rawalpindi', 'Taxila'],
               sameAs: [
                 'https://www.facebook.com/',
                 'https://www.instagram.com/',
