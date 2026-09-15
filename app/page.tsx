@@ -66,6 +66,11 @@ const FAQS = [
     answer:
       'We import certified materials from manufacturers in China, Germany, Turkey, Switzerland, and Korea, and select each one for durability as well as finish.',
   },
+  {
+    question: 'Which areas do you serve?',
+    answer:
+      'We currently provide our interior materials, design guidance, and installation services in Islamabad, Rawalpindi, and Taxila only.',
+  },
 ];
 
 const TESTIMONIALS = [

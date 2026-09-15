@@ -196,7 +196,7 @@ export default function AboutPage() {
     {
       icon: Truck,
       title: 'Reliable Delivery',
-      description: 'Quick and dependable nationwide delivery with careful handling and proper packaging for projects across Pakistan.',
+      description: 'Quick and dependable delivery across Islamabad, Rawalpindi, and Taxila with careful handling and proper packaging for every project.',
     },
     {
       icon: ShieldCheck,
@@ -311,7 +311,7 @@ export default function AboutPage() {
               Why Choose Flourish Interiors
             </h2>
             <p className="text-stone-600 max-w-2xl mx-auto">
-              Global materials. Local mastery. Trusted by homeowners, architects, and businesses across Pakistan who need it done once, done right.
+              Global materials. Local mastery. Trusted by homeowners, architects, and businesses in Islamabad, Rawalpindi, and Taxila who need it done once, done right.
             </p>
           </div>
 
