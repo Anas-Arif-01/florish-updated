@@ -294,7 +294,7 @@ export default function AboutPage() {
               Serving Islamabad, Rawalpindi & Taxila
             </h2>
             <p className="text-stone-600 leading-relaxed text-base md:text-lg">
-              We provide premium interior materials, design guidance, and professional installation services across Islamabad, Rawalpindi, and Taxila for homes, offices, builders, and commercial projects. Chat with our team today to discuss your flooring, wall coverings, ceiling, or window treatment requirements in your area.
+              We provide premium interior materials, design guidance, and professional installation services across Pakistan, with a strong local focus on Islamabad, Rawalpindi, and Taxila for homes, offices, builders, and commercial projects. Chat with our team today to discuss your flooring, wall coverings, ceiling, or window treatment requirements in your area.
             </p>
           </div>
         </div>
@@ -311,7 +311,7 @@ export default function AboutPage() {
               Why Choose Flourish Interiors
             </h2>
             <p className="text-stone-600 max-w-2xl mx-auto">
-              Global materials. Local mastery. Trusted by homeowners, architects, and businesses in Islamabad, Rawalpindi, and Taxila who need it done once, done right.
+              Global materials. Local mastery. Trusted by homeowners, architects, and businesses across Pakistan, with strong local expertise in Islamabad, Rawalpindi, and Taxila.
             </p>
           </div>
 

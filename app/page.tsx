@@ -69,7 +69,7 @@ const FAQS = [
   {
     question: 'Which areas do you serve?',
     answer:
-      'We currently provide our interior materials, design guidance, and installation services in Islamabad, Rawalpindi, and Taxila only.',
+      'We provide interior materials, design guidance, and installation services across Pakistan, while our local SEO and core project focus remains centered on Islamabad, Rawalpindi, and Taxila.',
   },
 ];
 
@@ -240,7 +240,7 @@ export default function HomePage() {
               Why Choose Flourish Interiors
             </h2>
             <p className="text-stone-300 max-w-2xl mx-auto">
-              Trusted by homeowners and businesses across Pakistan.
+              Trusted by homeowners and businesses across Pakistan, with strong local expertise in Islamabad, Rawalpindi, and Taxila.
             </p>
           </div>
 
