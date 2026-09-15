@@ -47,11 +47,6 @@ const STATS = [
 // so nothing here promises something the rest of the site doesn't.
 const FAQS = [
   {
-    question: 'Is Flourish Interiors a furniture store?',
-    answer:
-      'No. We specialize in fitted interior surfaces and finishes — flooring, wall coverings, ceilings, window coverings, and doors. We don\u2019t sell sofas, tables, or other movable furniture.',
-  },
-  {
     question: 'Can I see or feel a material before I order it?',
     answer:
       'Yes. After your initial consultation, our team brings physical samples for you to review in person, so you can judge the texture, finish, and color in your own space before committing.',
