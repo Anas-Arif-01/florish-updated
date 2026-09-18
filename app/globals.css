@@ -63,3 +63,86 @@ body {
     transform: none;
   }
 }
+/* =========================================================
+   ANIMATION KEYFRAMES
+========================================================= */
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes carouselIn {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.animate-carousel-in {
+  animation: carouselIn 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* =========================================================
+   HIDE SCROLLBAR
+========================================================= */
+
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* =========================================================
+   VERTICAL IMAGE MARQUEE
+========================================================= */
+
+.marquee-col {
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.marquee-up {
+  animation-name: marqueeUp;
+  animation-duration: 40s;
+}
+
+.marquee-down {
+  animation-name: marqueeDown;
+  animation-duration: 45s;
+}
+
+.marquee-col:hover,
+.relative:hover > .marquee-col {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeUp {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+
+@keyframes marqueeDown {
+  from { transform: translateY(-50%); }
+  to   { transform: translateY(0); }
+}
+
+/* =========================================================
+   FOCUS RING
+========================================================= */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #d97706;
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   ACCESSIBILITY — reduced motion
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-col { animation: none !important; }
+}
