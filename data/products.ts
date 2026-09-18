@@ -9,6 +9,8 @@ export interface Product {
     origin?: string;
     thickness?: string[];
     finishes?: string[];
+    style?: string;
+    color?: string;
     material?: string;
     types?: string[];
     finish?: string;
