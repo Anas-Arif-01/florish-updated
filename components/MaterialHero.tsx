@@ -23,7 +23,7 @@ const HERO_SLIDES: HeroSlide[] = [
     title: 'Walls That Tell',
     titleItalic: 'Your Story',
     description:
-      'Imported textured, vinyl and fabric wallpapers — rich patterns and finishes for striking feature and accent walls.',
+      'Imported textured, vinyl and fabric wallpapers rich patterns and finishes for striking feature and accent walls.',
     ctaText: 'Explore Wallpapers',
     ctaLink: '/catalog?category=wall-coverings',
     image:
@@ -47,14 +47,13 @@ const HERO_SLIDES: HeroSlide[] = [
     title: 'Light & Privacy',
     titleItalic: 'Blinds & Shades',
     description:
-      'Motorized and manual blinds, roller shades and elegant drapery — tailored solutions for light control and privacy.',
+      'Motorized and manual blinds, roller shades and elegant drapery tailored solutions for light control and privacy.',
     ctaText: 'See Window Coverings',
     ctaLink: '/catalog?category=window-coverings',
     image:
       'https://cdn.prod.website-files.com/605d169147d09561b4485ec3/659c84387b8d6079ea62d48a_image1-9.jpg',
   },
 ];
-
 
 export default function CleanHero() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -64,7 +63,9 @@ export default function CleanHero() {
   }, []);
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+    setCurrentIndex(
+      (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+    );
   };
 
   useEffect(() => {
@@ -75,7 +76,7 @@ export default function CleanHero() {
   const activeSlide = HERO_SLIDES[currentIndex];
 
   return (
-    <section className="relative w-full min-h-[85vh] bg-stone-950 text-stone-100 flex items-center justify-center overflow-hidden py-20 px-4 sm:px-6 lg:px-8">
+    <section className="relative flex min-h-[85vh] w-full items-center justify-center overflow-hidden bg-[#2E1F42] px-4 py-20 text-[#E6D9F0] sm:px-6 lg:px-8">
       {/* Background Carousel Images (Interior Furniture Focused) */}
       {HERO_SLIDES.map((slide, idx) => {
         const isActive = idx === currentIndex;
@@ -83,7 +84,9 @@ export default function CleanHero() {
           <div
             key={slide.id}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              isActive ? 'opacity-100 z-0' : 'opacity-0 z-0 pointer-events-none'
+              isActive
+                ? 'z-0 opacity-100'
+                : 'pointer-events-none z-0 opacity-0'
             }`}
           >
             <Image
@@ -95,32 +98,33 @@ export default function CleanHero() {
                 isActive ? 'scale-105' : 'scale-100'
               }`}
             />
-            {/* Dark Aesthetic Gradients for Readability */}
-            <div className="absolute inset-0 bg-stone-950/60" />
-            <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-transparent to-stone-950/40" />
-            <div className="absolute inset-0 bg-gradient-to-r from-stone-950/80 via-stone-950/40 to-transparent" />
-          </div>
+            {/* Plum Aesthetic Gradients for Readability (theme-aligned) */}
+          <div className="absolute inset-0 bg-[#2E1F42]/35" />
+<div className="absolute inset-0 bg-gradient-to-t from-[#2E1F42]/55 via-transparent to-[#2E1F42]/15" />
+<div className="absolute inset-0 bg-gradient-to-r from-[#2E1F42]/45 via-[#2E1F42]/20 to-transparent" />
+</div>
         );
       })}
 
       {/* Main Hero Content */}
-      <div className="max-w-7xl mx-auto relative z-20 w-full flex flex-col justify-between min-h-[60vh]">
-        <div className="max-w-3xl my-auto pt-8">
+      <div className="relative z-20 mx-auto flex min-h-[60vh] w-full max-w-7xl flex-col justify-between">
+        <div className="my-auto max-w-3xl pt-8">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-300 uppercase tracking-widest mb-4 bg-amber-950/70 border border-amber-800/60 px-3.5 py-1.5 rounded-full backdrop-blur-md">
-            <Compass className="w-3.5 h-3.5 text-amber-400" /> {activeSlide.badge}
+          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#FFAFCC]/40 bg-[#FFAFCC]/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#FFC8DD] backdrop-blur-md">
+            <Compass className="h-3.5 w-3.5 text-[#FFAFCC]" />
+            {activeSlide.badge}
           </div>
 
           {/* Heading */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-light tracking-tight text-white mb-6 font-serif leading-tight">
+          <h1 className="mb-6 font-serif text-4xl font-light leading-tight tracking-tight text-white sm:text-6xl lg:text-7xl">
             {activeSlide.title} <br />
-            <span className="font-normal text-amber-200/90 italic">
+            <span className="bg-[linear-gradient(90deg,#FFC8DD,#CDB4DB,#A2D2FF)] bg-clip-text font-normal italic text-transparent">
               {activeSlide.titleItalic}
             </span>
           </h1>
 
           {/* Description */}
-          <p className="text-lg sm:text-xl text-stone-300 max-w-2xl font-light leading-relaxed mb-8">
+          <p className="mb-8 max-w-2xl text-lg font-light leading-relaxed text-[#E6D9F0] sm:text-xl">
             {activeSlide.description}
           </p>
 
@@ -128,13 +132,13 @@ export default function CleanHero() {
           <div className="flex flex-wrap items-center gap-4">
             <Link
               href={activeSlide.ctaLink}
-              className="px-8 py-3.5 bg-amber-600 hover:bg-amber-500 text-stone-950 font-bold rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg"
+              className="rounded-full border border-white/70 bg-[linear-gradient(135deg,#FFAFCC,#FFC8DD)] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-[#3B2A4F] shadow-[0_10px_28px_-12px_rgba(255,110,165,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-12px_rgba(255,110,165,0.9)]"
             >
               {activeSlide.ctaText}
             </Link>
             <Link
               href="#contact"
-              className="px-8 py-3.5 bg-stone-900/80 hover:bg-stone-800 text-stone-200 border border-stone-700/80 font-medium rounded-xl text-xs uppercase tracking-wider backdrop-blur-md transition-colors"
+              className="rounded-full border border-white/35 bg-white/10 px-8 py-3.5 text-xs font-medium uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:border-white/70 hover:bg-white/20"
             >
               Contact Designer
             </Link>
@@ -142,7 +146,7 @@ export default function CleanHero() {
         </div>
 
         {/* Navigation & Controls */}
-        <div className="flex items-center justify-between pt-8 border-t border-stone-800/60">
+        <div className="flex items-center justify-between border-t border-white/15 pt-8">
           {/* Slide Indicators */}
           <div className="flex items-center gap-2">
             {HERO_SLIDES.map((_, idx) => (
@@ -151,29 +155,31 @@ export default function CleanHero() {
                 onClick={() => setCurrentIndex(idx)}
                 aria-label={`Go to slide ${idx + 1}`}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
-                  idx === currentIndex ? 'w-8 bg-amber-400' : 'w-2 bg-stone-700 hover:bg-stone-500'
+                  idx === currentIndex
+                    ? 'w-8 bg-[#FFAFCC]'
+                    : 'w-2 bg-white/25 hover:bg-white/50'
                 }`}
               />
             ))}
           </div>
 
           {/* Manual Arrows */}
-          <div className="flex items-center gap-2">
+          {/* <div className="flex items-center gap-2">
             <button
               onClick={prevSlide}
               aria-label="Previous Slide"
-              className="p-3 rounded-xl bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white hover:bg-amber-600 hover:border-amber-600 transition-all backdrop-blur-md"
+              className="rounded-xl border border-white/25 bg-white/10 p-3 text-white/80 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#FFAFCC] hover:bg-[#FFAFCC] hover:text-[#3B2A4F]"
             >
-              <ChevronLeft className="w-4 h-4" />
+              <ChevronLeft className="h-4 w-4" />
             </button>
             <button
               onClick={nextSlide}
               aria-label="Next Slide"
-              className="p-3 rounded-xl bg-stone-900/80 border border-stone-800 text-stone-300 hover:text-white hover:bg-amber-600 hover:border-amber-600 transition-all backdrop-blur-md"
+              className="rounded-xl border border-white/25 bg-white/10 p-3 text-white/80 backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-[#FFAFCC] hover:bg-[#FFAFCC] hover:text-[#3B2A4F]"
             >
-              <ChevronRight className="w-4 h-4" />
+              <ChevronRight className="h-4 w-4" />
             </button>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

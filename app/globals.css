@@ -3,6 +3,9 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Theme-aligned focus ring (matches --fl-lavender-deep) */
+  --focus-ring: #9D7FB5;
 }
 
 @theme inline {
@@ -12,60 +15,33 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/*
+  Dark-mode body colors disabled — the site is a fixed pastel palette.
+  If you later add real dark mode, re-enable and scope it via a
+  `.theme-dark` class instead of `prefers-color-scheme`, so the
+  homepage never gets a system-driven flip.
+*/
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  /* Prevent iOS rubber-band revealing a dark strip behind .fl-root */
+  overscroll-behavior-y: none;
 }
 
-@keyframes fadeUp {
-  0% {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes floatSoft {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.reveal-card {
-  opacity: 0;
-  animation: fadeUp 0.7s ease forwards;
-}
-
-.reveal-card:hover {
-  animation: floatSoft 3s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal-card,
-  .reveal-card:hover {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-}
 /* =========================================================
    ANIMATION KEYFRAMES
 ========================================================= */
+
+@keyframes fadeUp {
+  0%   { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatSoft {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
 
 @keyframes fadeSlide {
   from { opacity: 0; transform: translateY(12px); }
@@ -77,6 +53,19 @@ body {
   to   { opacity: 1; transform: translateX(0); }
 }
 
+/* =========================================================
+   ANIMATION UTILITIES
+========================================================= */
+
+.reveal-card {
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.reveal-card:hover {
+  animation: floatSoft 3s ease-in-out infinite;
+}
+
 .animate-carousel-in {
   animation: carouselIn 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -86,7 +75,10 @@ body {
 ========================================================= */
 
 .scrollbar-hide::-webkit-scrollbar { display: none; }
-.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
 
 /* =========================================================
    VERTICAL IMAGE MARQUEE
@@ -98,15 +90,8 @@ body {
   will-change: transform;
 }
 
-.marquee-up {
-  animation-name: marqueeUp;
-  animation-duration: 40s;
-}
-
-.marquee-down {
-  animation-name: marqueeDown;
-  animation-duration: 45s;
-}
+.marquee-up   { animation-name: marqueeUp;   animation-duration: 40s; }
+.marquee-down { animation-name: marqueeDown; animation-duration: 45s; }
 
 .marquee-col:hover,
 .relative:hover > .marquee-col {
@@ -124,13 +109,14 @@ body {
 }
 
 /* =========================================================
-   FOCUS RING
+   FOCUS RING — theme-aligned
 ========================================================= */
 
 button:focus-visible,
-a:focus-visible {
-  outline: 2px solid #d97706;
-  outline-offset: 2px;
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 /* =========================================================
@@ -145,4 +131,9 @@ a:focus-visible {
     scroll-behavior: auto !important;
   }
   .marquee-col { animation: none !important; }
+  .reveal-card, .reveal-card:hover {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
