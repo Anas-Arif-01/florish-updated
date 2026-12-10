@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrated black aluminium framed glass sliding door</title>
+  <defs>
+    <linearGradient id="room" x2="0" y2="1"><stop stop-color="#d9e3df"/><stop offset="1" stop-color="#a8b8b3"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#eaf3f0" stop-opacity=".92"/><stop offset=".52" stop-color="#a8c2bc" stop-opacity=".55"/><stop offset="1" stop-color="#eff4eb" stop-opacity=".86"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#room)"/>
+  <path d="M0 650h1200v150H0z" fill="#9d8b72"/>
+  <path d="M230 70h740v640H230z" fill="#171c1b"/>
+  <path d="M250 90h340v600H250z" fill="url(#glass)" stroke="#333a37" stroke-width="12"/>
+  <path d="M610 90h340v600H610z" fill="url(#glass)" stroke="#333a37" stroke-width="12"/>
+  <path d="M270 110 555 110 355 670 270 670z" fill="#fff" opacity=".19"/>
+  <path d="M630 110h285L720 670h-90z" fill="#fff" opacity=".22"/>
+  <path d="M590 85v620M610 85v620" stroke="#111716" stroke-width="12"/>
+  <path d="M580 340h15v120h-15z" fill="#b7b9b2"/>
+  <path d="M250 700h700" stroke="#54534e" stroke-width="14"/>
+</svg>

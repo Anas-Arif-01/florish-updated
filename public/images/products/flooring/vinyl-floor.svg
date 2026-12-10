@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrated resilient vinyl flooring planks</title>
+  <defs>
+    <linearGradient id="base" x2="1" y2="1">
+      <stop stop-color="#d8c6a9"/>
+      <stop offset="1" stop-color="#96744f"/>
+    </linearGradient>
+    <linearGradient id="plank" x2="1" y2=".2">
+      <stop stop-color="#d8c7a6"/>
+      <stop offset=".48" stop-color="#b39a76"/>
+      <stop offset="1" stop-color="#8f7658"/>
+    </linearGradient>
+    <pattern id="grain" width="180" height="800" patternUnits="userSpaceOnUse">
+      <path d="M26 0q28 120 4 230t12 260q18 125-6 310M70 0q-20 142 6 260t-3 270q-10 110 9 270M132 0q20 140-5 290t9 270q12 120-3 240" fill="none" stroke="#6b5034" stroke-opacity=".28" stroke-width="5"/>
+      <path d="M4 175q60-22 136 0M18 530q72 20 145-2" fill="none" stroke="#eee0c4" stroke-opacity=".35" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#base)"/>
+  <g fill="url(#plank)" stroke="#725a3f" stroke-width="7">
+    <path d="M0 0h395v260H0zM405 0h395v260H405zM810 0h390v260H810z"/>
+    <path d="M0 270h260v260H0zM270 270h395v260H270zM675 270h525v260H675z"/>
+    <path d="M0 540h395v260H0zM405 540h395v260H405zM810 540h390v260H810z"/>
+  </g>
+  <g fill="url(#grain)" opacity=".8">
+    <path d="M0 0h395v260H0zM405 0h395v260H405zM810 0h390v260H810z"/>
+    <path d="M0 270h260v260H0zM270 270h395v260H270zM675 270h525v260H675z"/>
+    <path d="M0 540h395v260H0zM405 540h395v260H405zM810 540h390v260H810z"/>
+  </g>
+</svg>

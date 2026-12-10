@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrated oak wood flooring sample</title>
+  <defs>
+    <linearGradient id="oak" x2="1" y2="0">
+      <stop stop-color="#b7824e"/>
+      <stop offset=".5" stop-color="#d7ae79"/>
+      <stop offset="1" stop-color="#94633d"/>
+    </linearGradient>
+    <pattern id="grain" width="130" height="800" patternUnits="userSpaceOnUse">
+      <path d="M22 0q28 130 3 260t16 245q16 120-6 295M79 0q-20 120 7 260t-3 250q-8 120 8 290" fill="none" stroke="#67482f" stroke-opacity=".3" stroke-width="5"/>
+      <path d="M0 180q65-22 130 0M0 560q70 24 130-4" fill="none" stroke="#f1d6ad" stroke-opacity=".4" stroke-width="4"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#534132"/>
+  <g stroke="#68482f" stroke-width="8">
+    <path d="M25 25h350v750H25zM385 25h390v750H385zM785 25h390v750H785z" fill="url(#oak)"/>
+    <path d="M25 25h350v750H25zM385 25h390v750H385zM785 25h390v750H785z" fill="url(#grain)" opacity=".8"/>
+  </g>
+  <path d="M375 25v750M775 25v750" stroke="#3c3026" stroke-width="14"/>
+</svg>

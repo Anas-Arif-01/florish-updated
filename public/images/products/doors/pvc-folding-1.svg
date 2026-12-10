@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrated white PVC folding partition door</title>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#f2eee8"/><stop offset="1" stop-color="#d9d3ca"/></linearGradient>
+    <linearGradient id="panel" x2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#e7e5df"/><stop offset="1" stop-color="#c5c6c2"/></linearGradient>
+    <filter id="shadow" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="14"/></filter>
+  </defs>
+  <rect width="1200" height="800" fill="url(#wall)"/>
+  <ellipse cx="590" cy="700" rx="360" ry="38" fill="#564c41" opacity=".24" filter="url(#shadow)"/>
+  <path d="M250 80h700v625H250z" fill="#b7b2aa"/>
+  <path d="M275 105h650v580H275z" fill="#3b3935"/>
+  <g stroke="#b6b8b5" stroke-width="10" stroke-linejoin="round">
+    <path d="M290 120 410 145v530l-120 10z" fill="url(#panel)"/>
+    <path d="M410 145 530 125v535l-120 15z" fill="#f7f6f2"/>
+    <path d="M530 125 650 150v510l-120 10z" fill="url(#panel)"/>
+    <path d="M650 150 770 125v535l-120 0z" fill="#f7f6f2"/>
+    <path d="M770 125 890 150v510l-120 10z" fill="url(#panel)"/>
+  </g>
+  <path d="M305 130v530M425 155v500M545 140v510M665 160v495M785 140v510" stroke="#d0cec8" stroke-width="5"/>
+  <circle cx="855" cy="405" r="9" fill="#8f897e"/>
+</svg>

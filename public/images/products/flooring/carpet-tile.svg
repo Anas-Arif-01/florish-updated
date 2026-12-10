@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrated modular carpet tile surface</title>
+  <defs>
+    <linearGradient id="pile" x2="1" y2="1">
+      <stop stop-color="#6c6672"/>
+      <stop offset=".5" stop-color="#a09aa2"/>
+      <stop offset="1" stop-color="#56525d"/>
+    </linearGradient>
+    <pattern id="weave" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 4h22M0 15h22" stroke="#ded9df" stroke-opacity=".25" stroke-width="3"/>
+      <path d="M5 0v22M16 0v22" stroke="#292831" stroke-opacity=".28" stroke-width="3"/>
+      <circle cx="10" cy="10" r="1.5" fill="#fff" opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#383640"/>
+  <g stroke="#46424b" stroke-width="8">
+    <path d="M20 20h380v365H20zM410 20h380v365H410zM800 20h380v365H800z"/>
+    <path d="M20 405h380v375H20zM410 405h380v375H410zM800 405h380v375H800z"/>
+  </g>
+  <g fill="url(#pile)">
+    <path d="M20 20h380v365H20zM410 20h380v365H410zM800 20h380v365H800z"/>
+    <path d="M20 405h380v375H20zM410 405h380v375H410zM800 405h380v375H800z"/>
+  </g>
+  <g fill="url(#weave)" opacity=".9">
+    <path d="M20 20h380v365H20zM410 20h380v365H410zM800 20h380v365H800z"/>
+    <path d="M20 405h380v375H20zM410 405h380v375H410zM800 405h380v375H800z"/>
+  </g>
+</svg>
