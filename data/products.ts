@@ -33,6 +33,47 @@ export interface Product {
 }
 
 const LOCAL_IMAGES = {
+  dec14: {
+    spcFloor: '/images/dec14-flooring/IMG_1133.jpg',
+    chineseEirLaminate: [
+      '/images/dec14-flooring/IMG_1134.jpg',
+      '/images/dec14-flooring/IMG_1111.jpg',
+      '/images/dec14-flooring/IMG_1112.jpg',
+      '/images/dec14-flooring/IMG_1113.jpg',
+      '/images/dec14-flooring/IMG_1114.jpg',
+      '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.19.06 PM.jpeg',
+    ],
+    turkishWoodenFloor: '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.16.00 PM.jpeg',
+    turkishWoodenFloorGallery: [
+      '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.16.00 PM.jpeg',
+      '/images/dec14-flooring/IMG_1118.jpg',
+      '/images/dec14-flooring/IMG_1115.jpg',
+    ],
+    malaysianWoodenFloor: '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.17.06 PM.jpeg',
+    germanLaminate: [
+      '/images/dec14-flooring/IMG_1124.jpg',
+      '/images/dec14-flooring/IMG_1120.jpg',
+      '/images/dec14-flooring/IMG_1138.jpg',
+      '/images/dec14-flooring/IMG_1139.jpg',
+      '/images/dec14-flooring/IMG_1140.jpg',
+      '/images/dec14-flooring/IMG_1141.jpg',
+    ],
+    kronoswissLaminate: [
+      '/images/dec14-flooring/IMG_1125.jpg',
+      '/images/dec14-flooring/IMG_1137.jpg',
+      '/images/dec14-flooring/IMG_1142.jpg',
+      '/images/dec14-flooring/IMG_1143.jpg',
+      '/images/dec14-flooring/IMG_1144.jpg',
+    ],
+    turkishLaminate: [
+      '/images/dec14-flooring/IMG_1118.jpg',
+      '/images/dec14-flooring/IMG_1122.jpg',
+      '/images/dec14-flooring/IMG_1145.jpg',
+      '/images/dec14-flooring/IMG_1146.jpg',
+      '/images/dec14-flooring/IMG_1147.jpg',
+      '/images/dec14-flooring/IMG_1148.jpg',
+    ],
+  },
   chineseUGroove: [
     'chinese-12-2-u-groove-1.jpeg',
     'chinese-12-2-u-groove-2.jpeg',
@@ -60,29 +101,6 @@ const LOCAL_IMAGES = {
     'decking-flooring-5.jpeg',
     'decking-flooring-6.jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
-  eirLaminate: [
-    'eir-surface-laminate-hdf-8x48-v-groove-1.jpeg',
-    'eir-surface-laminate-hdf-8x48-v-groove-2.jpeg',
-    'eir-surface-laminate-hdf-8x48-v-groove-3.jpeg',
-    'eir-surface-laminate-hdf-8x48-v-groove-4.jpeg',
-    'eir-surface-laminate-hdf-8x48-v-groove-5.jpeg',
-    'eir-surface-laminate-hdf-8x48-v-groove-6.jpeg',
-    'eir-surface-laminate-hdf-8x48-v-groove-7.jpeg',
-    'eir-surface-laminate-hdf-8x48-v-groove-8.jpeg',
-    'eir-surface-laminate-hdf-8x48-v-groove-9.jpeg',
-    'eir-surface-laminate-hdf-8x48-v-groove-10.jpeg',
-    'eir-surface-laminate-hdf-8x48-v-groove-11.jpeg',
-  ].map((file) => `/images/products/flooring/${file}`),
-  turkishFloor: [
-    'turkish-wooden-floor-1.jpeg',
-    'turkish-wooden-floor-2.jpeg',
-    'turkish-wooden-floor-3.jpeg',
-  ].map((file) => `/images/products/flooring/${file}`),
-  turkishWoodenFlooring: [
-    'turkish-wooden-flooring-1.jpeg',
-    'turkish-wooden-flooring-2.jpeg',
-    'turkish-wooden-flooring-3.jpeg',
-  ].map((file) => `/images/products/flooring/${file}`),
   wallCoverings: [
     '/images/products/wall-coverings/wall-covering-18.jpeg',
     '/images/products/wall-coverings/wall-covering-19.jpeg',
@@ -92,8 +110,7 @@ const LOCAL_IMAGES = {
     '/images/products/wall-coverings/wall-covering-24.jpeg',
     '/images/products/wall-coverings/wall-covering-26.jpeg',
   ],
-  oakWoodSample: '/images/products/flooring/oak-wood-sample.svg',
-  carpetTile: '/images/products/flooring/carpet-tile.svg',
+  carpetTile: '/images/products/flooring/carpet-tile-office.jpg',
   wallPanels: [
     '/images/products/wall-coverings/ivory-panel-1.jpeg',
     '/images/products/wall-coverings/ivory-panel-2.jpeg',
@@ -107,17 +124,17 @@ const LOCAL_IMAGES = {
     '/images/products/wall-coverings/white-panel-1.jpeg',
     '/images/products/wall-coverings/white-panel-2.jpeg',
   ],
-  vinylFloor: '/images/products/flooring/vinyl-floor.svg',
-  spcFloor: '/images/products/flooring/spc-floor.svg',
-  artificialGrass: '/images/products/flooring/artificial-grass.svg',
+  vinylFloor: '/images/products/flooring/vinyl-floor-tiles.jpg',
+  spcFloor: '/images/products/flooring/spc-flooring-interior.jpg',
+  artificialGrass: '/images/products/flooring/artificial-grass.jpg',
   pvcFoldingDoors: [
-    '/images/products/doors/pvc-folding-1.svg',
-    '/images/products/doors/pvc-folding-2.svg',
+    '/images/products/doors/pvc-folding-door.jpg',
   ],
+  glassPaper: '/images/products/glass-paper-frosted.jpg',
+  gymFlooring: '/images/products/flooring/gym-rubber-floor.jpg',
   woodenDoor: CLIENT_IMAGES.woodenDoor,
   aluminiumSlidingDoors: [
-    '/images/products/doors/aluminium-sliding-1.svg',
-    '/images/products/doors/aluminium-sliding-2.svg',
+    '/images/products/doors/aluminium-sliding-1.jpeg',
   ],
 };
 
@@ -161,7 +178,7 @@ const BASE_PRODUCTS: Product[] = [
     id: 'solid-wood-oak',
     slug: 'solid-wood-oak',
     title: 'Oak Solid Wood Flooring',
-    description: 'Classic and timeless oak wood flooring combining beauty with exceptional durability. The third gallery view is an illustration because the third requested client photo was not present in the supplied files.',
+    description: 'Classic and timeless oak wood flooring combining natural grain with a durable, refined finish for residential interiors.',
     category: 'flooring',
     subCategory: 'Solid Wood Floor',
     specs: { 
@@ -173,70 +190,76 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Time-Tested Quality', 'Natural Beauty', 'High Hardness', 'Versatile Design'],
     applications: ['Residential Spaces', 'Traditional Homes', 'Libraries', 'Study Rooms'],
     image: CLIENT_IMAGES.oakFlooring[0],
-    gallery: [
-      ...CLIENT_IMAGES.oakFlooring,
-      LOCAL_IMAGES.oakWoodSample,
-    ]
+    gallery: CLIENT_IMAGES.oakFlooring
   },
   {
     id: 'german-laminate-flooring',
     slug: 'german-laminate-flooring',
     title: 'German Laminate Flooring',
-    description: 'Premium German-made laminate flooring with superior quality and longevity. Known for exceptional durability and authentic wood appearance.',
+    description: 'Premium German-made 12mm semi-gloss laminate flooring with superior quality, durability, and an authentic wood appearance.',
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { 
       origin: 'Germany', 
       material: 'HDF Laminate',
+      thickness: ['12mm'],
+      finishes: ['Semi-Gloss Finish'],
+      finish: '12mm Thickness — Semi-Gloss Finish',
       warranty: '10 Years',
       installation: 'Professional Installation Available'
     },
     features: ['German Engineering', 'High Durability', 'Authentic Look', 'Eco-Friendly'],
     applications: ['Premium Homes', 'Office Buildings', 'Retail Spaces', 'Restaurants'],
-    image: LOCAL_IMAGES.eirLaminate[0]
+    image: LOCAL_IMAGES.dec14.germanLaminate[0],
+    gallery: LOCAL_IMAGES.dec14.germanLaminate
   },
   {
     id: 'turkish-laminate-flooring',
     slug: 'turkish-laminate-flooring',
     title: 'Turkish Laminate Flooring',
-    description: 'Premium Turkey-style laminate flooring with a realistic wood-look finish, dependable durability, and a refined aesthetic suited to contemporary residential and commercial interiors.',
+    description: 'Premium Turkish 12mm semi-gloss laminate flooring with a realistic wood-look finish, dependable durability, and a refined aesthetic suited to contemporary residential and commercial interiors.',
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { 
       origin: 'Turkey', 
       material: 'HDF Laminate',
-      thickness: ['7mm', '8mm'],
-      finishes: ['Wood Grain Finish', 'Natural Oak Look', 'Modern Timber Look'],
+      thickness: ['12mm'],
+      finishes: ['Semi-Gloss Finish', 'Wood Grain Finish', 'Natural Oak Look', 'Modern Timber Look'],
+      finish: '12mm Thickness — Semi-Gloss Finish',
       warranty: '7 Years',
       installation: 'Professional Installation Available'
     },
     features: ['Realistic Wood Finish', 'Excellent Quality', 'Durable Construction', 'Easy to Maintain'],
     applications: ['Living Rooms', 'Bedrooms', 'Offices', 'Retail Spaces', 'Hospitality Interiors'],
-    image: LOCAL_IMAGES.eirLaminate[1]
+    image: LOCAL_IMAGES.dec14.turkishLaminate[0],
+    gallery: LOCAL_IMAGES.dec14.turkishLaminate
   },
   {
     id: 'krono-swiss-laminate-flooring',
     slug: 'krono-swiss-laminate-flooring',
     title: 'Krono Swiss Laminate Flooring',
-    description: 'Luxury Swiss laminate flooring combining refined detailing, durable construction, and elegant timber-inspired aesthetics for premium residential and commercial projects.',
+    description: 'Luxury Swiss 12mm semi-gloss laminate flooring combining refined detailing, durable construction, and elegant timber-inspired aesthetics for premium residential and commercial projects.',
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { 
       origin: 'Switzerland', 
       material: 'HDF High Density Laminate',
-      finishes: ['Timber Look', 'Natural Grain', 'Premium Finish'],
+      thickness: ['12mm'],
+      finishes: ['Semi-Gloss Finish', 'Timber Look', 'Natural Grain', 'Premium Finish'],
+      finish: '12mm Thickness — Semi-Gloss Finish',
       warranty: '15 Years',
       installation: 'Professional Installation Available'
     },
     features: ['Swiss Quality', 'Innovative Design', 'Superior Durability', 'Luxury Appeal'],
     applications: ['Premium Villas', 'Executive Offices', 'Luxury Hotels', 'High-End Retail'],
-    image: LOCAL_IMAGES.eirLaminate[2]
+    image: LOCAL_IMAGES.dec14.kronoswissLaminate[0],
+    gallery: LOCAL_IMAGES.dec14.kronoswissLaminate
   },
   {
     id: 'spc-flooring-collection',
     slug: 'spc-flooring-collection',
     title: 'SPC Stone Polymer Flooring',
-    description: 'Illustrative material preview; request current product photos and samples. High-performance SPC flooring is designed for waterproof durability, modern finishes, and long-lasting performance in high-traffic residential and commercial spaces.',
+    description: 'A wood-look SPC rigid-plank flooring collection. Ask us to confirm the current finishes and specifications from available samples.',
     category: 'flooring',
     subCategory: 'SPC Flooring',
     specs: { 
@@ -247,13 +270,14 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['100% Waterproof', 'Rigid Structure', 'Easy Installation', 'UV Resistant', 'Low Maintenance'],
     applications: ['Kitchens', 'Bathrooms', 'Swimming Pools', 'Wet Areas', 'Commercial Kitchens'],
-    image: LOCAL_IMAGES.spcFloor
+    image: LOCAL_IMAGES.dec14.spcFloor,
+    gallery: [LOCAL_IMAGES.dec14.spcFloor]
   },
   {
     id: 'vinyl-flooring-collection',
     slug: 'vinyl-flooring-collection',
     title: 'Vinyl Flooring Collection',
-    description: 'Illustrative material preview; request current product photos and samples. A practical vinyl flooring collection with resilient, easy-care finishes for residential, office, and commercial interiors.',
+    description: 'A photograph of installed vinyl flooring tiles. Ask us to confirm current colors, dimensions, and finish options from available samples.',
     category: 'flooring',
     subCategory: 'Vinyl Flooring',
     specs: { 
@@ -269,7 +293,7 @@ const BASE_PRODUCTS: Product[] = [
     id: 'grass-carpet',
     slug: 'grass-carpet',
     title: 'Artificial Grass',
-    description: 'Illustrative turf preview pending a client-supplied product photo. Ask us for current artificial-grass sample photos, specifications, and availability.',
+    description: 'A genuine artificial-turf reference photo. Ask us for current product samples, specifications, and availability.',
     category: 'flooring',
     subCategory: 'Artificial Grass',
     specs: {
@@ -287,7 +311,7 @@ const BASE_PRODUCTS: Product[] = [
     id: 'carpet-tile-flooring',
     slug: 'carpet-tile-flooring',
     title: 'Carpet Tile Flooring Collection',
-    description: 'Illustrative material preview; request current product photos and samples. Modular carpet tiles offer a soft, practical surface for offices and commercial interiors.',
+    description: 'A reference photo of carpet tiles in a commercial interior. Ask us about current tile colors, patterns, and specifications.',
     category: 'flooring',
     subCategory: 'Carpet Tile',
     specs: {
@@ -313,13 +337,13 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Decorative Finish Options', 'Privacy Option Available', 'Smooth Glossy Appearance', 'Suitable for Interior Glass Surfaces'],
     applications: ['Windows', 'Glass Doors', 'Office Partitions', 'Retail Displays'],
-    image: '/images/products/glass-paper.svg'
+    image: LOCAL_IMAGES.glassPaper
   },
   {
     id: 'gym-decking-flooring',
     slug: 'gym-decking-flooring',
     title: 'Gym & Outdoor Decking Flooring',
-    description: 'Robust decking and gym flooring made for active spaces, combining impact resistance, slip safety, and weather-ready performance for indoor and outdoor use.',
+    description: 'Reference photos of rubberized outdoor flooring and decking. Ask us to confirm current gym and outdoor options, finishes, and specifications.',
     category: 'flooring',
     subCategory: 'Specialty Flooring',
     specs: { 
@@ -329,7 +353,8 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Impact Resistant', 'Weather Resistant', 'Safety Features', 'Professional Grade'],
     applications: ['Fitness Centers', 'Sports Facilities', 'Outdoor Decks', 'Playgrounds', 'Commercial Kitchens'],
-    image: LOCAL_IMAGES.decking[1]
+    image: LOCAL_IMAGES.gymFlooring,
+    gallery: [LOCAL_IMAGES.gymFlooring, ...LOCAL_IMAGES.decking]
   },
   {
     id: 'chinese-u-groove-laminate',
@@ -372,11 +397,12 @@ const BASE_PRODUCTS: Product[] = [
   {
     id: 'eir-surface-hdf-laminate',
     slug: 'eir-surface-hdf-laminate',
-    title: 'EIR Surface HDF Laminate Flooring',
-    description: 'EIR surface HDF laminate flooring with a tactile embossed grain and V-groove profile that brings a refined natural-wood character to contemporary spaces.',
+    title: 'Chinese EIR Laminate Floor',
+    description: 'Chinese EIR surface HDF laminate flooring with a tactile embossed grain and V-groove profile that brings a refined natural-wood character to contemporary spaces.',
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: {
+      origin: 'China',
       thickness: ['8mm'],
       finishes: ['EIR Surface', 'V-Groove'],
       material: 'HDF Laminate',
@@ -384,26 +410,8 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Embossed Grain', 'Natural Wood Appearance', 'Durable Surface', 'Low Maintenance'],
     applications: ['Premium Homes', 'Executive Offices', 'Hotels', 'Showrooms'],
-    image: LOCAL_IMAGES.eirLaminate[3],
-    gallery: LOCAL_IMAGES.eirLaminate.slice(3)
-  },
-  {
-    id: 'turkish-wooden-floor',
-    slug: 'turkish-wooden-floor',
-    title: 'Turkish Wooden Floor Collection',
-    description: 'A warm Turkish wooden floor collection selected for natural grain, inviting tones, and an elegant finish across residential and hospitality interiors.',
-    category: 'flooring',
-    subCategory: 'Wooden Floor',
-    specs: {
-      origin: 'Turkey',
-      material: 'Engineered Wood',
-      finishes: ['Natural Wood Grain'],
-      installation: 'Professional Installation Available'
-    },
-    features: ['Natural Character', 'Warm Finish', 'Timeless Design', 'Professional Installation'],
-    applications: ['Living Rooms', 'Bedrooms', 'Boutique Hotels', 'Luxury Homes'],
-    image: LOCAL_IMAGES.turkishFloor[0],
-    gallery: LOCAL_IMAGES.turkishFloor
+    image: LOCAL_IMAGES.dec14.chineseEirLaminate[0],
+    gallery: LOCAL_IMAGES.dec14.chineseEirLaminate
   },
   {
     id: 'turkish-wooden-flooring',
@@ -420,8 +428,26 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Authentic Timber Look', 'Elegant Grain', 'Durable Construction', 'Versatile Styling'],
     applications: ['Villas', 'Dining Rooms', 'Office Interiors', 'Hotels'],
-    image: LOCAL_IMAGES.turkishWoodenFlooring[0],
-    gallery: LOCAL_IMAGES.turkishWoodenFlooring
+    image: LOCAL_IMAGES.dec14.turkishWoodenFloor,
+    gallery: LOCAL_IMAGES.dec14.turkishWoodenFloorGallery
+  },
+  {
+    id: 'malaysian-wooden-floor',
+    slug: 'malaysian-wooden-floor',
+    title: 'Malaysian Wooden Flooring',
+    description: 'Malaysian wooden flooring selected for warm natural character, refined grain, and an elegant finish for residential and hospitality interiors.',
+    category: 'flooring',
+    subCategory: 'Wooden Floor',
+    specs: {
+      origin: 'Malaysia',
+      material: 'Engineered Wood',
+      finishes: ['Natural Wood Grain'],
+      installation: 'Professional Installation Available'
+    },
+    features: ['Warm Natural Character', 'Refined Grain', 'Elegant Finish', 'Professional Installation'],
+    applications: ['Living Rooms', 'Bedrooms', 'Boutique Hotels', 'Luxury Homes'],
+    image: LOCAL_IMAGES.dec14.malaysianWoodenFloor,
+    gallery: [LOCAL_IMAGES.dec14.malaysianWoodenFloor]
   },
   {
     id: 'decking-flooring-collection',
@@ -567,7 +593,7 @@ const BASE_PRODUCTS: Product[] = [
     slug: 'pvc-folding-partition-door',
     title: 'Door Partition / Folding Door (PVC Material)',
     description:
-      'Illustrative previews pending client-supplied product photos. Space-saving PVC folding door and partition options for flexible room divisions and practical interior use.',
+      'A reference photo of an interior PVC folding door. Ask us to confirm current colors, dimensions, finishes, and specifications.',
     category: 'doors',
     subCategory: 'Door Partition / Folding Door (PVC Material)',
     specs: {
@@ -604,7 +630,7 @@ const BASE_PRODUCTS: Product[] = [
     slug: 'aluminium-sliding-door',
     title: 'Aluminium Sliding Door',
     description:
-      'Illustrative aluminium-framed glass sliding-door previews. Sliding door options are designed for smooth operation and a clean transition between interior spaces.',
+      'A representative photo of a sliding glass door. Ask us to confirm current aluminium frame profiles, finishes, and specifications.',
     category: 'doors',
     subCategory: 'Aluminium Sliding Door',
     specs: {

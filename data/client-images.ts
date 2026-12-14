@@ -9,6 +9,7 @@ export const CLIENT_IMAGES = {
   ],
   blinds: clientImage('WhatsApp Image 2026-11-23 at 6.44.21 PM.jpeg'),
   woodenFlooring: clientImage('WhatsApp Image 2026-11-23 at 6.41.20 PM.jpeg'),
+  woodFloorInterior: clientImage('WhatsApp Image 2026-11-23 at 6.37.25 PM (1).jpeg'),
   oakFlooring: [
     clientImage('WhatsApp Image 2026-11-23 at 7.05.05 PM (1).jpeg'),
     clientImage('WhatsApp Image 2026-11-23 at 7.05.05 PM.jpeg'),

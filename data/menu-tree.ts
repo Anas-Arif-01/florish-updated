@@ -40,9 +40,6 @@ export interface MenuRoot extends MenuNode {
   dividerBefore?: boolean; // draws a thin line above this item in the dropdown
 }
 
-const leaves = (...labels: string[]): MenuNode[] =>
-  labels.map((label) => ({ label }));
-
 export const MENU_TREE: MenuRoot[] = [
   { id: 'all', label: 'All Items', href: '/catalog' },
 
@@ -67,18 +64,28 @@ export const MENU_TREE: MenuRoot[] = [
           {
             label: 'General Wooden Flooring',
             match: { category: 'flooring', titles: ['General Wooden Flooring'] },
+            image: '/images/images/WhatsApp Image 2026-11-23 at 6.41.20 PM.jpeg',
           },
           {
             label: 'Turkish Wooden Flooring',
             match: {
               category: 'flooring',
-              titles: ['Turkish Wooden Floor Collection', 'Turkish Wooden Flooring'],
+              titles: ['Turkish Wooden Flooring'],
             },
+            image: '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.16.00 PM.jpeg',
+          },
+          {
+            label: 'Malaysian Wooden Flooring',
+            match: {
+              category: 'flooring',
+              titles: ['Malaysian Wooden Flooring'],
+            },
+            image: '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.17.06 PM.jpeg',
           },
         ],
       },
       {
-        label: 'Laminate Flooring',
+        label: 'Laminate Floor',
         match: { category: 'flooring', subCategories: ['Laminate Floor'] },
       },
       {
@@ -110,7 +117,24 @@ export const MENU_TREE: MenuRoot[] = [
       },
       {
         label: 'Accessories',
-        children: leaves('Skirting', 'Toe Molding', 'Reducer', 'Stopper'),
+        children: [
+          {
+            label: 'Skirting',
+            image: '/images/products/accessories/skirting-board.jpg',
+          },
+          {
+            label: 'Toe Molding',
+            image: '/images/products/accessories/toe-molding.jpg',
+          },
+          {
+            label: 'Reducer',
+            image: '/images/products/accessories/flooring-reducer.jpg',
+          },
+          {
+            label: 'Stopper',
+            image: '/images/products/accessories/door-stopper.jpg',
+          },
+        ],
       },
     ],
   },
@@ -123,7 +147,17 @@ export const MENU_TREE: MenuRoot[] = [
       {
         label: 'Imported Textured Paper Wallpapers',
         note: 'Imported textured paper wallpapers.',
-        match: { category: 'wall-coverings', subCategories: ['Wallpaper'] },
+        match: {
+          category: 'wall-coverings',
+          titles: ['Imported Textured Paper Wallpapers'],
+        },
+      },
+      {
+        label: 'Custom Printed Wallpaper Mural',
+        match: {
+          category: 'wall-coverings',
+          titles: ['Custom Printed Wallpaper Mural'],
+        },
       },
       {
         label: 'Wall Panels',

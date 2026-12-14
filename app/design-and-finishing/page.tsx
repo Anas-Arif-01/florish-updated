@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Check } from 'lucide-react';
+import { CLIENT_IMAGES } from '@/data/client-images';
 
 export const metadata: Metadata = {
   title: 'Design & Finishing | Flourish Interiors',
@@ -120,17 +121,17 @@ export default function DesignAndFinishingPage() {
               aria-hidden="true"
               className="absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] border border-[#EBD9F1] sm:translate-x-4 sm:translate-y-4"
             />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-[#F4ECF8]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-[#F4ECF8]">
               <Image
-                src="/images/ceo-photo.svg"
-                alt="Illustrated placeholder portrait for Omar Zulfiqar"
+                src={CLIENT_IMAGES.founder}
+                alt="Omar Zulfiqar, Founder of Flourish Interiors"
                 fill
                 sizes="(max-width: 768px) 100vw, 42vw"
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
             <p className="mt-3 text-center text-xs text-[#75668A]">
-              Founder portrait image placeholder
+              Omar Zulfiqar, Founder
             </p>
           </div>
 

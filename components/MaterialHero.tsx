@@ -15,6 +15,7 @@ interface HeroSlide {
   ctaText: string;
   ctaLink: string;
   image: string;
+  imageAlt: string;
 }
 
 const HERO_SLIDES: HeroSlide[] = [
@@ -27,7 +28,8 @@ const HERO_SLIDES: HeroSlide[] = [
       'Imported textured paper wallpapers with rich patterns and finishes for striking feature and accent walls.',
     ctaText: 'Explore Wallpapers',
     ctaLink: '/catalog?category=wall-coverings',
-    image: CLIENT_IMAGES.wallMural,
+    image: '/images/products/wall-coverings/wall-covering-22.jpeg',
+    imageAlt: 'Textured floral wallpaper sample',
   },
   {
     id: 'flooring',
@@ -35,10 +37,11 @@ const HERO_SLIDES: HeroSlide[] = [
     title: 'Warmth Underfoot',
     titleItalic: 'Engineered & Solid',
     description:
-      'Engineered & solid hardwood flooring durable, water-resistant planks available in oak, teak and modern finishes.',
+      'Explore durable engineered and solid hardwood flooring in oak, teak, and modern finishes.',
     ctaText: 'Browse Flooring',
     ctaLink: '/catalog?category=flooring',
-    image: CLIENT_IMAGES.woodenFlooring,
+    image: CLIENT_IMAGES.woodFloorInterior,
+    imageAlt: 'Wood flooring sample',
   },
   {
     id: 'blinds',
@@ -46,10 +49,11 @@ const HERO_SLIDES: HeroSlide[] = [
     title: 'Light & Privacy',
     titleItalic: 'Blinds & Shades',
     description:
-      'Motorized and manual blinds, roller shades and elegant drapery tailored solutions for light control and privacy.',
+      'Motorized and manual blinds and roller shades offer practical light control and privacy.',
     ctaText: 'See Window Coverings',
     ctaLink: '/catalog/window-coverings',
     image: CLIENT_IMAGES.blinds,
+    imageAlt: 'Window blinds installed in an interior',
   },
 ];
 
@@ -83,7 +87,7 @@ export default function CleanHero() {
           >
             <Image
               src={slide.image}
-              alt={slide.title}
+              alt={slide.imageAlt}
               fill
               priority={idx === 0}
               className={`object-cover transition-transform duration-[8000ms] ease-out ${
@@ -99,8 +103,8 @@ export default function CleanHero() {
       })}
 
       {/* Main Hero Content */}
-      <div className="relative z-20 mx-auto flex min-h-[60vh] w-full max-w-7xl flex-col justify-between">
-        <div className="my-auto max-w-3xl pt-8">
+      <div className="relative z-20 mx-auto flex min-h-[60vh] w-full max-w-7xl min-w-0 flex-col justify-between">
+        <div className="my-auto w-full min-w-0 max-w-3xl pt-8">
           {/* Badge */}
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#FFAFCC]/40 bg-[#FFAFCC]/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#FFC8DD] backdrop-blur-md">
             <Compass className="h-3.5 w-3.5 text-[#FFAFCC]" />
@@ -116,21 +120,21 @@ export default function CleanHero() {
           </h1>
 
           {/* Description */}
-          <p className="mb-8 max-w-2xl text-lg font-light leading-relaxed text-[#E6D9F0] sm:text-xl">
+          <p className="mb-8 w-full max-w-2xl text-lg font-light leading-relaxed text-[#E6D9F0] sm:text-xl">
             {activeSlide.description}
           </p>
 
           {/* Call to Actions */}
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center">
             <Link
               href={activeSlide.ctaLink}
-              className="rounded-full border border-white/70 bg-[linear-gradient(135deg,#FFAFCC,#FFC8DD)] px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-[#3B2A4F] shadow-[0_10px_28px_-12px_rgba(255,110,165,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-12px_rgba(255,110,165,0.9)]"
+              className="w-full rounded-full border border-white/70 bg-[linear-gradient(135deg,#FFAFCC,#FFC8DD)] px-8 py-3.5 text-center text-xs font-bold uppercase tracking-wider text-[#3B2A4F] shadow-[0_10px_28px_-12px_rgba(255,110,165,0.8)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-12px_rgba(255,110,165,0.9)] sm:w-auto"
             >
               {activeSlide.ctaText}
             </Link>
             <Link
               href="#contact"
-              className="rounded-full border border-white/35 bg-white/10 px-8 py-3.5 text-xs font-medium uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:border-white/70 hover:bg-white/20"
+              className="w-full rounded-full border border-white/35 bg-white/10 px-8 py-3.5 text-center text-xs font-medium uppercase tracking-wider text-white backdrop-blur-md transition-colors hover:border-white/70 hover:bg-white/20 sm:w-auto"
             >
               Contact Designer
             </Link>
