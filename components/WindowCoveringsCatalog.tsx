@@ -29,6 +29,8 @@ export default function WindowCoveringsCatalog({
     ? DESCRIPTION
     : title === 'Curtains'
       ? 'Explore custom curtains and window treatments for your space.'
+      : title === 'Curtain Cloths'
+        ? 'Browse curtain fabrics for made-to-measure window treatments.'
       : 'Explore our window blinds, with options for light control, privacy, and a tailored fit.';
 
   return (
@@ -112,7 +114,7 @@ export default function WindowCoveringsCatalog({
             <CatalogBrowser
               found={found}
               products={PRODUCTS}
-              individualProducts={title === 'Blinds Selection'}
+              individualProducts={title === 'Blinds'}
             />
           )}
         </div>

@@ -62,6 +62,13 @@ export default function ProductCard({ product }: ProductCardProps) {
               </div>
             )}
 
+            {product.specs?.dimensions && product.specs.dimensions.length > 0 && (
+              <div className="flex items-center gap-1.5 text-slate-400">
+                <span className="text-slate-500 uppercase text-[9px] tracking-wider">Size:</span>
+                <span className="text-slate-200">{product.specs.dimensions.join(', ')}</span>
+              </div>
+            )}
+
             {product.specs?.thickness && product.specs.thickness.length > 0 && (
               <div className="flex items-center gap-1.5 text-slate-400">
                 <span className="text-slate-500 uppercase text-[9px] tracking-wider">Thickness:</span>

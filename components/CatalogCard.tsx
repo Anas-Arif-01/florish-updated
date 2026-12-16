@@ -61,7 +61,13 @@ export default function CatalogCard({
         />
 
         <div className="absolute inset-x-0 bottom-6 flex flex-col items-center justify-end gap-3 px-4 text-center">
-          <h3 className="line-clamp-2 font-serif text-lg font-bold leading-snug tracking-tight text-white drop-shadow md:text-xl">
+          <h3
+            className={`line-clamp-2 font-serif font-bold leading-snug tracking-tight text-white drop-shadow ${
+              product.title === 'Aluminium Tee & Reducer'
+                ? 'text-sm sm:text-lg md:text-xl'
+                : 'text-lg md:text-xl'
+            }`}
+          >
             {product.title}
           </h3>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-4 py-1.5 text-xs font-semibold text-stone-900 shadow-md transition-all group-hover:bg-white group-active:scale-95">

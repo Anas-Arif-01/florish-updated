@@ -44,7 +44,7 @@ const HERO_SLIDES: HeroSlide[] = [
     imageAlt: 'Wood flooring sample',
   },
   {
-    id: 'blinds',
+    id: 'blinds', 
     badge: 'Window Coverings',
     title: 'Light & Privacy',
     titleItalic: 'Blinds & Shades',

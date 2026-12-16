@@ -20,6 +20,7 @@ export interface Product {
     style?: string;
     color?: string;
     material?: string;
+    dimensions?: string[];
     types?: string[];
     typesLabel?: string;
     finish?: string;
@@ -31,6 +32,15 @@ export interface Product {
   image: string;
   gallery?: string[];
 }
+
+const dec16Image = (number: string) =>
+  `/images/dec16-catalog/IMG-20261216-WA${number}.jpg`;
+const dec16Gallery = (...numbers: string[]) => numbers.map(dec16Image);
+const catalogPageGallery = (prefix: string, count: number) =>
+  Array.from(
+    { length: count },
+    (_, index) => `/images/dec16-catalog/${prefix}-page-${index + 1}.jpg`
+  );
 
 const LOCAL_IMAGES = {
   dec14: {
@@ -52,26 +62,12 @@ const LOCAL_IMAGES = {
     malaysianWoodenFloor: '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.17.06 PM.jpeg',
     germanLaminate: [
       '/images/dec14-flooring/IMG_1124.jpg',
-      '/images/dec14-flooring/IMG_1120.jpg',
-      '/images/dec14-flooring/IMG_1138.jpg',
-      '/images/dec14-flooring/IMG_1139.jpg',
-      '/images/dec14-flooring/IMG_1140.jpg',
-      '/images/dec14-flooring/IMG_1141.jpg',
+      ...dec16Gallery('0053', '0055', '0057'),
     ],
-    kronoswissLaminate: [
-      '/images/dec14-flooring/IMG_1125.jpg',
-      '/images/dec14-flooring/IMG_1137.jpg',
-      '/images/dec14-flooring/IMG_1142.jpg',
-      '/images/dec14-flooring/IMG_1143.jpg',
-      '/images/dec14-flooring/IMG_1144.jpg',
-    ],
+    kronoswissLaminate: ['/images/dec14-flooring/IMG_1125.jpg'],
     turkishLaminate: [
       '/images/dec14-flooring/IMG_1118.jpg',
       '/images/dec14-flooring/IMG_1122.jpg',
-      '/images/dec14-flooring/IMG_1145.jpg',
-      '/images/dec14-flooring/IMG_1146.jpg',
-      '/images/dec14-flooring/IMG_1147.jpg',
-      '/images/dec14-flooring/IMG_1148.jpg',
     ],
   },
   chineseUGroove: [
@@ -84,15 +80,18 @@ const LOCAL_IMAGES = {
     'chinese-12-2-u-groove-7.jpeg',
   ].map((file) => `/images/products/flooring/${file}`),
   chineseSquareEdge: [
-    'chinese-square-edge-1.jpeg',
-    'chinese-square-edge-2.jpeg',
-    'chinese-square-edge-3.jpeg',
-    'chinese-square-edge-4.jpeg',
-    'chinese-square-edge-5.jpeg',
-    'chinese-square-edge-6.jpeg',
-    'chinese-square-edge-7.jpeg',
-    'chinese-square-edge-8.jpeg',
-  ].map((file) => `/images/products/flooring/${file}`),
+    ...[
+      'chinese-square-edge-1.jpeg',
+      'chinese-square-edge-2.jpeg',
+      'chinese-square-edge-3.jpeg',
+      'chinese-square-edge-4.jpeg',
+      'chinese-square-edge-5.jpeg',
+      'chinese-square-edge-6.jpeg',
+      'chinese-square-edge-7.jpeg',
+      'chinese-square-edge-8.jpeg',
+    ].map((file) => `/images/products/flooring/${file}`),
+    ...dec16Gallery('0061', '0063', '0064', '0065', '0066', '0069'),
+  ],
   decking: [
     'decking-flooring-1.jpeg',
     'decking-flooring-2.jpeg',
@@ -196,36 +195,35 @@ const BASE_PRODUCTS: Product[] = [
     id: 'german-laminate-flooring',
     slug: 'german-laminate-flooring',
     title: 'German Laminate Flooring',
-    description: 'Premium German-made 12mm semi-gloss laminate flooring with superior quality, durability, and an authentic wood appearance.',
+    description: 'Premium German-made laminate flooring with durable construction and an authentic wood appearance.',
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { 
       origin: 'Germany', 
       material: 'HDF Laminate',
-      thickness: ['12mm'],
-      finishes: ['Semi-Gloss Finish'],
-      finish: '12mm Thickness — Semi-Gloss Finish',
+      finishes: ['Wood Grain Finish'],
       warranty: '10 Years',
       installation: 'Professional Installation Available'
     },
     features: ['German Engineering', 'High Durability', 'Authentic Look', 'Eco-Friendly'],
     applications: ['Premium Homes', 'Office Buildings', 'Retail Spaces', 'Restaurants'],
     image: LOCAL_IMAGES.dec14.germanLaminate[0],
-    gallery: LOCAL_IMAGES.dec14.germanLaminate
+    gallery: [
+      ...LOCAL_IMAGES.dec14.germanLaminate,
+      ...catalogPageGallery('parador-german', 12)
+    ]
   },
   {
     id: 'turkish-laminate-flooring',
     slug: 'turkish-laminate-flooring',
     title: 'Turkish Laminate Flooring',
-    description: 'Premium Turkish 12mm semi-gloss laminate flooring with a realistic wood-look finish, dependable durability, and a refined aesthetic suited to contemporary residential and commercial interiors.',
+    description: 'Premium Turkish laminate flooring with a realistic wood-look finish, dependable durability, and a refined aesthetic suited to contemporary residential and commercial interiors.',
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { 
       origin: 'Turkey', 
       material: 'HDF Laminate',
-      thickness: ['12mm'],
-      finishes: ['Semi-Gloss Finish', 'Wood Grain Finish', 'Natural Oak Look', 'Modern Timber Look'],
-      finish: '12mm Thickness — Semi-Gloss Finish',
+      finishes: ['Wood Grain Finish', 'Natural Oak Look', 'Modern Timber Look'],
       warranty: '7 Years',
       installation: 'Professional Installation Available'
     },
@@ -238,22 +236,55 @@ const BASE_PRODUCTS: Product[] = [
     id: 'krono-swiss-laminate-flooring',
     slug: 'krono-swiss-laminate-flooring',
     title: 'Krono Swiss Laminate Flooring',
-    description: 'Luxury Swiss 12mm semi-gloss laminate flooring combining refined detailing, durable construction, and elegant timber-inspired aesthetics for premium residential and commercial projects.',
+    description: 'Luxury Swiss laminate flooring combining refined detailing, durable construction, and elegant timber-inspired aesthetics for premium residential and commercial projects.',
     category: 'flooring',
     subCategory: 'Laminate Floor',
     specs: { 
       origin: 'Switzerland', 
       material: 'HDF High Density Laminate',
-      thickness: ['12mm'],
-      finishes: ['Semi-Gloss Finish', 'Timber Look', 'Natural Grain', 'Premium Finish'],
-      finish: '12mm Thickness — Semi-Gloss Finish',
+      finishes: ['Timber Look', 'Natural Grain', 'Premium Finish'],
       warranty: '15 Years',
       installation: 'Professional Installation Available'
     },
     features: ['Swiss Quality', 'Innovative Design', 'Superior Durability', 'Luxury Appeal'],
     applications: ['Premium Villas', 'Executive Offices', 'Luxury Hotels', 'High-End Retail'],
     image: LOCAL_IMAGES.dec14.kronoswissLaminate[0],
-    gallery: LOCAL_IMAGES.dec14.kronoswissLaminate
+    gallery: [
+      ...LOCAL_IMAGES.dec14.kronoswissLaminate,
+      ...catalogPageGallery('krono-swiss', 12)
+    ]
+  },
+  {
+    id: '12mm-semi-gloss-laminate-flooring',
+    slug: '12mm-semi-gloss-laminate-flooring',
+    title: '12mm Semi-Gloss Laminate Flooring',
+    description: 'A dedicated collection of 12mm semi-gloss laminate planks in a range of timber-inspired finishes.',
+    category: 'flooring',
+    subCategory: 'Laminate Floor',
+    specs: {
+      thickness: ['12mm'],
+      finishes: ['Semi-Gloss Finish'],
+      material: 'HDF Laminate',
+      installation: 'Professional Installation Available'
+    },
+    features: ['12mm Plank', 'Semi-Gloss Finish', 'Wood Grain Appearance', 'Easy Maintenance'],
+    applications: ['Homes', 'Offices', 'Retail Spaces'],
+    image: '/images/dec14-flooring/IMG_1120.jpg',
+    gallery: [
+      '/images/dec14-flooring/IMG_1120.jpg',
+      '/images/dec14-flooring/IMG_1137.jpg',
+      '/images/dec14-flooring/IMG_1138.jpg',
+      '/images/dec14-flooring/IMG_1139.jpg',
+      '/images/dec14-flooring/IMG_1140.jpg',
+      '/images/dec14-flooring/IMG_1141.jpg',
+      '/images/dec14-flooring/IMG_1142.jpg',
+      '/images/dec14-flooring/IMG_1143.jpg',
+      '/images/dec14-flooring/IMG_1144.jpg',
+      '/images/dec14-flooring/IMG_1145.jpg',
+      '/images/dec14-flooring/IMG_1146.jpg',
+      '/images/dec14-flooring/IMG_1147.jpg',
+      '/images/dec14-flooring/IMG_1148.jpg',
+    ]
   },
   {
     id: 'spc-flooring-collection',
@@ -357,6 +388,38 @@ const BASE_PRODUCTS: Product[] = [
     gallery: [LOCAL_IMAGES.gymFlooring, ...LOCAL_IMAGES.decking]
   },
   {
+    id: 'american-tile-gym-flooring',
+    slug: 'american-tile-gym-flooring',
+    title: 'American Tile',
+    description: 'Interlocking American-style gym flooring tiles for workout spaces and training areas.',
+    category: 'flooring',
+    subCategory: 'American Tile',
+    specs: {
+      material: 'Rubber Gym Tile',
+      installation: 'Professional Installation Available'
+    },
+    features: ['Impact Absorbing', 'Interlocking Tile Format', 'Durable Surface'],
+    applications: ['Gyms', 'Fitness Studios', 'Training Areas'],
+    image: dec16Image('0079'),
+    gallery: dec16Gallery('0079', '0081', '0083', '0091', '0093', '0095')
+  },
+  {
+    id: 'roll-gym-flooring',
+    slug: 'roll-gym-flooring',
+    title: 'Roll Gym Floor',
+    description: 'Roll-format gym flooring for continuous coverage in fitness and training spaces.',
+    category: 'flooring',
+    subCategory: 'Roll Gym Floor',
+    specs: {
+      material: 'Rubber Gym Flooring',
+      installation: 'Professional Installation Available'
+    },
+    features: ['Continuous Roll Format', 'Impact Absorbing', 'Durable Surface'],
+    applications: ['Gyms', 'Fitness Studios', 'Training Areas'],
+    image: dec16Image('0085'),
+    gallery: dec16Gallery('0085', '0087', '0089')
+  },
+  {
     id: 'chinese-u-groove-laminate',
     slug: 'chinese-u-groove-laminate',
     title: 'Chinese U-Groove Laminate Flooring',
@@ -411,7 +474,7 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Embossed Grain', 'Natural Wood Appearance', 'Durable Surface', 'Low Maintenance'],
     applications: ['Premium Homes', 'Executive Offices', 'Hotels', 'Showrooms'],
     image: LOCAL_IMAGES.dec14.chineseEirLaminate[0],
-    gallery: LOCAL_IMAGES.dec14.chineseEirLaminate
+    gallery: [...LOCAL_IMAGES.dec14.chineseEirLaminate, dec16Image('0084')]
   },
   {
     id: 'turkish-wooden-flooring',
@@ -429,13 +492,117 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Authentic Timber Look', 'Elegant Grain', 'Durable Construction', 'Versatile Styling'],
     applications: ['Villas', 'Dining Rooms', 'Office Interiors', 'Hotels'],
     image: LOCAL_IMAGES.dec14.turkishWoodenFloor,
-    gallery: LOCAL_IMAGES.dec14.turkishWoodenFloorGallery
+    gallery: [
+      ...LOCAL_IMAGES.dec14.turkishWoodenFloorGallery,
+      ...dec16Gallery('0073', '0075', '0077', '0092', '0094', '0099')
+    ]
+  },
+  {
+    id: 'chinese-8mm-herringbone-floor',
+    slug: 'chinese-8mm-herringbone-floor',
+    title: 'Chinese 8mm Herringbone Floor',
+    description: 'Chinese 8mm herringbone flooring in a selection of natural wood-inspired colors.',
+    category: 'flooring',
+    subCategory: 'Chinese 8mm Herringbone Floor',
+    specs: {
+      origin: 'China',
+      thickness: ['8mm'],
+      finishes: ['Maple', 'Grey', 'Mahogany Brown', 'Rosewood', 'Dark Walnut', 'Charcoal'],
+      material: 'HDF Laminate',
+      installation: 'Professional Installation Available'
+    },
+    features: ['Herringbone Pattern', 'Wood-Inspired Finishes', 'Durable Surface'],
+    applications: ['Homes', 'Apartments', 'Office Interiors'],
+    image: dec16Image('0067'),
+    gallery: dec16Gallery('0067', '0068', '0070', '0071', '0072', '0076', '0082', '0086', '0096')
+  },
+  {
+    id: '3d-chinese-floor',
+    slug: '3d-chinese-floor',
+    title: '3-D Chinese Floor',
+    description: 'A Chinese flooring collection with dimensional, geometric wood-look patterns.',
+    category: 'flooring',
+    subCategory: '3-D Chinese Floor',
+    specs: {
+      origin: 'China',
+      material: 'Laminate Flooring',
+      installation: 'Professional Installation Available'
+    },
+    features: ['Dimensional Pattern', 'Decorative Surface', 'Wood-Inspired Finish'],
+    applications: ['Living Rooms', 'Bedrooms', 'Feature Areas'],
+    image: dec16Image('0080'),
+    gallery: dec16Gallery('0080', '0088')
+  },
+  {
+    id: 'floor-skirtings',
+    slug: 'floor-skirtings',
+    title: 'Skirting',
+    description: 'Decorative floor skirting profiles for a finished transition between flooring and walls.',
+    category: 'flooring',
+    subCategory: 'Skirting',
+    specs: {
+      material: 'Floor Skirting',
+      finishes: ['White', 'Wood Look'],
+      installation: 'Professional Installation Available'
+    },
+    features: ['Protective Wall Edge', 'Decorative Profile', 'Coordinated Finishes'],
+    applications: ['Residential Interiors', 'Commercial Interiors'],
+    image: dec16Image('0044'),
+    gallery: dec16Gallery('0044', '0045', '0046')
+  },
+  {
+    id: 'pvc-floor-skirting',
+    slug: 'pvc-floor-skirting',
+    title: 'PVC Skirting',
+    description: 'PVC floor skirting profiles in multiple wood-look color options.',
+    category: 'flooring',
+    subCategory: 'PVC Skirting',
+    specs: {
+      material: 'PVC',
+      installation: 'Professional Installation Available'
+    },
+    features: ['Moisture Resistant', 'Multiple Color Options', 'Easy to Maintain'],
+    applications: ['Homes', 'Offices', 'Commercial Interiors'],
+    image: dec16Image('0047'),
+    gallery: [dec16Image('0047')]
+  },
+  {
+    id: 'aluminium-tee-and-reducer',
+    slug: 'aluminium-tee-and-reducer',
+    title: 'Aluminium Tee & Reducer',
+    description: 'Aluminium transition profiles for joining flooring surfaces and finishing level changes.',
+    category: 'flooring',
+    subCategory: 'Aluminium Tee & Reducer',
+    specs: {
+      material: 'Aluminium',
+      installation: 'Professional Installation Available'
+    },
+    features: ['Durable Metal Profile', 'Clean Floor Transitions', 'Multiple Profile Styles'],
+    applications: ['Residential Flooring', 'Commercial Flooring'],
+    image: dec16Image('0048'),
+    gallery: dec16Gallery('0048', '0049', '0050', '0051', '0052')
+  },
+  {
+    id: 'hdf-pvc-reducers-and-moldings',
+    slug: 'hdf-pvc-reducers-and-moldings',
+    title: 'Reducers & Profiles',
+    description: 'Flooring reducers and molding profiles for tidy edges and transitions between floor surfaces.',
+    category: 'flooring',
+    subCategory: 'Reducers & Profiles',
+    specs: {
+      types: ['HDF Reducer', 'PVC Reducer', 'PVC L-Profile', 'HDF Tee Molding', 'PVC Tee Molding'],
+      installation: 'Professional Installation Available'
+    },
+    features: ['Multiple Transition Profiles', 'Floor Edge Finishing', 'Coordinated Wood-Look Options'],
+    applications: ['Residential Flooring', 'Commercial Flooring'],
+    image: '/images/products/accessories/flooring-reducer.jpg',
+    gallery: dec16Gallery('0037', '0038', '0039', '0040', '0041')
   },
   {
     id: 'malaysian-wooden-floor',
     slug: 'malaysian-wooden-floor',
     title: 'Malaysian Wooden Flooring',
-    description: 'Malaysian wooden flooring selected for warm natural character, refined grain, and an elegant finish for residential and hospitality interiors.',
+    description: 'Malaysian wooden flooring selected for warm natural character and refined grain, now featuring the AC4 Series laminate collection for residential and hospitality interiors.',
     category: 'flooring',
     subCategory: 'Wooden Floor',
     specs: {
@@ -447,7 +614,10 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Warm Natural Character', 'Refined Grain', 'Elegant Finish', 'Professional Installation'],
     applications: ['Living Rooms', 'Bedrooms', 'Boutique Hotels', 'Luxury Homes'],
     image: LOCAL_IMAGES.dec14.malaysianWoodenFloor,
-    gallery: [LOCAL_IMAGES.dec14.malaysianWoodenFloor]
+    gallery: [
+      LOCAL_IMAGES.dec14.malaysianWoodenFloor,
+      ...catalogPageGallery('malaysian-ac4', 8)
+    ]
   },
   {
     id: 'decking-flooring-collection',
@@ -477,7 +647,7 @@ const BASE_PRODUCTS: Product[] = [
     title: 'Imported Textured Paper Wallpapers',
     description: 'Imported textured paper wallpapers from international collections, with refined patterns and finishes for residential and commercial interiors.',
     category: 'wall-coverings',
-    subCategory: 'Wallpaper',
+    subCategory: 'Wallpapers',
     specs: {
       origin: 'China, Korea, Malaysia, Germany',
       finishes: ['Plain', 'Motive', 'Texture', 'Contemporary', 'Floral'],
@@ -486,16 +656,16 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Designer Collections', 'Multiple Finishes', 'Easy Installation', 'Wide Color Palette'],
     applications: ['Bedroom Walls', 'Living Room Accent', 'Commercial Offices', 'Hospitality Spaces'],
-    image: LOCAL_IMAGES.wallCoverings[0],
-    gallery: LOCAL_IMAGES.wallCoverings
+    image: dec16Image('0126'),
+    gallery: dec16Gallery('0126', '0135', '0137', '0139', '0143', '0145', '0147', '0151')
   },
   {
     id: 'custom-wall-murals',
     slug: 'custom-wall-murals',
-    title: 'Custom Printed Wallpaper Mural',
+    title: 'Customised Murals',
     description: 'A custom-printed paper wall mural for creating a distinctive decorative feature in residential and commercial interiors.',
     category: 'wall-coverings',
-    subCategory: 'Wallpaper',
+    subCategory: 'Customised Murals',
     specs: { 
       material: 'Custom Printed Wall Mural',
       warranty: '3-5 Years',
@@ -503,8 +673,55 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Fully Customizable', 'High Resolution Printing', 'Durable Material', 'Artistic Expression'],
     applications: ['Feature Walls', 'Commercial Spaces', 'Retail Stores', 'Creative Studios', 'Children Rooms'],
-    image: CLIENT_IMAGES.wallMural,
-    gallery: [CLIENT_IMAGES.wallMural]
+    image: dec16Image('0128'),
+    gallery: dec16Gallery('0128', '0130')
+  },
+  {
+    id: 'wooden-texture-wallpaper',
+    slug: 'wooden-texture-wallpaper',
+    title: 'Wooden Texture Wallpaper',
+    description: 'Wood-inspired wallpaper for adding the warmth and grain of timber to interior walls.',
+    category: 'wall-coverings',
+    subCategory: 'Wooden Texture Wallpaper',
+    specs: {
+      material: 'Wallpaper',
+      installation: 'Professional Installation Available'
+    },
+    features: ['Wood-Inspired Texture', 'Decorative Wall Finish'],
+    applications: ['Feature Walls', 'Living Rooms', 'Bedrooms'],
+    image: dec16Image('0155'),
+    gallery: [dec16Image('0155')]
+  },
+  {
+    id: 'wall-moulding',
+    slug: 'wall-moulding',
+    title: 'Wall Moulding',
+    description: 'Decorative wall moulding for framing panels and adding architectural detail to interior walls.',
+    category: 'wall-coverings',
+    subCategory: 'Wall Moulding',
+    specs: {
+      material: 'Decorative Moulding',
+      installation: 'Professional Installation Available'
+    },
+    features: ['Decorative Wall Detail', 'Architectural Profile'],
+    applications: ['Feature Walls', 'Living Rooms', 'Hallways'],
+    image: dec16Image('0129'),
+    gallery: [dec16Image('0129')]
+  },
+  {
+    id: 'feature-wall',
+    slug: 'feature-wall',
+    title: 'Feature Wall',
+    description: 'A decorative feature-wall treatment for creating a focal point in residential and commercial interiors.',
+    category: 'wall-coverings',
+    subCategory: 'Feature Wall',
+    specs: {
+      installation: 'Professional Installation Available'
+    },
+    features: ['Decorative Focal Point', 'Interior Accent Finish'],
+    applications: ['Living Rooms', 'Bedrooms', 'Commercial Interiors'],
+    image: dec16Image('0153'),
+    gallery: [dec16Image('0153')]
   },
   {
     id: 'architectural-wall-panels',
@@ -522,6 +739,127 @@ const BASE_PRODUCTS: Product[] = [
     applications: ['Accent Walls', 'Office Reception', 'Commercial Interiors', 'Modern Homes', 'Restaurants'],
     image: LOCAL_IMAGES.wallPanels[0],
     gallery: LOCAL_IMAGES.wallPanels
+  },
+  {
+    id: '3d-pu-panels',
+    slug: '3d-pu-panels',
+    title: '3D PU Panels',
+    description: 'Three-dimensional PU wall panels for adding sculpted texture to interior feature walls.',
+    category: 'wall-coverings',
+    subCategory: '3D PU Panels',
+    specs: {
+      material: 'PU Wall Panel',
+      dimensions: ['2 x 4 ft'],
+      installation: 'Professional Installation Available'
+    },
+    features: ['Three-Dimensional Surface', 'Decorative Wall Finish'],
+    applications: ['Feature Walls', 'Living Rooms', 'Commercial Interiors'],
+    image: dec16Image('0101'),
+    gallery: [dec16Image('0101')]
+  },
+  {
+    id: '3d-wavy-pu-panels',
+    slug: '3d-wavy-pu-panels',
+    title: '3D Wavy PU Panels',
+    description: 'Wavy-profile PU panels that create a flowing sculptural finish on interior walls.',
+    category: 'wall-coverings',
+    subCategory: '3D Wavy PU Panels',
+    specs: {
+      material: 'PU Wall Panel',
+      dimensions: ['2 x 4 ft'],
+      installation: 'Professional Installation Available'
+    },
+    features: ['Wavy Three-Dimensional Profile', 'Decorative Wall Finish'],
+    applications: ['Feature Walls', 'Living Rooms', 'Commercial Interiors'],
+    image: dec16Image('0104'),
+    gallery: [dec16Image('0104')]
+  },
+  {
+    id: 'mushroom-series-pu-panels',
+    slug: 'mushroom-series-pu-panels',
+    title: 'Mushroom Series PU Panels (4 Colours)',
+    description: 'Mushroom-series PU panels shown in four color options for decorative interior walls.',
+    category: 'wall-coverings',
+    subCategory: 'Mushroom Series PU Panels',
+    specs: {
+      material: 'PU Wall Panel',
+      dimensions: ['2 x 4 ft'],
+      types: ['Four Color Options'],
+      installation: 'Professional Installation Available'
+    },
+    features: ['Four Color Options', 'Three-Dimensional Pattern'],
+    applications: ['Feature Walls', 'Living Rooms', 'Commercial Interiors'],
+    image: dec16Image('0102'),
+    gallery: [dec16Image('0102')]
+  },
+  {
+    id: 'stone-design-pu-panels',
+    slug: 'stone-design-pu-panels',
+    title: 'Stone Design PU Panels',
+    description: 'Stone-inspired PU wall panels in a range of sculpted and geometric surface designs.',
+    category: 'wall-coverings',
+    subCategory: 'Stone Design PU Panels',
+    specs: {
+      material: 'PU Wall Panel',
+      dimensions: ['2 x 4 ft'],
+      installation: 'Professional Installation Available'
+    },
+    features: ['Stone-Inspired Texture', 'Decorative Surface Options'],
+    applications: ['Feature Walls', 'Living Rooms', 'Commercial Interiors'],
+    image: dec16Image('0105'),
+    gallery: dec16Gallery('0105', '0106', '0107', '0108', '0109', '0110')
+  },
+  {
+    id: 'cobble-stone-series-pu-panels',
+    slug: 'cobble-stone-series-pu-panels',
+    title: 'Cobble Stone Series PU Panels',
+    description: 'Cobble-stone-look PU wall panels in golden beige, cement grey, and charcoal grey finishes.',
+    category: 'wall-coverings',
+    subCategory: 'Cobble Stone Series PU Panels',
+    specs: {
+      material: 'PU Wall Panel',
+      dimensions: ['2 x 4 ft'],
+      finishes: ['Golden Beige', 'Cement Grey', 'Charcoal Grey'],
+      installation: 'Professional Installation Available'
+    },
+    features: ['Cobble-Stone Texture', 'Three Color Options'],
+    applications: ['Feature Walls', 'Living Rooms', 'Commercial Interiors'],
+    image: dec16Image('0112'),
+    gallery: dec16Gallery('0112', '0113', '0114')
+  },
+  {
+    id: 'rock-series-pu-stone-2900',
+    slug: 'rock-series-pu-stone-2900',
+    title: 'Rock Series PU Stone (2900 x 600 mm)',
+    description: 'Rock-series PU stone panel with a 2900 x 600 mm format.',
+    category: 'wall-coverings',
+    subCategory: 'Rock Series PU Stone',
+    specs: {
+      material: 'PU Stone Panel',
+      dimensions: ['2900mm x 600mm'],
+      installation: 'Professional Installation Available'
+    },
+    features: ['Rock-Look Surface', 'Large-Format Panel'],
+    applications: ['Feature Walls', 'Residential Interiors', 'Commercial Interiors'],
+    image: dec16Image('0118'),
+    gallery: [dec16Image('0118')]
+  },
+  {
+    id: 'rock-series-pu-stone-3000',
+    slug: 'rock-series-pu-stone-3000',
+    title: 'Rock Series PU Stone (3000 x 1200 mm)',
+    description: 'Rock-series PU stone panel with a 3000 x 1200 mm format.',
+    category: 'wall-coverings',
+    subCategory: 'Rock Series PU Stone',
+    specs: {
+      material: 'PU Stone Panel',
+      dimensions: ['3000mm x 1200mm'],
+      installation: 'Professional Installation Available'
+    },
+    features: ['Rock-Look Surface', 'Large-Format Panel'],
+    applications: ['Feature Walls', 'Residential Interiors', 'Commercial Interiors'],
+    image: dec16Image('0119'),
+    gallery: [dec16Image('0119')]
   },
 
   // --- CEILINGS ---
@@ -541,15 +879,46 @@ const BASE_PRODUCTS: Product[] = [
     applications: ['Living Rooms', 'Offices', 'Retail Shops', 'Healthcare Facilities', 'Restaurants'],
     image: '/images/banners/hero image.jpeg'
   },
+  {
+    id: 'ceiling-design',
+    slug: 'ceiling-design',
+    title: 'Ceiling Design',
+    description: 'Decorative ceiling design options for residential and commercial interiors.',
+    category: 'ceiling',
+    subCategory: 'Ceiling Design',
+    specs: {
+      installation: 'Professional Installation Available'
+    },
+    features: ['Decorative Ceiling Finish', 'Interior Design Options'],
+    applications: ['Living Rooms', 'Bedrooms', 'Commercial Interiors'],
+    image: dec16Image('0127'),
+    gallery: dec16Gallery('0127', '0141')
+  },
+  {
+    id: 'pop-ceiling-design',
+    slug: 'pop-ceiling-design',
+    title: 'POP Ceiling Design',
+    description: 'POP ceiling design reference for decorative interior ceilings.',
+    category: 'ceiling',
+    subCategory: 'POP Ceiling Design',
+    specs: {
+      material: 'POP',
+      installation: 'Professional Installation Available'
+    },
+    features: ['Decorative Ceiling Finish'],
+    applications: ['Living Rooms', 'Bedrooms', 'Commercial Interiors'],
+    image: dec16Image('0131'),
+    gallery: [dec16Image('0131')]
+  },
 
   // --- WINDOW COVERINGS ---
   {
     id: 'custom-window-blinds',
     slug: 'custom-window-blinds',
-    title: 'Customized Window Blinds',
+    title: 'Blinds',
     description: 'Premium window blind solutions tailored to your specifications. Wooden, roller, and specialty blinds for light control and privacy.',
     category: 'window-coverings',
-    subCategory: 'Window Blinds',
+    subCategory: 'Blinds',
     specs: {
       types: [
         'Wooden Blinds',
@@ -566,13 +935,13 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Custom Sizes', 'Multiple Options', 'Light Control', 'Privacy Solutions', 'Motorized Options Available'],
     applications: ['Residential Windows', 'Office Spaces', 'Hotels', 'Restaurants', 'Showrooms'],
-    image: CLIENT_IMAGES.blinds,
-    gallery: [CLIENT_IMAGES.blinds]
+    image: dec16Image('0146'),
+    gallery: dec16Gallery('0146', '0148', '0150', '0152', '0154')
   },
   {
     id: 'window-curtains',
     slug: 'window-curtains',
-    title: 'Custom Window Curtains',
+    title: 'Curtains',
     description: 'Elegant custom curtains and drapes in premium fabrics. Designer collections combining functionality with interior aesthetics.',
     category: 'window-coverings',
     subCategory: 'Curtains',
@@ -583,8 +952,24 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Custom Tailoring', 'Premium Fabrics', 'Designer Patterns', 'Motorized Options', 'Heat Insulation'],
     applications: ['Living Rooms', 'Bedrooms', 'Theater Rooms', 'Luxury Hotels', 'Corporate Offices'],
-    image: CLIENT_IMAGES.curtains[0],
-    gallery: CLIENT_IMAGES.curtains
+    image: dec16Image('0125'),
+    gallery: dec16Gallery('0125', '0132', '0134', '0136', '0138', '0140', '0142', '0144')
+  },
+  {
+    id: 'curtain-cloths',
+    slug: 'curtain-cloths',
+    title: 'Curtain Cloths',
+    description: 'Curtain fabric selections for made-to-measure window treatments.',
+    category: 'window-coverings',
+    subCategory: 'Curtain Cloths',
+    specs: {
+      material: 'Curtain Fabric',
+      installation: 'Custom Tailoring Available'
+    },
+    features: ['Fabric Selection', 'Made-to-Measure Options'],
+    applications: ['Living Rooms', 'Bedrooms', 'Offices', 'Hospitality Spaces'],
+    image: dec16Image('0120'),
+    gallery: dec16Gallery('0120', '0121', '0122', '0123', '0124', '0133', '0149')
   },
 
   // --- DOORS ---

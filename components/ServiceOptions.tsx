@@ -1,4 +1,7 @@
+'use client';
+
 import { ArrowUpRight, House, Sparkles } from 'lucide-react';
+import { useState } from 'react';
 import RenovationProjectGallery from '@/components/RenovationProjectGallery';
 import {
   RENOVATION_PROJECTS,
@@ -21,7 +24,7 @@ const services: {
     icon: Sparkles,
   },
   {
-    title: 'Renovation and remodeling',
+    title: 'Renovation & remodeling',
     description:
       'Refresh or rework your interiors with material selection, supply, and professional installation.',
     message:
@@ -32,6 +35,19 @@ const services: {
 ];
 
 export default function ServiceOptions() {
+  const [selectedWorkHovered, setSelectedWorkHovered] = useState(false);
+  const [selectedWorkPinned, setSelectedWorkPinned] = useState(false);
+  const selectedWorkOpen = selectedWorkHovered || selectedWorkPinned;
+
+  function toggleSelectedWork() {
+    if (selectedWorkPinned) {
+      setSelectedWorkPinned(false);
+      setSelectedWorkHovered(false);
+    } else {
+      setSelectedWorkPinned(true);
+    }
+  }
+
   return (
     <section className="bg-[#FFF8FB] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="mx-auto max-w-7xl">
@@ -44,7 +60,7 @@ export default function ServiceOptions() {
           </h2>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid items-start gap-4 md:grid-cols-2">
           {services.map(
             ({
               title,
@@ -55,19 +71,49 @@ export default function ServiceOptions() {
             }) => (
               <article
                 key={title}
-                className={`service-option relative min-w-0 ${projects ? 'service-option--projects' : ''}`}
+                className="service-option min-w-0"
+                onMouseEnter={() => {
+                  if (
+                    projects &&
+                    window.matchMedia('(hover: hover) and (pointer: fine)').matches
+                  ) {
+                    setSelectedWorkHovered(true);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (projects) setSelectedWorkHovered(false);
+                }}
               >
-                <div className={`service-option-card flex h-full w-full min-w-0 flex-wrap items-start gap-4 rounded-3xl border border-[#EBD9F1] bg-white p-6 shadow-[0_14px_34px_-22px_rgba(83,52,91,0.5)] transition hover:-translate-y-1 hover:border-[#D3B6D1] hover:shadow-[0_20px_38px_-22px_rgba(83,52,91,0.6)] sm:p-8 ${projects ? 'service-option-card--projects' : ''}`}>
+                <div className="service-option-card flex w-full min-w-0 items-start gap-4 rounded-3xl border border-[#EBD9F1] bg-white p-6 shadow-[0_14px_34px_-22px_rgba(83,52,91,0.5)] transition hover:-translate-y-1 hover:border-[#D3B6D1] hover:shadow-[0_20px_38px_-22px_rgba(83,52,91,0.6)] sm:p-8">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F4ECF8] text-[#8B5FB0]">
                     <Icon aria-hidden="true" className="h-6 w-6" />
                   </span>
-                  <span className="min-w-0">
-                    <span className="flex items-center gap-2 text-lg font-semibold text-[#3B2A4F]">
-                      {title}
-                    </span>
-                    <span className="mt-2 block text-sm leading-6 text-[#5B4A6E]">
-                      {description}
-                    </span>
+                  <span className="min-w-0 flex-1">
+                    {projects ? (
+                      <button
+                        type="button"
+                        aria-expanded={selectedWorkOpen}
+                        aria-controls="renovation-selected-work"
+                        onClick={toggleSelectedWork}
+                        className="block w-full text-left"
+                      >
+                        <span className="block text-lg font-semibold text-[#3B2A4F]">
+                          {title}
+                        </span>
+                        <span className="mt-2 block text-sm leading-6 text-[#5B4A6E]">
+                          {description}
+                        </span>
+                      </button>
+                    ) : (
+                      <>
+                        <span className="block text-lg font-semibold text-[#3B2A4F]">
+                          {title}
+                        </span>
+                        <span className="mt-2 block text-sm leading-6 text-[#5B4A6E]">
+                          {description}
+                        </span>
+                      </>
+                    )}
                     <a
                       href={`https://wa.me/923299906666?text=${encodeURIComponent(message)}`}
                       target="_blank"
@@ -79,7 +125,24 @@ export default function ServiceOptions() {
                     </a>
                   </span>
                 </div>
-                {projects && <RenovationProjectGallery projects={projects} />}
+                {projects && (
+                  <div
+                    id="renovation-selected-work"
+                    hidden={!selectedWorkOpen}
+                    className={selectedWorkOpen ? 'service-project-reveal' : ''}
+                  >
+                    {selectedWorkOpen && (
+                      <RenovationProjectGallery
+                        projects={projects}
+                        onClose={
+                          selectedWorkPinned
+                            ? toggleSelectedWork
+                            : undefined
+                        }
+                      />
+                    )}
+                  </div>
+                )}
               </article>
             )
           )}

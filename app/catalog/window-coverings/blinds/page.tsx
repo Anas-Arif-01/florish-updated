@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function BlindsPage() {
-  return <WindowCoveringsCatalog subcategory="blinds-selection" />;
+  return <WindowCoveringsCatalog subcategory="blinds" />;
 }

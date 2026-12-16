@@ -7,8 +7,10 @@ import type { RenovationProject } from '@/data/renovation-projects';
 
 export default function RenovationProjectGallery({
   projects,
+  onClose,
 }: {
   projects: RenovationProject[];
+  onClose?: () => void;
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [selectedProject, setSelectedProject] =
@@ -31,9 +33,21 @@ export default function RenovationProjectGallery({
               Renovation &amp; remodeling
             </p>
           </div>
-          <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-[10px] font-medium text-white/90 sm:text-xs">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FFC8DD]" />
-            {projects.length} projects
+          <span className="flex shrink-0 flex-col items-end gap-2">
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                className="whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:hidden"
+                aria-label="Close selected work"
+              >
+                Close ×
+              </button>
+            )}
+            <span className="flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 py-1.5 text-[10px] font-medium text-white/90 sm:text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FFC8DD]" />
+              {projects.length} projects
+            </span>
           </span>
         </div>
 
@@ -67,7 +81,7 @@ export default function RenovationProjectGallery({
                   aria-hidden="true"
                   className="absolute inset-0 bg-[linear-gradient(to_top,rgba(31,20,45,0.92)_0%,rgba(31,20,45,0.08)_58%,rgba(31,20,45,0.05)_100%)]"
                 />
-                <span className="absolute right-2 top-2 rounded-full border border-white/35 bg-[#2E1F42]/55 px-2 py-1 text-[9px] font-semibold text-white backdrop-blur-sm">
+                <span className="absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/35 bg-[#2E1F42]/65 px-2.5 py-1 text-[9px] font-semibold text-white shadow-sm backdrop-blur-sm">
                   {project.images.length}{' '}
                   {project.images.length === 1 ? 'photo' : 'photos'}
                 </span>

@@ -42,38 +42,18 @@ body {
   box-shadow: 0 18px 38px -20px rgba(46, 31, 66, 0.75);
 }
 
-@media (hover: hover) and (min-width: 640px) {
-  .service-option--projects {
-    isolation: isolate;
-  }
+.service-project-reveal {
+  animation: service-project-reveal 220ms ease-out both;
+}
 
-  .service-option-card--projects {
-    min-height: 360px;
-  }
-
-  .service-option--projects .service-project-preview {
-    position: absolute;
-    inset: 0;
-    bottom: auto;
-    height: auto;
-    min-height: 100%;
-    z-index: 2;
-    margin: 0;
-    display: block;
-    border-radius: 1.25rem;
+@keyframes service-project-reveal {
+  from {
     opacity: 0;
-    visibility: hidden;
-    transform: translateY(10px);
-    transition:
-      opacity 250ms ease,
-      transform 350ms ease,
-      visibility 250ms ease;
+    transform: translateY(-0.5rem);
   }
 
-  .service-option--projects:hover .service-project-preview,
-  .service-option--projects:focus-within .service-project-preview {
+  to {
     opacity: 1;
-    visibility: visible;
     transform: translateY(0);
   }
 }
@@ -173,8 +153,10 @@ a:focus-visible,
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .service-project-preview {
+  .service-project-preview,
+  .service-project-reveal {
     transition: none;
+    animation: none;
   }
 
   *, *::before, *::after {

@@ -86,7 +86,44 @@ export const MENU_TREE: MenuRoot[] = [
       },
       {
         label: 'Laminate Floor',
-        match: { category: 'flooring', subCategories: ['Laminate Floor'] },
+        children: [
+          {
+            label: 'German Laminate Flooring',
+            match: { category: 'flooring', titles: ['German Laminate Flooring'] },
+          },
+          {
+            label: 'Turkish Laminate Flooring',
+            match: { category: 'flooring', titles: ['Turkish Laminate Flooring'] },
+          },
+          {
+            label: 'Krono Swiss Laminate Flooring',
+            match: { category: 'flooring', titles: ['Krono Swiss Laminate Flooring'] },
+          },
+          {
+            label: '12mm Semi-Gloss Laminate Flooring',
+            match: { category: 'flooring', titles: ['12mm Semi-Gloss Laminate Flooring'] },
+          },
+          {
+            label: 'Chinese U-Groove Laminate Flooring',
+            match: { category: 'flooring', titles: ['Chinese U-Groove Laminate Flooring'] },
+          },
+          {
+            label: 'Chinese Square Edge Economy Series',
+            match: { category: 'flooring', titles: ['Chinese Square Edge Economy Laminate'] },
+          },
+          {
+            label: 'Chinese EIR Surface Wooden Floor',
+            match: { category: 'flooring', titles: ['Chinese EIR Laminate Floor'] },
+          },
+        ],
+      },
+      {
+        label: 'Chinese 8mm Herringbone Floor',
+        match: { category: 'flooring', titles: ['Chinese 8mm Herringbone Floor'] },
+      },
+      {
+        label: '3-D Chinese Floor',
+        match: { category: 'flooring', titles: ['3-D Chinese Floor'] },
       },
       {
         label: 'Artificial Grass',
@@ -110,29 +147,39 @@ export const MENU_TREE: MenuRoot[] = [
       },
       {
         label: 'Gym Flooring',
-        match: {
-          category: 'flooring',
-          titles: ['Gym & Outdoor Decking Flooring'],
-        },
+        children: [
+          {
+            label: 'American Tile',
+            match: { category: 'flooring', titles: ['American Tile'] },
+          },
+          {
+            label: 'Roll Gym Floor',
+            match: { category: 'flooring', titles: ['Roll Gym Floor'] },
+          },
+          {
+            label: 'Gym & Outdoor Decking Flooring',
+            match: { category: 'flooring', titles: ['Gym & Outdoor Decking Flooring'] },
+          },
+        ],
       },
       {
         label: 'Accessories',
         children: [
           {
             label: 'Skirting',
-            image: '/images/products/accessories/skirting-board.jpg',
+            match: { category: 'flooring', subCategories: ['Skirting'] },
           },
           {
-            label: 'Toe Molding',
-            image: '/images/products/accessories/toe-molding.jpg',
+            label: 'PVC Skirting',
+            match: { category: 'flooring', subCategories: ['PVC Skirting'] },
           },
           {
-            label: 'Reducer',
-            image: '/images/products/accessories/flooring-reducer.jpg',
+            label: 'Aluminium Tee & Reducer',
+            match: { category: 'flooring', subCategories: ['Aluminium Tee & Reducer'] },
           },
           {
-            label: 'Stopper',
-            image: '/images/products/accessories/door-stopper.jpg',
+            label: 'Reducers & Profiles',
+            match: { category: 'flooring', subCategories: ['Reducers & Profiles'] },
           },
         ],
       },
@@ -145,18 +192,74 @@ export const MENU_TREE: MenuRoot[] = [
     href: '/catalog?category=wall-coverings',
     children: [
       {
-        label: 'Imported Textured Paper Wallpapers',
-        note: 'Imported textured paper wallpapers.',
+        label: 'Wallpapers',
         match: {
           category: 'wall-coverings',
-          titles: ['Imported Textured Paper Wallpapers'],
+          subCategories: ['Wallpapers'],
         },
       },
       {
-        label: 'Custom Printed Wallpaper Mural',
+        label: 'Wooden Texture Wallpaper',
         match: {
           category: 'wall-coverings',
-          titles: ['Custom Printed Wallpaper Mural'],
+          subCategories: ['Wooden Texture Wallpaper'],
+        },
+      },
+      {
+        label: 'Customised Murals',
+        match: {
+          category: 'wall-coverings',
+          subCategories: ['Customised Murals'],
+        },
+      },
+      {
+        label: 'Wall Moulding',
+        match: {
+          category: 'wall-coverings',
+          subCategories: ['Wall Moulding'],
+        },
+      },
+      {
+        label: 'Feature Wall',
+        match: {
+          category: 'wall-coverings',
+          subCategories: ['Feature Wall'],
+        },
+      },
+      {
+        label: '3D PU Panels',
+        match: { category: 'wall-coverings', subCategories: ['3D PU Panels'] },
+      },
+      {
+        label: '3D Wavy PU Panels',
+        match: { category: 'wall-coverings', subCategories: ['3D Wavy PU Panels'] },
+      },
+      {
+        label: 'Mushroom Series PU Panels (4 Colours)',
+        match: {
+          category: 'wall-coverings',
+          subCategories: ['Mushroom Series PU Panels'],
+        },
+      },
+      {
+        label: 'Stone Design PU Panels',
+        match: {
+          category: 'wall-coverings',
+          subCategories: ['Stone Design PU Panels'],
+        },
+      },
+      {
+        label: 'Cobble Stone Series PU Panels',
+        match: {
+          category: 'wall-coverings',
+          subCategories: ['Cobble Stone Series PU Panels'],
+        },
+      },
+      {
+        label: 'Rock Series PU Stone',
+        match: {
+          category: 'wall-coverings',
+          subCategories: ['Rock Series PU Stone'],
         },
       },
       {
@@ -176,6 +279,14 @@ export const MENU_TREE: MenuRoot[] = [
     href: '/catalog?category=ceiling',
     children: [
       {
+        label: 'Ceiling Design',
+        match: { category: 'ceiling', subCategories: ['Ceiling Design'] },
+      },
+      {
+        label: 'POP Ceiling Design',
+        match: { category: 'ceiling', subCategories: ['POP Ceiling Design'] },
+      },
+      {
         label: 'Ceiling Finishes & Designs',
         match: { category: 'ceiling', subCategories: ['Ceilings'] },
       },
@@ -188,12 +299,16 @@ export const MENU_TREE: MenuRoot[] = [
     href: '/catalog?category=window-coverings',
     children: [
       {
+        label: 'Curtain Cloths',
+        match: { category: 'window-coverings', subCategories: ['Curtain Cloths'] },
+      },
+      {
         label: 'Curtains',
         match: { category: 'window-coverings', subCategories: ['Curtains'] },
       },
       {
-        label: 'Blinds Selection',
-        match: { category: 'window-coverings', subCategories: ['Window Blinds'] },
+        label: 'Blinds',
+        match: { category: 'window-coverings', subCategories: ['Blinds'] },
       },
     ],
   },
