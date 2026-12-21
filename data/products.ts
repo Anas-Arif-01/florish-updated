@@ -271,7 +271,6 @@ const BASE_PRODUCTS: Product[] = [
     applications: ['Homes', 'Offices', 'Retail Spaces'],
     image: '/images/dec14-flooring/IMG_1120.jpg',
     gallery: [
-      '/images/dec14-flooring/IMG_1120.jpg',
       '/images/dec14-flooring/IMG_1137.jpg',
       '/images/dec14-flooring/IMG_1138.jpg',
       '/images/dec14-flooring/IMG_1139.jpg',
@@ -755,7 +754,7 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Three-Dimensional Surface', 'Decorative Wall Finish'],
     applications: ['Feature Walls', 'Living Rooms', 'Commercial Interiors'],
     image: dec16Image('0101'),
-    gallery: [dec16Image('0101')]
+    gallery: [dec16Image('0101'), dec16Image('0102')]
   },
   {
     id: '3d-wavy-pu-panels',
@@ -790,7 +789,7 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Four Color Options', 'Three-Dimensional Pattern'],
     applications: ['Feature Walls', 'Living Rooms', 'Commercial Interiors'],
     image: dec16Image('0102'),
-    gallery: [dec16Image('0102')]
+    gallery: ['/images/dec22-updates/WhatsApp Image 2026-12-17 at 9.25.56 AM.jpeg']
   },
   {
     id: 'stone-design-pu-panels',
@@ -936,7 +935,10 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Custom Sizes', 'Multiple Options', 'Light Control', 'Privacy Solutions', 'Motorized Options Available'],
     applications: ['Residential Windows', 'Office Spaces', 'Hotels', 'Restaurants', 'Showrooms'],
     image: dec16Image('0146'),
-    gallery: dec16Gallery('0146', '0148', '0150', '0152', '0154')
+    gallery: [
+      ...dec16Gallery('0146', '0148', '0150', '0152', '0154'),
+      '/images/dec22-updates/WhatsApp Image 2026-12-17 at 9.13.56 AM.jpeg',
+    ]
   },
   {
     id: 'window-curtains',
@@ -953,7 +955,11 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Custom Tailoring', 'Premium Fabrics', 'Designer Patterns', 'Motorized Options', 'Heat Insulation'],
     applications: ['Living Rooms', 'Bedrooms', 'Theater Rooms', 'Luxury Hotels', 'Corporate Offices'],
     image: dec16Image('0125'),
-    gallery: dec16Gallery('0125', '0132', '0134', '0136', '0138', '0140', '0142', '0144')
+    gallery: [
+      ...dec16Gallery('0125', '0132', '0134', '0136', '0138', '0140', '0142', '0144'),
+      '/images/dec22-updates/WhatsApp Image 2026-12-17 at 9.13.37 AM.jpeg',
+      '/images/dec22-updates/WhatsApp Image 2026-12-17 at 9.13.37 AM (1).jpeg',
+    ]
   },
   {
     id: 'curtain-cloths',
@@ -990,7 +996,11 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Space-Saving', 'Lightweight', 'Easy to Maintain', 'Custom Fit'],
     applications: ['Room Dividers', 'Closets', 'Bathrooms', 'Utility Areas'],
     image: LOCAL_IMAGES.pvcFoldingDoors[0],
-    gallery: LOCAL_IMAGES.pvcFoldingDoors,
+    gallery: [
+      ...LOCAL_IMAGES.pvcFoldingDoors,
+      '/images/dec22-updates/WhatsApp Image 2026-12-17 at 9.16.04 AM.jpeg',
+      '/images/dec22-updates/WhatsApp Image 2026-12-17 at 9.16.04 AM (1).jpeg',
+    ],
   },
   {
     id: 'wooden-door',
@@ -1027,7 +1037,11 @@ const BASE_PRODUCTS: Product[] = [
     features: ['Smooth Operation', 'Space-Saving', 'Modern Finish', 'Custom Fit'],
     applications: ['Balconies', 'Patios', 'Room Dividers'],
     image: LOCAL_IMAGES.aluminiumSlidingDoors[0],
-    gallery: LOCAL_IMAGES.aluminiumSlidingDoors,
+    gallery: [
+      ...LOCAL_IMAGES.aluminiumSlidingDoors,
+      '/images/dec22-updates/WhatsApp Image 2026-12-17 at 9.15.40 AM.jpeg',
+      '/images/dec22-updates/WhatsApp Image 2026-12-17 at 9.15.40 AM (1).jpeg',
+    ],
   }
 ];
 

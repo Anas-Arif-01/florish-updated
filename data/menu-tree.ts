@@ -47,11 +47,13 @@ export const MENU_TREE: MenuRoot[] = [
     id: 'flooring',
     label: 'Flooring',
     href: '/catalog?category=flooring',
+    image: '/images/category-covers/5e600031.jpeg',
     note:
       'Explore our flooring collection, from warm wood finishes to durable modern surfaces, and find the right foundation for your space.',
     children: [
       {
         label: 'Wooden Flooring',
+        image: '/images/category-covers/5e600031.jpeg',
         children: [
           {
             label: 'Oak Wood Flooring',
@@ -86,6 +88,7 @@ export const MENU_TREE: MenuRoot[] = [
       },
       {
         label: 'Laminate Floor',
+        image: '/images/category-covers/38a19461.jpeg',
         children: [
           {
             label: 'German Laminate Flooring',
@@ -120,33 +123,41 @@ export const MENU_TREE: MenuRoot[] = [
       {
         label: 'Chinese 8mm Herringbone Floor',
         match: { category: 'flooring', titles: ['Chinese 8mm Herringbone Floor'] },
+        image: '/images/category-covers/5fcf11ca.jpeg',
       },
       {
         label: '3-D Chinese Floor',
         match: { category: 'flooring', titles: ['3-D Chinese Floor'] },
+        image: '/images/category-covers/3d-chinese-floor.webp',
       },
       {
         label: 'Artificial Grass',
         match: { category: 'flooring', subCategories: ['Artificial Grass'] },
+        image: '/images/category-covers/d890e300.jpeg',
       },
       {
         label: 'Vinyl Floor',
         match: { category: 'flooring', subCategories: ['Vinyl Flooring'] },
+        image: '/images/category-covers/vinyl-floor.webp',
       },
       {
         label: 'SPC Floor',
         match: { category: 'flooring', subCategories: ['SPC Flooring'] },
+        image: '/images/category-covers/spc-floor.webp',
       },
       {
         label: 'Deck Flooring',
         match: { category: 'flooring', titles: ['Decking Flooring Collection'] },
+        image: '/images/category-covers/9961bc44.jpeg',
       },
       {
         label: 'Carpet Tile',
         match: { category: 'flooring', subCategories: ['Carpet Tile'] },
+        image: '/images/category-covers/carpet-tile.webp',
       },
       {
         label: 'Gym Flooring',
+        image: '/images/category-covers/f3a53bce.jpeg',
         children: [
           {
             label: 'American Tile',
@@ -164,6 +175,7 @@ export const MENU_TREE: MenuRoot[] = [
       },
       {
         label: 'Accessories',
+        image: '/images/category-covers/flooring-accessories.webp',
         children: [
           {
             label: 'Skirting',
@@ -190,6 +202,7 @@ export const MENU_TREE: MenuRoot[] = [
     id: 'wall-coverings',
     label: 'Wall Coverings',
     href: '/catalog?category=wall-coverings',
+    image: '/images/category-covers/19c91194.jpeg',
     children: [
       {
         label: 'Wallpapers',
@@ -277,6 +290,7 @@ export const MENU_TREE: MenuRoot[] = [
     id: 'ceiling',
     label: 'Ceilings',
     href: '/catalog?category=ceiling',
+    image: '/images/category-covers/2e0535eb.jpeg',
     children: [
       {
         label: 'Ceiling Design',
@@ -289,6 +303,7 @@ export const MENU_TREE: MenuRoot[] = [
       {
         label: 'Ceiling Finishes & Designs',
         match: { category: 'ceiling', subCategories: ['Ceilings'] },
+        image: '/images/banners/hero image.jpeg',
       },
     ],
   },
@@ -297,6 +312,7 @@ export const MENU_TREE: MenuRoot[] = [
     id: 'window-coverings',
     label: 'Window Coverings',
     href: '/catalog?category=window-coverings',
+    image: '/images/category-covers/4621e635.jpeg',
     children: [
       {
         label: 'Curtain Cloths',
@@ -317,6 +333,7 @@ export const MENU_TREE: MenuRoot[] = [
     id: 'doors',
     label: 'Doors',
     href: '/catalog?category=doors',
+    image: '/images/category-covers/14fb1fac.jpeg',
     children: [
       {
         label: 'Door Partition / Folding Door (PVC Material)',
