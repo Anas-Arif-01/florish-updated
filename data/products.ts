@@ -269,7 +269,7 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['12mm Plank', 'Semi-Gloss Finish', 'Wood Grain Appearance', 'Easy Maintenance'],
     applications: ['Homes', 'Offices', 'Retail Spaces'],
-    image: '/images/dec14-flooring/IMG_1120.jpg',
+    image: '/images/dec14-flooring/IMG_1137.jpg',
     gallery: [
       '/images/dec14-flooring/IMG_1137.jpg',
       '/images/dec14-flooring/IMG_1138.jpg',
@@ -788,7 +788,7 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Four Color Options', 'Three-Dimensional Pattern'],
     applications: ['Feature Walls', 'Living Rooms', 'Commercial Interiors'],
-    image: dec16Image('0102'),
+    image: '/images/dec22-updates/WhatsApp Image 2026-12-17 at 9.25.56 AM.jpeg',
     gallery: ['/images/dec22-updates/WhatsApp Image 2026-12-17 at 9.25.56 AM.jpeg']
   },
   {
@@ -876,7 +876,7 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Lightweight', 'Easy Maintenance', 'Fire Resistant', 'Sound Dampening', 'Wire Management'],
     applications: ['Living Rooms', 'Offices', 'Retail Shops', 'Healthcare Facilities', 'Restaurants'],
-    image: '/images/banners/hero image.jpeg'
+    image: '/images/category-covers/ceilings.webp'
   },
   {
     id: 'ceiling-design',
