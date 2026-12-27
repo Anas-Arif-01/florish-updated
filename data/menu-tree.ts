@@ -28,6 +28,8 @@ export interface ProductMatch {
 
 export interface MenuNode {
   label: string;
+  slug?: string;
+  legacyPaths?: string[][];
   children?: MenuNode[];
   match?: ProductMatch;
   image?: string;
@@ -52,108 +54,119 @@ export const MENU_TREE: MenuRoot[] = [
       'Explore our flooring collection, from warm wood finishes to durable modern surfaces, and find the right foundation for your space.',
     children: [
       {
-        label: 'Wooden Flooring',
+        label: 'Wooden Floor',
+        slug: 'wooden-flooring',
         image: '/images/category-covers/5e600031.jpeg',
         children: [
           {
-            label: 'Oak Wood Flooring',
-            match: { category: 'flooring', titles: ['Oak Solid Wood Flooring'] },
+            label: 'Solid Wood Floor',
+            children: [
+              {
+                label: 'Kasai Wood',
+                slug: 'kasai-wood-flooring',
+                legacyPaths: [['wooden-flooring', 'kasai-wood-flooring']],
+                match: { category: 'flooring', titles: ['Kasai Solid Wood Flooring'] },
+              },
+              {
+                label: 'Okan Wood',
+                match: { category: 'flooring', titles: ['Okan Solid Wood Flooring'] },
+              },
+              {
+                label: 'Oak Wood',
+                slug: 'oak-wood-flooring',
+                legacyPaths: [['wooden-flooring', 'oak-wood-flooring']],
+                match: { category: 'flooring', titles: ['Oak Solid Wood Flooring'] },
+              },
+              {
+                label: 'General Wooden Flooring',
+                legacyPaths: [['wooden-flooring', 'general-wooden-flooring']],
+                match: { category: 'flooring', titles: ['General Wooden Flooring'] },
+                image: '/images/images/WhatsApp Image 2026-11-23 at 6.41.20 PM.jpeg',
+              },
+            ],
           },
           {
-            label: 'Kasai Wood Flooring',
-            match: { category: 'flooring', titles: ['Kasai Solid Wood Flooring'] },
-          },
-          {
-            label: 'General Wooden Flooring',
-            match: { category: 'flooring', titles: ['General Wooden Flooring'] },
-            image: '/images/images/WhatsApp Image 2026-11-23 at 6.41.20 PM.jpeg',
-          },
-          {
-            label: 'Turkish Wooden Flooring',
-            match: {
-              category: 'flooring',
-              titles: ['Turkish Wooden Flooring'],
-            },
-            image: '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.16.00 PM.jpeg',
-          },
-          {
-            label: 'Malaysian Wooden Flooring',
-            match: {
-              category: 'flooring',
-              titles: ['Malaysian Wooden Flooring'],
-            },
-            image: '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.17.06 PM.jpeg',
+            label: 'Laminate Floor',
+            image: '/images/category-covers/38a19461.jpeg',
+            legacyPaths: [['laminate-floor']],
+            children: [
+              {
+                label: 'Malaysian Wood',
+                slug: 'malaysian-wooden-flooring',
+                legacyPaths: [['wooden-flooring', 'malaysian-wooden-flooring']],
+                match: { category: 'flooring', titles: ['Malaysian Wooden Flooring'] },
+                image: '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.17.06 PM.jpeg',
+              },
+              {
+                label: 'Turkish Wood',
+                slug: 'turkish-wooden-flooring',
+                legacyPaths: [['wooden-flooring', 'turkish-wooden-flooring']],
+                match: { category: 'flooring', titles: ['Turkish Wooden Flooring'] },
+                image: '/images/dec14-flooring/WhatsApp Image 2026-12-13 at 3.16.00 PM.jpeg',
+              },
+              {
+                label: 'Chinese',
+                children: [
+                  {
+                    label: 'Chinese U-Groove Laminate Flooring',
+                    legacyPaths: [['laminate-floor', 'chinese-u-groove-laminate-flooring']],
+                    match: { category: 'flooring', titles: ['Chinese U-Groove Laminate Flooring'] },
+                  },
+                  {
+                    label: 'Chinese Square Edge Economy Series',
+                    legacyPaths: [['laminate-floor', 'chinese-square-edge-economy-series']],
+                    match: { category: 'flooring', titles: ['Chinese Square Edge Economy Laminate'] },
+                  },
+                  {
+                    label: 'Chinese EIR Surface Wooden Floor',
+                    legacyPaths: [['laminate-floor', 'chinese-eir-surface-wooden-floor']],
+                    match: { category: 'flooring', titles: ['Chinese EIR Laminate Floor'] },
+                  },
+                ],
+              },
+              {
+                label: 'German',
+                slug: 'german-laminate-flooring',
+                legacyPaths: [['laminate-floor', 'german-laminate-flooring']],
+                match: { category: 'flooring', titles: ['German Laminate Flooring'] },
+              },
+              {
+                label: '3D Floor',
+                slug: '3-d-chinese-floor',
+                legacyPaths: [['3-d-chinese-floor']],
+                match: { category: 'flooring', titles: ['3-D Chinese Floor'] },
+                image: '/images/category-covers/3d-chinese-floor.webp',
+              },
+              {
+                label: 'Herringbone Floor',
+                slug: 'chinese-8mm-herringbone-floor',
+                legacyPaths: [['chinese-8mm-herringbone-floor']],
+                match: { category: 'flooring', titles: ['Chinese 8mm Herringbone Floor'] },
+                image: '/images/category-covers/5fcf11ca.jpeg',
+              },
+              {
+                label: 'Turkish Laminate Flooring',
+                legacyPaths: [['laminate-floor', 'turkish-laminate-flooring']],
+                match: { category: 'flooring', titles: ['Turkish Laminate Flooring'] },
+              },
+              {
+                label: 'Krono Swiss Laminate Flooring',
+                legacyPaths: [['laminate-floor', 'krono-swiss-laminate-flooring']],
+                match: { category: 'flooring', titles: ['Krono Swiss Laminate Flooring'] },
+              },
+              {
+                label: '12mm Semi-Gloss Laminate Flooring',
+                legacyPaths: [['laminate-floor', '12mm-semi-gloss-laminate-flooring']],
+                match: { category: 'flooring', titles: ['12mm Semi-Gloss Laminate Flooring'] },
+              },
+            ],
           },
         ],
-      },
-      {
-        label: 'Laminate Floor',
-        image: '/images/category-covers/38a19461.jpeg',
-        children: [
-          {
-            label: 'German Laminate Flooring',
-            match: { category: 'flooring', titles: ['German Laminate Flooring'] },
-          },
-          {
-            label: 'Turkish Laminate Flooring',
-            match: { category: 'flooring', titles: ['Turkish Laminate Flooring'] },
-          },
-          {
-            label: 'Krono Swiss Laminate Flooring',
-            match: { category: 'flooring', titles: ['Krono Swiss Laminate Flooring'] },
-          },
-          {
-            label: '12mm Semi-Gloss Laminate Flooring',
-            match: { category: 'flooring', titles: ['12mm Semi-Gloss Laminate Flooring'] },
-          },
-          {
-            label: 'Chinese U-Groove Laminate Flooring',
-            match: { category: 'flooring', titles: ['Chinese U-Groove Laminate Flooring'] },
-          },
-          {
-            label: 'Chinese Square Edge Economy Series',
-            match: { category: 'flooring', titles: ['Chinese Square Edge Economy Laminate'] },
-          },
-          {
-            label: 'Chinese EIR Surface Wooden Floor',
-            match: { category: 'flooring', titles: ['Chinese EIR Laminate Floor'] },
-          },
-        ],
-      },
-      {
-        label: 'Chinese 8mm Herringbone Floor',
-        match: { category: 'flooring', titles: ['Chinese 8mm Herringbone Floor'] },
-        image: '/images/category-covers/5fcf11ca.jpeg',
-      },
-      {
-        label: '3-D Chinese Floor',
-        match: { category: 'flooring', titles: ['3-D Chinese Floor'] },
-        image: '/images/category-covers/3d-chinese-floor.webp',
-      },
-      {
-        label: 'Artificial Grass',
-        match: { category: 'flooring', subCategories: ['Artificial Grass'] },
-        image: '/images/category-covers/d890e300.jpeg',
-      },
-      {
-        label: 'Vinyl Floor',
-        match: { category: 'flooring', subCategories: ['Vinyl Flooring'] },
-        image: '/images/category-covers/vinyl-floor.webp',
-      },
-      {
-        label: 'SPC Floor',
-        match: { category: 'flooring', subCategories: ['SPC Flooring'] },
-        image: '/images/category-covers/spc-floor.webp',
       },
       {
         label: 'Deck Flooring',
         match: { category: 'flooring', titles: ['Decking Flooring Collection'] },
         image: '/images/category-covers/9961bc44.jpeg',
-      },
-      {
-        label: 'Carpet Tile',
-        match: { category: 'flooring', subCategories: ['Carpet Tile'] },
-        image: '/images/category-covers/carpet-tile.webp',
       },
       {
         label: 'Gym Flooring',
@@ -172,6 +185,26 @@ export const MENU_TREE: MenuRoot[] = [
             match: { category: 'flooring', titles: ['Gym & Outdoor Decking Flooring'] },
           },
         ],
+      },
+      {
+        label: 'Carpet Tile',
+        match: { category: 'flooring', subCategories: ['Carpet Tile'] },
+        image: '/images/category-covers/carpet-tile.webp',
+      },
+      {
+        label: 'Vinyl Floor',
+        match: { category: 'flooring', subCategories: ['Vinyl Flooring'] },
+        image: '/images/category-covers/vinyl-floor.webp',
+      },
+      {
+        label: 'Artificial Grass',
+        match: { category: 'flooring', subCategories: ['Artificial Grass'] },
+        image: '/images/category-covers/d890e300.jpeg',
+      },
+      {
+        label: 'SPC Floor',
+        match: { category: 'flooring', subCategories: ['SPC Flooring'] },
+        image: '/images/category-covers/spc-floor.webp',
       },
       {
         label: 'Accessories',
@@ -303,7 +336,7 @@ export const MENU_TREE: MenuRoot[] = [
       {
         label: 'Ceiling Finishes & Designs',
         match: { category: 'ceiling', subCategories: ['Ceilings'] },
-        image: '/images/banners/hero image.jpeg',
+        image: '/images/category-covers/2e0535eb.jpeg',
       },
     ],
   },

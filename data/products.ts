@@ -145,7 +145,7 @@ const BASE_PRODUCTS: Product[] = [
     title: 'General Wooden Flooring',
     description: 'A versatile natural wooden flooring option with warm grain and a timeless finish for residential and commercial interiors.',
     category: 'flooring',
-    subCategory: 'Wooden Floor',
+    subCategory: 'Solid Wood Floor',
     specs: { 
       material: 'Natural Wood',
       warranty: '5 Years',
@@ -172,6 +172,20 @@ const BASE_PRODUCTS: Product[] = [
     applications: ['Luxury Homes', 'Villas', 'High-End Offices', 'Hotels'],
     image: CLIENT_IMAGES.kasaiFlooring,
     gallery: [CLIENT_IMAGES.kasaiFlooring]
+  },
+  {
+    id: 'solid-wood-okan',
+    slug: 'solid-wood-okan',
+    title: 'Okan Solid Wood Flooring',
+    description: 'Okan solid wood flooring for interior spaces. Contact us for current finishes, specifications, and availability.',
+    category: 'flooring',
+    subCategory: 'Solid Wood Floor',
+    specs: {
+      material: 'Solid Wood',
+    },
+    features: [],
+    applications: [],
+    image: '/images/category-covers/hardwood-detail.jpg'
   },
   {
     id: 'solid-wood-oak',
@@ -481,7 +495,7 @@ const BASE_PRODUCTS: Product[] = [
     title: 'Turkish Wooden Flooring',
     description: 'Premium Turkish wooden flooring with expressive plank patterns and a refined finish for projects that call for authentic timber warmth.',
     category: 'flooring',
-    subCategory: 'Wooden Floor',
+    subCategory: 'Laminate Floor',
     specs: {
       origin: 'Turkey',
       material: 'Engineered Wood',
@@ -502,7 +516,7 @@ const BASE_PRODUCTS: Product[] = [
     title: 'Chinese 8mm Herringbone Floor',
     description: 'Chinese 8mm herringbone flooring in a selection of natural wood-inspired colors.',
     category: 'flooring',
-    subCategory: 'Chinese 8mm Herringbone Floor',
+    subCategory: 'Laminate Floor',
     specs: {
       origin: 'China',
       thickness: ['8mm'],
@@ -521,7 +535,7 @@ const BASE_PRODUCTS: Product[] = [
     title: '3-D Chinese Floor',
     description: 'A Chinese flooring collection with dimensional, geometric wood-look patterns.',
     category: 'flooring',
-    subCategory: '3-D Chinese Floor',
+    subCategory: 'Laminate Floor',
     specs: {
       origin: 'China',
       material: 'Laminate Flooring',
@@ -603,7 +617,7 @@ const BASE_PRODUCTS: Product[] = [
     title: 'Malaysian Wooden Flooring',
     description: 'Malaysian wooden flooring selected for warm natural character and refined grain, now featuring the AC4 Series laminate collection for residential and hospitality interiors.',
     category: 'flooring',
-    subCategory: 'Wooden Floor',
+    subCategory: 'Laminate Floor',
     specs: {
       origin: 'Malaysia',
       material: 'Engineered Wood',
@@ -876,7 +890,7 @@ const BASE_PRODUCTS: Product[] = [
     },
     features: ['Lightweight', 'Easy Maintenance', 'Fire Resistant', 'Sound Dampening', 'Wire Management'],
     applications: ['Living Rooms', 'Offices', 'Retail Shops', 'Healthcare Facilities', 'Restaurants'],
-    image: '/images/category-covers/ceilings.webp'
+    image: '/images/category-covers/2e0535eb.jpeg'
   },
   {
     id: 'ceiling-design',

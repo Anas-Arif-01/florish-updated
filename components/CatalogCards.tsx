@@ -6,8 +6,8 @@ import { MENU_TREE, type MenuNode } from '@/data/menu-tree';
 import {
   nodeHref,
   nodeImage,
+  nodeSlug,
   productsFor,
-  slugify,
   type FoundNode,
 } from '@/data/menu-helpers';
 import type { Product } from '@/data/products';
@@ -149,7 +149,7 @@ export function CatalogBrowser({
           {children.map((child) => (
             <NodeCard
               key={child.label}
-              href={nodeHref(root.id, [...slugs, slugify(child.label)])}
+              href={nodeHref(root.id, [...slugs, nodeSlug(child)])}
               label={child.label}
               image={nodeImage(child, products)}
             />

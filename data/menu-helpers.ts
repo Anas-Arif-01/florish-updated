@@ -10,11 +10,44 @@ export const slugify = (text: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
+export const nodeSlug = (node: MenuNode) => node.slug ?? slugify(node.label);
+
 /* /catalog?category=flooring&path=wooden-flooring/solid-wood-flooring */
 export function nodeHref(rootId: string, pathSlugs: string[] = []) {
   if (rootId === 'all') return '/catalog';
   const base = `/catalog?category=${rootId}`;
   return pathSlugs.length ? `${base}&path=${pathSlugs.join('/')}` : base;
+}
+
+function findLegacyPath(
+  node: MenuNode,
+  pathSlugs: string[],
+  ancestors: MenuNode[] = []
+): MenuNode[] | null {
+  for (const child of node.children ?? []) {
+    const path = [...ancestors, child];
+    if (
+      child.legacyPaths?.some(
+        (legacyPath) => legacyPath.join('/') === pathSlugs.join('/')
+      )
+    ) {
+      return path;
+    }
+
+    const nestedPath = findLegacyPath(child, pathSlugs, path);
+    if (nestedPath) return nestedPath;
+  }
+
+  return null;
+}
+
+function foundNodeFromPath(root: MenuRoot, path: MenuNode[]): FoundNode {
+  const trail = path.map((node, index) => ({
+    node,
+    slugs: path.slice(0, index + 1).map(nodeSlug),
+  }));
+
+  return { root, node: path[path.length - 1] ?? root, trail };
 }
 
 export interface FoundNode {
@@ -32,19 +65,24 @@ export function findNode(
   const root = MENU_TREE.find((r) => r.id === rootId && r.id !== 'all');
   if (!root) return null;
 
-  let node: MenuNode = root;
-  const trail: FoundNode['trail'] = [];
-  const slugs: string[] = [];
-
-  for (const slug of pathSlugs) {
-    const next = node.children?.find((child) => slugify(child.label) === slug);
-    if (!next) return null;
-    node = next;
-    slugs.push(slug);
-    trail.push({ node, slugs: [...slugs] });
+  if (pathSlugs.length === 0) {
+    return { root, node: root, trail: [] };
   }
 
-  return { root, node, trail };
+  let node: MenuNode = root;
+  const matchedPath: MenuNode[] = [];
+
+  for (const slug of pathSlugs) {
+    const next = node.children?.find((child) => nodeSlug(child) === slug);
+    if (!next) {
+      const legacyPath = findLegacyPath(root, pathSlugs);
+      return legacyPath ? foundNodeFromPath(root, legacyPath) : null;
+    }
+    node = next;
+    matchedPath.push(node);
+  }
+
+  return foundNodeFromPath(root, matchedPath);
 }
 
 /* Products that belong directly to this node (see `match` in menu-tree.ts) */
