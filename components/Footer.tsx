@@ -219,6 +219,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div className="text-sm text-[#CDB4DB]">
             &copy; {currentYear} Flourish Interiors. All rights reserved.
+            <p className="mt-1 flex flex-wrap items-center gap-x-1 text-xs text-[#9D7FB5]">
+              <span>Built &amp; maintained by Anas Arif</span>
+              <span aria-hidden="true">&bull;</span>
+              <a
+                href="tel:03303056678"
+                className="whitespace-nowrap transition-colors hover:text-[#CDB4DB] hover:underline hover:underline-offset-2"
+              >
+                03303056678
+              </a>
+            </p>
           </div>
           <div className="flex gap-4 md:justify-end">
             <Link
