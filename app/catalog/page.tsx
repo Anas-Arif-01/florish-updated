@@ -1,13 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { PRODUCTS } from '@/data/products';
-import {
-  Layers,
-  ArrowUpRight,
-  Sparkles,
-  MessageCircle,
-} from 'lucide-react';
+import { findNode, productsFor } from '@/data/menu-helpers';
+import { MessageCircle } from 'lucide-react';
+import ProductCatalog from '@/components/ProductCatalog';
 
 export const metadata: Metadata = {
   title:
@@ -34,6 +30,17 @@ const PAGE_CSS = `
 .cat-float{animation:cat-float 9s ease-in-out infinite}
 .cat-twinkle{animation:cat-twinkle 3.6s ease-in-out infinite}
 main.catalog-page :focus-visible{outline:2px solid #9D7FB5;outline-offset:3px}
+main.catalog-page .catalog-category-card{
+  background-color:#D3B6D1;
+  box-shadow:0 0 0 1px rgba(105,75,110,.2),0 24px 40px -24px rgba(83,52,91,.6);
+}
+main.catalog-page .catalog-category-card .catalog-category-card-placeholder{
+  background:linear-gradient(135deg,#E7D3E5 0%,#D3B6D1 100%);
+}
+main.catalog-page .catalog-category-card .catalog-category-card-icon{color:#6B4D70}
+main.catalog-page .catalog-category-card .catalog-category-card-overlay{
+  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.4) 55%,rgba(0,0,0,0) 100%);
+}
 @media (prefers-reduced-motion:reduce){
   .cat-float,.cat-twinkle{animation:none!important}
 }
@@ -132,48 +139,31 @@ function ArchOutline({
 }
 
 /* =========================================================
-   CATEGORY TABS
-========================================================= */
-
-const CATEGORY_TABS: {
-  label: string;
-  value: string | undefined;
-  key: string;
-}[] = [
-  { label: 'All Items', value: undefined, key: 'all' },
-  { label: 'Flooring', value: 'flooring', key: 'flooring' },
-  { label: 'Wall Coverings', value: 'wall-coverings', key: 'wall-coverings' },
-  { label: 'Ceilings', value: 'ceiling', key: 'ceiling' },
-  {
-    label: 'Window Coverings',
-    value: 'window-coverings',
-    key: 'window-coverings',
-  },
-  { label: 'Doors', value: 'doors', key: 'doors' },
-];
-
-/* =========================================================
    PAGE
 ========================================================= */
 
 export default async function CatalogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string }>;
+  searchParams: Promise<{ category?: string; path?: string }>;
 }) {
   const resolvedParams = await searchParams;
   const activeCategory = resolvedParams.category;
 
-  const filteredProducts = activeCategory
-    ? PRODUCTS.filter((p) => p.category === activeCategory)
-    : PRODUCTS;
+  // ?category=flooring&path=wooden-floor/solid-wood → the item to show
+  const pathSlugs = (resolvedParams.path ?? '').split('/').filter(Boolean);
+  const found = findNode(activeCategory, pathSlugs);
 
-  const categories = CATEGORY_TABS.map((tab) => ({
-    ...tab,
-    count: tab.value
-      ? PRODUCTS.filter((p) => p.category === tab.value).length
-      : PRODUCTS.length,
-  }));
+  const heroTitle = found ? found.node.label : 'Product Catalog';
+  const selectedProduct = found
+    ? productsFor(found.node, PRODUCTS)[0]
+    : undefined;
+  const heroDescription =
+    found?.node.note ??
+    selectedProduct?.description ??
+    (found
+      ? `Explore ${found.node.label} options in our ${found.root.label.toLowerCase()} collection, with styles and finishes for your space.`
+      : 'Discover quality, style, and innovation all in one place. Explore our wide range of products, carefully selected to meet your needs and make your everyday life easier. We focus on delivering excellent quality, great value, and a smooth shopping experience. Find your perfect choice and enjoy shopping with confidence!');
 
   return (
     <main className="catalog-page min-h-screen bg-[#FFF8FB] font-sans text-[#3B2A4F] antialiased">
@@ -220,216 +210,18 @@ export default async function CatalogPage({
           </span>
 
           <h1 className="mt-5 text-4xl font-semibold leading-[1.05] tracking-tight text-[#3B2A4F] sm:text-5xl md:text-6xl">
-            Product Catalog
+            {heroTitle}
           </h1>
 
           <div className="mt-6 h-[3px] w-16 rounded-full bg-[linear-gradient(90deg,#FFAFCC,#CDB4DB,#A2D2FF)]" />
 
           <p className="mt-5 max-w-2xl text-sm leading-7 text-[#3B2A4F] sm:text-base">
-            Explore our curated collection of premium flooring, wall
-            treatments, ceilings, window coverings, and doors — sourced from
-            manufacturers across China, Germany, Turkey, Switzerland, and
-            Korea.
+            {heroDescription}
           </p>
         </div>
       </section>
 
-      {/* =====================================================
-          FILTERS + GRID — lifts over hero
-      ===================================================== */}
-      <section className="relative -mt-14 bg-[#FFF8FB] pb-16 sm:-mt-16 sm:pb-20 md:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Category filter tabs */}
-          <div className="rounded-3xl border border-[#EBD9F1] bg-white p-4 shadow-[0_8px_24px_-16px_rgba(157,127,181,0.4)] sm:p-5">
-            <div className="flex flex-wrap gap-2">
-              {categories.map((cat) => {
-                const isActive =
-                  activeCategory === cat.value ||
-                  (!activeCategory && !cat.value);
-
-                return (
-                  <Link
-                    key={cat.key}
-                    href={
-                      cat.value
-                        ? `/catalog?category=${cat.value}`
-                        : '/catalog'
-                    }
-                    aria-current={isActive ? 'page' : undefined}
-                    className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all duration-300 ${
-                      isActive
-                        ? 'border border-transparent bg-[linear-gradient(135deg,#FFAFCC,#CDB4DB)] text-[#3B2A4F] shadow-[0_22px_46px_-18px_rgba(255,110,165,0.5)]'
-                        : 'border border-[#EBD9F1] bg-white text-[#5B4A6E] hover:-translate-y-0.5 hover:border-[#FFAFCC] hover:bg-[#FFC8DD]'
-                    }`}
-                  >
-                    {cat.label}
-                    <span
-                      className={`text-[11px] ${
-                        isActive ? 'opacity-80' : 'opacity-60'
-                      }`}
-                    >
-                      {cat.count}
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Result count */}
-          <div className="mb-6 mt-6 flex items-center justify-between gap-4">
-            <p className="text-xs text-[#75668A] sm:text-sm">
-              Showing{' '}
-              <span className="font-semibold text-[#3B2A4F]">
-                {filteredProducts.length}
-              </span>{' '}
-              product{filteredProducts.length !== 1 ? 's' : ''}
-              {activeCategory ? (
-                <>
-                  {' '}
-                  in{' '}
-                  <span className="font-semibold capitalize text-[#A63D77]">
-                    {activeCategory.replace(/-/g, ' ')}
-                  </span>
-                </>
-              ) : null}
-            </p>
-
-            <Link
-              href="/"
-              className="hidden items-center gap-1 text-xs font-semibold text-[#A63D77] transition-all hover:gap-2 hover:text-[#3B2A4F] sm:inline-flex"
-            >
-              Back to Home
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          {/* Product Grid */}
-          {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredProducts.map((product) => (
-                <article
-                  key={product.id}
-                  className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-[#EBD9F1] bg-white shadow-[0_8px_24px_-16px_rgba(157,127,181,0.4)] transition-all duration-500 hover:-translate-y-2 hover:border-[#FFAFCC] hover:shadow-[0_22px_46px_-18px_rgba(255,110,165,0.5)]"
-                >
-                  <Link
-                    href={`/catalog/${product.slug}`}
-                    className="block"
-                    aria-label={`View ${product.title}`}
-                  >
-                    {/* Image */}
-                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#F4ECF8]">
-                      {product.image ? (
-                        <Image
-                          src={product.image}
-                          alt={product.title}
-                          fill
-                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                          className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full items-center justify-center">
-                          <Layers className="h-8 w-8 text-[#9D7FB5]" />
-                        </div>
-                      )}
-
-                      {/* shine sweep */}
-                      <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
-
-                      {/* subcategory chip */}
-                      <div className="absolute left-3 top-3">
-                        <span className="inline-flex items-center rounded-full border border-[#EBD9F1] bg-white/90 px-3 py-1 text-[11px] font-semibold text-[#3B2A4F] backdrop-blur-sm">
-                          {product.subCategory}
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-
-                  {/* Content */}
-                  <div className="flex flex-1 flex-col p-5">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="text-xs font-medium capitalize text-[#A63D77]">
-                        {String(product.category).replace(/-/g, ' ')}
-                      </span>
-                    </div>
-
-                    <Link
-                      href={`/catalog/${product.slug}`}
-                      className="mt-2 block"
-                    >
-                      <h2 className="line-clamp-2 text-base font-semibold tracking-tight text-[#3B2A4F] transition-colors group-hover:text-[#A63D77] sm:text-lg">
-                        {product.title}
-                      </h2>
-                    </Link>
-
-                    <p className="mt-2 line-clamp-2 text-xs leading-5 text-[#5B4A6E] sm:text-sm">
-                      {product.description}
-                    </p>
-
-                    {/* Specs peek */}
-                    <div className="mt-4 border-t border-[#EBD9F1]">
-                      {product.specs?.material && (
-                        <div className="flex items-center justify-between gap-3 border-b border-dashed border-[#EBD9F1] py-2">
-                          <span className="text-[11px] font-medium text-[#75668A]">
-                            Material
-                          </span>
-                          <span className="max-w-[62%] text-right text-xs font-medium text-[#3B2A4F]">
-                            {product.specs.material}
-                          </span>
-                        </div>
-                      )}
-                      {product.specs?.finish && (
-                        <div className="flex items-center justify-between gap-3 py-2">
-                          <span className="text-[11px] font-medium text-[#75668A]">
-                            Finish
-                          </span>
-                          <span className="max-w-[62%] text-right text-xs font-medium text-[#3B2A4F]">
-                            {product.specs.finish}
-                          </span>
-                        </div>
-                      )}
-                    </div>
-
-                    {/* CTA row */}
-                    <div className="mt-auto pt-5">
-                      <Link
-                        href={`/catalog/${product.slug}`}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-[#CDB4DB] bg-white/85 px-4 py-2.5 text-xs font-semibold text-[#3B2A4F] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#FFAFCC] hover:bg-[#FFC8DD]"
-                      >
-                        View Details
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-          ) : (
-            /* Empty state */
-            <div className="rounded-3xl border border-[#EBD9F1] bg-white px-6 py-16 text-center shadow-[0_8px_24px_-16px_rgba(157,127,181,0.4)]">
-              <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[linear-gradient(135deg,#FFC8DD,#CDB4DB)] text-[#3B2A4F]">
-                <Sparkles className="h-5 w-5" />
-              </span>
-
-              <h2 className="mt-5 text-xl font-semibold text-[#3B2A4F]">
-                No products found in this category.
-              </h2>
-
-              <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-[#5B4A6E]">
-                Try another filter, or browse the full catalog to explore every
-                material we carry.
-              </p>
-
-              <Link
-                href="/catalog"
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full border border-white/70 bg-[linear-gradient(135deg,#FFAFCC,#FFC8DD)] px-6 py-3 text-sm font-semibold text-[#3B2A4F] shadow-[0_10px_24px_-12px_rgba(255,110,165,0.75)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-12px_rgba(255,110,165,0.85)]"
-              >
-                View All Products
-              </Link>
-            </div>
-          )}
-        </div>
-      </section>
+      <ProductCatalog found={found} />
 
       {/* =====================================================
           CLOSING CTA

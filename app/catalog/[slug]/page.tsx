@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { PRODUCTS } from '@/data/products';
 import { ChevronRight, CheckCircle2 } from 'lucide-react';
+import ProductGallery from '@/components/ProductGallery';
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -65,7 +66,10 @@ export default async function ProductPage({ params }: Props) {
   }
 
   const relatedProducts = PRODUCTS.filter(
-    (p) => p.category === product.category && p.id !== product.id
+    (p) =>
+      p.category === product.category &&
+      p.subCategory === product.subCategory &&
+      p.id !== product.id
   ).slice(0, 3);
 
   const categoryLabel = {
@@ -74,6 +78,7 @@ export default async function ProductPage({ params }: Props) {
     ceiling: 'Ceilings',
     'window-coverings': 'Window Coverings',
     doors: 'Doors',
+    'glass-paper': 'Glass Paper',
   }[product.category];
 
   return (
@@ -115,33 +120,11 @@ export default async function ProductPage({ params }: Props) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
         <div className="grid md:grid-cols-2 gap-8 lg:gap-12 mb-12">
           {/* Image Section */}
-          <div className="flex flex-col gap-4">
-            <div className="relative w-full aspect-square bg-slate-100 rounded-2xl overflow-hidden border border-slate-200">
-              <Image
-                src={product.image}
-                alt={product.title}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-                priority
-              />
-            </div>
-            {product.gallery && product.gallery.length > 1 && (
-              <div className="grid grid-cols-4 gap-2">
-                {product.gallery.map((image, index) => (
-                  <div key={image} className="relative aspect-square bg-slate-100 rounded-lg overflow-hidden border border-slate-200">
-                    <Image
-                      src={image}
-                      alt={`${product.title} view ${index + 1}`}
-                      fill
-                      sizes="(max-width: 768px) 25vw, 12vw"
-                      className="object-cover"
-                    />
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+          <ProductGallery
+            title={product.title}
+            image={product.image}
+            gallery={product.gallery}
+          />
 
           {/* Details Section */}
           <div className="flex flex-col gap-6">
@@ -173,6 +156,12 @@ export default async function ProductPage({ params }: Props) {
                       <p className="text-slate-600">{product.specs.material}</p>
                     </div>
                   )}
+                  {product.specs.dimensions && product.specs.dimensions.length > 0 && (
+                    <div>
+                      <p className="text-sm font-semibold text-slate-700 mb-1">Dimensions</p>
+                      <p className="text-slate-600">{product.specs.dimensions.join(', ')}</p>
+                    </div>
+                  )}
                   {product.specs.thickness && product.specs.thickness.length > 0 && (
                     <div>
                       <p className="text-sm font-semibold text-slate-700 mb-2">Available Thickness</p>
@@ -197,9 +186,15 @@ export default async function ProductPage({ params }: Props) {
                       </div>
                     </div>
                   )}
+                  {product.specs.finish && (
+                    <div>
+                      <p className="text-sm font-semibold text-slate-700 mb-1">Finish</p>
+                      <p className="text-slate-600">{product.specs.finish}</p>
+                    </div>
+                  )}
                   {product.specs.types && product.specs.types.length > 0 && (
                     <div>
-                      <p className="text-sm font-semibold text-slate-700 mb-2">Available Types</p>
+                      <p className="text-sm font-semibold text-slate-700 mb-2">{product.specs.typesLabel ?? 'Available Types'}</p>
                       <div className="flex flex-wrap gap-2">
                         {product.specs.types.map((t, idx) => (
                           <span key={idx} className="px-3 py-1 bg-white border border-slate-200 rounded text-sm text-slate-600">

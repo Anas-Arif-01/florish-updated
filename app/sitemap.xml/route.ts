@@ -3,7 +3,13 @@ import { PRODUCTS } from '@/data/products';
 const BASE_URL = 'https://flourishinteriors.com.pk';
 
 export async function GET() {
-  const pages = ['/', '/about', '/catalog'];
+  const pages = [
+    '/',
+    '/about',
+    '/catalog',
+    '/popular-finishes',
+    '/design-and-finishing',
+  ];
 
   const urls = [
     ...pages,
