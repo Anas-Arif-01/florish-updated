@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrated artificial turf sample</title>
+  <defs>
+    <linearGradient id="turf" x2="0" y2="1">
+      <stop stop-color="#4f8d43"/>
+      <stop offset="1" stop-color="#173f2c"/>
+    </linearGradient>
+    <pattern id="blades" width="54" height="70" patternUnits="userSpaceOnUse">
+      <path d="M8 70Q5 36 13 9M18 70Q26 39 22 17M32 70Q28 42 39 5M46 70Q51 44 47 20" fill="none" stroke="#90c96b" stroke-width="4" stroke-linecap="round"/>
+      <path d="M3 70Q16 48 10 29M27 70Q40 48 35 25M42 70Q33 49 51 34" fill="none" stroke="#b3d97d" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M0 68H54" stroke="#17472f" stroke-width="3"/>
+    </pattern>
+    <linearGradient id="shade" x2="1" y2="1">
+      <stop stop-color="#fff" stop-opacity=".14"/>
+      <stop offset=".48" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#071f17" stop-opacity=".3"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#turf)"/>
+  <rect width="1200" height="800" fill="url(#blades)"/>
+  <path d="M0 0h1200v800H0z" fill="url(#shade)"/>
+  <path d="M0 625 1200 490v310H0z" fill="#153d2a" opacity=".18"/>
+</svg>

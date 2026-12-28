@@ -10,13 +10,8 @@ import React, {
 import Link from 'next/link';
 import Image from 'next/image';
 import MaterialHero from '@/components/MaterialHero';
-import { PRODUCTS } from '@/data/products';
+import ServiceOptions from '@/components/ServiceOptions';
 import {
-  Layers,
-  Sparkles,
-  Grid,
-  Eye,
-  DoorClosed,
   ArrowUpRight,
   Star,
   ChevronLeft,
@@ -24,9 +19,7 @@ import {
   ChevronDown,
   MessageCircle,
   HelpCircle,
-  FileText,
   BadgeCheck,
-  Phone,
 } from 'lucide-react';
 
 /* =========================================================
@@ -34,7 +27,6 @@ import {
 ========================================================= */
 
 const WHATSAPP_NUMBER = '923299906666';
-const PHONE_DISPLAY = '+92 329 9906666';
 
 function whatsappLink(message: string) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -43,25 +35,6 @@ function whatsappLink(message: string) {
 function openWhatsApp(message: string) {
   window.open(whatsappLink(message), '_blank', 'noopener,noreferrer');
 }
-
-function getProductWhatsAppMessage(
-  product: (typeof PRODUCTS)[number],
-  intent: 'quote' | 'sample' | 'details'
-) {
-  if (intent === 'sample') {
-    return `Hi! I would like to request a physical sample for "${product.title}". Please share the availability and process.`;
-  }
-  if (intent === 'quote') {
-    return `Hi! I would like to request a quotation for "${product.title}". Please share pricing, availability, and installation details.`;
-  }
-  return `Hi! I am interested in "${product.title}". Please share more information about the material, finish, and available options.`;
-}
-
-/* =========================================================
-   TYPES
-========================================================= */
-
-type Product = (typeof PRODUCTS)[number];
 
 /* =========================================================
    THEME — "Pastel Dreamland"
@@ -236,11 +209,13 @@ const THEME_CSS = `
 .fl-tilt:hover{transition:transform .12s linear}
 .fl-progress{position:fixed;top:0;left:0;right:0;z-index:60;height:3px;pointer-events:none;
   transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--fl-candy),var(--fl-lavender),var(--fl-sky))}
+.fl-reveal{transition-property:opacity,transform}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion:reduce){
   .fl-root *,.fl-root *::before,.fl-root *::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .fl-blob,.fl-tilt{transform:none!important}
+  .fl-root .fl-reveal{opacity:1!important;transform:none!important;transition:none!important}
 }
 `;
 
@@ -257,18 +232,13 @@ function cv(vars: Record<string, string | number>): React.CSSProperties {
    ANIMATION HOOKS
 ========================================================= */
 
-function useInView<T extends HTMLElement>(options?: IntersectionObserverInit) {
+function useInView<T extends HTMLElement>() {
   const ref = useRef<T | null>(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInView(true);
-      return;
-    }
 
     const obs = new IntersectionObserver(
       ([entry]) => {
@@ -277,34 +247,13 @@ function useInView<T extends HTMLElement>(options?: IntersectionObserverInit) {
           obs.unobserve(entry.target);
         }
       },
-      { threshold: 0.15, rootMargin: '0px 0px -60px 0px', ...options }
+      { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
     );
     obs.observe(el);
     return () => obs.disconnect();
   }, []);
 
   return { ref, inView };
-}
-
-function useCountUp(target: number, start: boolean, duration = 1600) {
-  const [value, setValue] = useState(0);
-
-  useEffect(() => {
-    if (!start) return;
-    let raf = 0;
-    const t0 = performance.now();
-
-    const tick = (now: number) => {
-      const p = Math.min((now - t0) / duration, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      setValue(Math.round(target * eased));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [target, start, duration]);
-
-  return value;
 }
 
 /**
@@ -352,7 +301,7 @@ function Reveal({
   return (
     <div
       ref={ref}
-      className={className}
+      className={`fl-reveal ${className}`}
       style={{
         opacity: inView ? 1 : 0,
         transform: inView ? 'translateY(0)' : 'translateY(28px)',
@@ -361,45 +310,6 @@ function Reveal({
       }}
     >
       {children}
-    </div>
-  );
-}
-
-function CountBadge({
-  target,
-  suffix = '',
-}: {
-  target: number;
-  suffix?: string;
-}) {
-  const { ref, inView } = useInView<HTMLSpanElement>();
-  const count = useCountUp(target, inView, 1800);
-  return (
-    <span ref={ref} className="tabular-nums">
-      {count}
-      {suffix}
-    </span>
-  );
-}
-
-function InlineStat({
-  target,
-  suffix = '',
-  label,
-}: {
-  target: number;
-  suffix?: string;
-  label: string;
-}) {
-  const { ref, inView } = useInView<HTMLDivElement>();
-  const count = useCountUp(target, inView);
-  return (
-    <div ref={ref}>
-      <div className="fl-stat text-2xl tabular-nums sm:text-3xl md:text-4xl">
-        {count}
-        <span>{suffix}</span>
-      </div>
-      <div className="fl-muted mt-1 text-xs sm:text-sm">{label}</div>
     </div>
   );
 }
@@ -450,26 +360,6 @@ function Tilt({
   );
 }
 
-/** Card whose soft pink glow follows the cursor. */
-function Spotlight({
-  children,
-  className = '',
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--x', `${e.clientX - r.left}px`);
-    e.currentTarget.style.setProperty('--y', `${e.clientY - r.top}px`);
-  };
-  return (
-    <div onMouseMove={onMove} className={`fl-spot ${className}`}>
-      {children}
-    </div>
-  );
-}
-
 /** Hanging pendant lamp — a classic interior-design silhouette. */
 function Lamp({
   className = '',
@@ -506,52 +396,6 @@ function Lamp({
         fill={glow}
         opacity="0.28"
       />
-    </svg>
-  );
-}
-
-/** Paint roller with a soft stroke — a design/craft motif. */
-function PaintRoller({
-  className = '',
-  style,
-  roller = '#A2D2FF',
-  handle = '#9D7FB5',
-  stroke = '#FFC8DD',
-}: {
-  className?: string;
-  style?: React.CSSProperties;
-  roller?: string;
-  handle?: string;
-  stroke?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 120 100"
-      className={className}
-      style={style}
-      aria-hidden="true"
-    >
-      {/* painted stroke underneath */}
-      <path
-        d="M6 84 Q30 74 60 82 T114 76"
-        stroke={stroke}
-        strokeWidth="7"
-        strokeLinecap="round"
-        fill="none"
-        opacity="0.85"
-      />
-      {/* roller body */}
-      <rect x="22" y="20" width="58" height="20" rx="10" fill={roller} />
-      {/* roller bracket */}
-      <path
-        d="M80 30 H92 V46"
-        stroke={handle}
-        strokeWidth="3"
-        fill="none"
-        strokeLinecap="round"
-      />
-      {/* handle */}
-      <rect x="86" y="46" width="12" height="30" rx="6" fill={handle} />
     </svg>
   );
 }
@@ -595,98 +439,6 @@ function SwatchFan({
   );
 }
 
-/** Minimal arched doorway outline — echoes the fl-arch card shapes. */
-function ArchOutline({
-  className = '',
-  style,
-  stroke = '#9D7FB5',
-  fill = 'transparent',
-}: {
-  className?: string;
-  style?: React.CSSProperties;
-  stroke?: string;
-  fill?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 100 140"
-      className={className}
-      style={style}
-      aria-hidden="true"
-    >
-      <path
-        d="M14 138 V56 A36 36 0 0 1 86 56 V138"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="3"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function Sparkle({
-  className = '',
-  style,
-  color = '#FFAFCC',
-}: {
-  className?: string;
-  style?: React.CSSProperties;
-  color?: string;
-}) {
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      className={className}
-      style={style}
-      aria-hidden="true"
-    >
-      <path
-        d="M50 0C54 30 70 46 100 50C70 54 54 70 50 100C46 70 30 54 0 50C30 46 46 30 50 0Z"
-        fill={color}
-      />
-    </svg>
-  );
-}
-
-/** Slow-floating interior motifs + twinkling sparkles. Used once, on purpose. */
-function FloatingDecor() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden"
-    >
-      <Lamp
-        className="fl-float absolute left-[3%] top-[8%] h-20 w-14 opacity-80 sm:h-24 sm:w-16"
-        shade="#FFAFCC"
-        glow="#FFC8DD"
-      />
-      <PaintRoller
-        className="fl-float absolute right-[6%] top-[20%] h-14 w-16 opacity-75 sm:h-16 sm:w-20"
-        style={{ animationDelay: '-3s' }}
-      />
-      <SwatchFan
-        className="fl-float absolute bottom-[7%] left-[46%] hidden h-12 w-12 opacity-70 md:block"
-        style={{ animationDelay: '-6s' }}
-      />
-      <ArchOutline
-        className="fl-float absolute bottom-[18%] right-[8%] hidden h-20 w-14 opacity-50 lg:block"
-        stroke="#CDB4DB"
-        style={{ animationDelay: '-4.5s' }}
-      />
-      <Sparkle
-        className="fl-twinkle absolute right-[15%] top-[7%] h-5 w-5"
-        color="#A2D2FF"
-      />
-      <Sparkle
-        className="fl-twinkle absolute bottom-[15%] left-[10%] h-4 w-4"
-        color="#FFAFCC"
-        style={{ animationDelay: '-1.4s' }}
-      />
-    </div>
-  );
-}
-
 /** Soft scalloped edge. `fill` must equal the neighbouring section's background. */
 function WaveDivider({
   fill,
@@ -712,88 +464,27 @@ function WaveDivider({
   );
 }
 
-/* =========================================================
-   STATS
-========================================================= */
-
-const STATS = [
-  { value: '33+', label: 'Years of Artistry' },
-  { value: '500+', label: 'Homes Styled' },
-  { value: '30+', label: 'Product Types' },
-  { value: '100%', label: 'Custom Fit' },
-];
-
-/* =========================================================
-   CATEGORIES
-========================================================= */
-
-const CATEGORIES = [
+const PROJECT_SHOWCASES = [
   {
-    title: 'Flooring',
-    slug: 'flooring',
-    desc: 'Solid Wood, German HDF Laminate, SPC Rigid Core, Vinyl & Specialty Flooring',
-    icon: Layers,
-    count: '10+ Types',
-    featured: true,
-  },
-  {
-    title: 'Wall Coverings',
+    title: 'Textured Feature Wall',
+    category: 'Wall Coverings',
     slug: 'wall-coverings',
-    desc: 'Imported Wallpapers, Custom Murals, Decorative 3D Panels & Architectural Wall Treatments',
-    icon: Sparkles,
-    count: '5+ Categories',
-    featured: true,
+    image: '/images/products/wall-coverings/wall-covering-1.jpeg',
+    imageAlt: 'Textured dark feature wall panels installed in a room',
   },
   {
-    title: 'Ceilings',
-    slug: 'ceiling',
-    desc: 'False Ceiling Systems, Gypsum Boards, Acoustic Tiles & POP Finishes',
-    icon: Grid,
-    count: '4+ Styles',
-    featured: false,
-  },
-  {
-    title: 'Window Coverings',
+    title: 'Tailored Window Styling',
+    category: 'Window Coverings',
     slug: 'window-coverings',
-    desc: 'Motorized Roller Blinds, Wooden Blinds, Zebra Blinds, Custom Curtains & Drapes',
-    icon: Eye,
-    count: '9+ Types',
-    featured: false,
+    image: '/images/products/window-coverings/curtains-1.jpeg',
+    imageAlt: 'Custom curtains and drapery installed in a dining space',
   },
   {
-    title: 'Doors',
-    slug: 'doors',
-    desc: 'PVC Folding Doors, Solid Wooden Doors, Aluminium Sliding Doors & Premium Hardware',
-    icon: DoorClosed,
-    count: '3+ Materials',
-    featured: false,
-  },
-];
-
-/* =========================================================
-   WHY FLOURISH + HOW WE WORK
-========================================================= */
-
-const WHY = [
-  {
-    icon: Sparkles,
-    t: 'Premium Materials',
-    d: 'Carefully selected materials sourced from established international manufacturers.',
-  },
-  {
-    icon: Eye,
-    t: 'Material Expertise',
-    d: 'Guidance across flooring, walls, ceilings, windows, doors, and interior finishes.',
-  },
-  {
-    icon: Layers,
-    t: 'Professional Installation',
-    d: 'Supply and installation handled together for a smoother project experience.',
-  },
-  {
-    icon: BadgeCheck,
-    t: 'After-Sales Support',
-    d: 'Warranty coverage and dedicated support after installation.',
+    title: 'A Thoughtful Living Space',
+    category: 'Window Coverings',
+    slug: 'window-coverings',
+    image: '/images/products/window-coverings/door-1.jpeg',
+    imageAlt: 'A finished living room with dark window blinds',
   },
 ];
 
@@ -833,7 +524,7 @@ const FAQS = [
   {
     question: 'Do you handle installation, or just supply the material?',
     answer:
-      'We handle both. Our installation teams fit the materials we supply, with warranty and after-sales support available for completed projects.',
+      'We handle both. Our installation teams fit the materials we supply, and our team will explain the installation plan before you confirm.',
   },
   {
     question: 'Where do your materials come from?',
@@ -909,496 +600,6 @@ const TESTIMONIALS = [
 /* =========================================================
    HELPERS
 ========================================================= */
-
-function getCategoryImage(slug: string) {
-  return PRODUCTS.find((product) => product.category === slug)?.image;
-}
-
-/* =========================================================
-   SPEC ROW
-========================================================= */
-
-function SpecRow({ label, value }: { label: string; value?: string }) {
-  if (!value) return null;
-
-  return (
-    <div className="fl-specrow flex items-center justify-between gap-4 py-2">
-      <span className="fl-muted text-[11px] font-medium">{label}</span>
-      <span className="fl-ink max-w-[60%] text-right text-xs font-medium">
-        {value}
-      </span>
-    </div>
-  );
-}
-
-/* =========================================================
-   PRODUCT CARD
-========================================================= */
-
-function ProductCard({ product }: { product: Product }) {
-  const price = (product as any).price ?? 'Request Quote';
-
-  return (
-    <article className="fl-card fl-card-hover group relative flex h-full w-[260px] flex-shrink-0 flex-col overflow-hidden rounded-[1.75rem] sm:w-[280px] lg:w-[320px]">
-      <div className="fl-bg-lav relative aspect-[4/3] w-full overflow-hidden">
-        <Image
-          src={product.image}
-          alt={product.title}
-          fill
-          sizes="(max-width: 640px) 260px, 320px"
-          className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
-        />
-
-        <div className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
-
-        <div className="absolute left-3 top-3">
-          <span className="fl-chip">{product.subCategory}</span>
-        </div>
-
-        <button
-          type="button"
-          onClick={() =>
-            openWhatsApp(getProductWhatsAppMessage(product, 'details'))
-          }
-          aria-label={`Ask about ${product.title} on WhatsApp`}
-          className="fl-iconbtn absolute right-3 top-3"
-        >
-          <MessageCircle className="h-4 w-4" />
-        </button>
-      </div>
-
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="fl-ink text-base font-bold sm:text-lg">{price}</span>
-          <span className="fl-rose text-xs font-medium capitalize">
-            {String(product.category).replace(/-/g, ' ')}
-          </span>
-        </div>
-
-        <Link href={`/catalog/${product.slug}`} className="mt-2 block">
-          <h3 className="fl-title fl-ink line-clamp-2 text-base font-semibold tracking-tight">
-            {product.title}
-          </h3>
-        </Link>
-
-        <p className="fl-body mt-2 line-clamp-2 text-xs leading-5">
-          {product.description}
-        </p>
-
-        <div className="fl-specs mt-4">
-          <SpecRow label="Material" value={product.specs?.material} />
-          <SpecRow label="Finish" value={product.specs?.finish} />
-          <SpecRow label="Origin" value={product.specs?.origin} />
-          <SpecRow label="Style" value={product.specs?.style} />
-          <SpecRow label="Color" value={product.specs?.color} />
-        </div>
-
-        <div className="mt-auto pt-4">
-          <div className="grid grid-cols-2 gap-2">
-            <Link
-              href={`/catalog/${product.slug}`}
-              className="fl-btn fl-btn-outline fl-btn-sm"
-            >
-              View Details
-            </Link>
-
-            <button
-              type="button"
-              onClick={() =>
-                openWhatsApp(getProductWhatsAppMessage(product, 'quote'))
-              }
-              className="fl-btn fl-btn-primary fl-btn-sm"
-            >
-              <FileText className="h-3.5 w-3.5" />
-              Quote
-            </button>
-          </div>
-
-          <button
-            type="button"
-            onClick={() =>
-              openWhatsApp(getProductWhatsAppMessage(product, 'sample'))
-            }
-            className="fl-link mt-3 w-full justify-center text-[11px]"
-          >
-            Request a Sample
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </button>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/* =========================================================
-   PRODUCT CAROUSEL (drag + snap + arrows)
-========================================================= */
-
-function ProductCarousel({ products }: { products: Product[] }) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [canLeft, setCanLeft] = useState(false);
-  const [canRight, setCanRight] = useState(true);
-
-  const updateArrows = useCallback(() => {
-    const el = scrollRef.current;
-    if (!el) return;
-    setCanLeft(el.scrollLeft > 8);
-    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
-  }, []);
-
-  useEffect(() => {
-    updateArrows();
-    const el = scrollRef.current;
-    if (!el) return;
-    el.addEventListener('scroll', updateArrows, { passive: true });
-    window.addEventListener('resize', updateArrows);
-    return () => {
-      el.removeEventListener('scroll', updateArrows);
-      window.removeEventListener('resize', updateArrows);
-    };
-  }, [updateArrows, products]);
-
-  const scroll = (dir: 'left' | 'right') => {
-    const el = scrollRef.current;
-    if (!el) return;
-    const amount = el.clientWidth * 0.85;
-    el.scrollBy({ left: dir === 'left' ? -amount : amount, behavior: 'smooth' });
-  };
-
-  const isDown = useRef(false);
-  const startX = useRef(0);
-  const startScroll = useRef(0);
-
-  const onMouseDown = (e: React.MouseEvent) => {
-    isDown.current = true;
-    startX.current = e.pageX;
-    startScroll.current = scrollRef.current?.scrollLeft ?? 0;
-    scrollRef.current?.classList.add('cursor-grabbing');
-  };
-
-  const onMouseMove = (e: React.MouseEvent) => {
-    if (!isDown.current || !scrollRef.current) return;
-    e.preventDefault();
-    const walk = e.pageX - startX.current;
-    scrollRef.current.scrollLeft = startScroll.current - walk;
-  };
-
-  const onMouseUp = () => {
-    isDown.current = false;
-    scrollRef.current?.classList.remove('cursor-grabbing');
-  };
-
-  return (
-    <div className="relative">
-      <div className="absolute -top-14 right-0 hidden items-center gap-2 sm:flex">
-        <button
-          type="button"
-          onClick={() => scroll('left')}
-          disabled={!canLeft}
-          aria-label="Scroll left"
-          className="fl-arrow"
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => scroll('right')}
-          disabled={!canRight}
-          aria-label="Scroll right"
-          className="fl-arrow"
-        >
-          <ChevronRight className="h-4 w-4" />
-        </button>
-      </div>
-
-      <div
-        ref={scrollRef}
-        onMouseDown={onMouseDown}
-        onMouseMove={onMouseMove}
-        onMouseUp={onMouseUp}
-        onMouseLeave={onMouseUp}
-        className="scrollbar-hide -mt-3 flex cursor-grab select-none gap-3 overflow-x-auto pb-6 pt-3 sm:gap-4"
-        style={{
-          scrollSnapType: 'x mandatory',
-          scrollbarWidth: 'none',
-          msOverflowStyle: 'none',
-        }}
-      >
-        {products.map((p) => (
-          <div
-            key={p.id}
-            style={{ scrollSnapAlign: 'start' }}
-            className="animate-carousel-in"
-          >
-            <ProductCard product={p} />
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-2 flex items-center justify-center gap-2 sm:hidden">
-        <button
-          type="button"
-          onClick={() => scroll('left')}
-          disabled={!canLeft}
-          aria-label="Scroll left"
-          className="fl-arrow"
-        >
-          <ChevronLeft className="h-4 w-4" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => scroll('right')}
-          disabled={!canRight}
-          aria-label="Scroll right"
-          className="fl-arrow"
-        >
-          <ChevronRight className="h-4 w-4" />
-        </button>
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================
-   SPECIALTIES — LIGHT
-   Arched image frame, plank-floor texture, pointer-reactive glow
-========================================================= */
-
-function SpecialtiesSection() {
-  const { ref, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>();
-
-  return (
-    <section
-      ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      className="fl-bg-soft fl-tex fl-tex-plank relative overflow-hidden py-16 sm:py-20 md:py-24"
-    >
-      <div
-        aria-hidden="true"
-        className="fl-blob fl-blob-pink -left-32 -top-24 h-[26rem] w-[26rem]"
-        style={cv({ '--d': '34px' })}
-      />
-      <div
-        aria-hidden="true"
-        className="fl-blob fl-blob-blue -bottom-32 -right-24 h-[28rem] w-[28rem]"
-        style={cv({ '--d': '-28px' })}
-      />
-      <FloatingDecor />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
-              <div
-                aria-hidden="true"
-                className="fl-frame absolute inset-0 fl-arch-45 -translate-x-4 translate-y-4 sm:-translate-x-5 sm:translate-y-5"
-              />
-              <div className="fl-bg-lav relative aspect-[4/5] w-full overflow-hidden fl-arch-45 shadow-[0_30px_60px_-30px_rgba(157,127,181,0.75)]">
-                <Image
-                  src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=1200&q=85&auto=format&fit=crop"
-                  alt="Elegant interior with warm wooden flooring and modern furnishings"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                  priority
-                />
-              </div>
-
-              <div className="fl-badge absolute -bottom-6 right-2 flex h-28 w-36 flex-col items-center justify-center rounded-[1.75rem] px-3 text-center sm:-right-6 sm:h-32 sm:w-40 md:h-36 md:w-44">
-                <div className="text-2xl font-bold sm:text-3xl md:text-4xl">
-                  <CountBadge target={33} suffix="+" />
-                </div>
-                <div className="mt-1 text-[11px] font-semibold sm:text-xs">
-                  Years of Artistry
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={150}>
-            <div>
-              <span className="fl-eyebrow">Our Specialties</span>
-
-              <h2 className="fl-ink mt-5 text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl">
-                Transforming Houses
-                <br />
-                into <em className="fl-accent">Homes.</em>
-              </h2>
-
-              <div className="fl-rule mt-6" />
-
-              <p className="fl-body mt-6 max-w-xl text-sm leading-7 sm:text-base">
-                At Flourish Interiors, we believe a home is more than walls and
-                floors — it is the canvas of a life well lived. Every material we
-                source, every panel we install, every finish we recommend, is a
-                quiet promise of comfort, durability and timeless taste.
-              </p>
-
-              <p className="fl-body mt-4 max-w-xl text-sm leading-7 sm:text-base">
-                From sourcing the finest imported materials to the final brush
-                of finish, our team treats your space with the reverence it
-                deserves. Serving Pakistan with premium interior solutions.
-              </p>
-
-              <div
-                className="mt-10 grid grid-cols-3 gap-4 border-t pt-6 sm:gap-6"
-                style={{ borderColor: 'var(--fl-border)' }}
-              >
-                <InlineStat target={500} suffix="+" label="Homes Styled" />
-                <InlineStat target={200} suffix="+" label="Designs" />
-                <InlineStat target={100} suffix="%" label="Custom Fit" />
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* =========================================================
-   VERTICAL IMAGE MARQUEE
-========================================================= */
-
-function VerticalImageMarquee({ images }: { images: string[] }) {
-  const half = Math.ceil(images.length / 2);
-  const colA = images.slice(0, half);
-  const colB = images.slice(half);
-
-  return (
-    <div className="fl-fade-y relative grid h-[420px] grid-cols-2 gap-3 overflow-hidden sm:h-[480px] sm:gap-4 md:h-[560px] lg:h-[620px]">
-      <div className="marquee-col marquee-up flex flex-col gap-3 sm:gap-4">
-        {[...colA, ...colA].map((src, i) => (
-          <div
-            key={`a-${i}`}
-            className="relative h-36 w-full flex-shrink-0 overflow-hidden rounded-3xl border border-white/10 bg-white/5 sm:h-44 md:h-52"
-          >
-            <Image
-              src={src}
-              alt=""
-              fill
-              sizes="(max-width: 768px) 40vw, 25vw"
-              className="object-cover"
-            />
-          </div>
-        ))}
-      </div>
-
-      <div className="marquee-col marquee-down flex flex-col gap-3 sm:gap-4">
-        {[...colB, ...colB].map((src, i) => (
-          <div
-            key={`b-${i}`}
-            className="relative h-36 w-full flex-shrink-0 overflow-hidden rounded-3xl border border-white/10 bg-white/5 sm:h-44 md:h-52"
-          >
-            <Image
-              src={src}
-              alt=""
-              fill
-              sizes="(max-width: 768px) 40vw, 25vw"
-              className="object-cover"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* =========================================================
-   SPECIALTIES — DEEP PLUM (marquee + CTAs)
-   The one dark moment on the page. Swap `fl-bg-plum` for
-   `fl-bg-lav` (and the text classes) for a fully pastel look.
-========================================================= */
-
-function SpecialtiesDarkSection() {
-  const collageImages = useMemo(
-    () => PRODUCTS.slice(0, 12).map((p) => p.image).filter(Boolean),
-    []
-  );
-  const { ref, onMouseMove, onMouseLeave } = useMouseParallax<HTMLElement>();
-
-  return (
-    <section
-      ref={ref}
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-      className="fl-bg-plum fl-tex fl-tex-plank-light relative overflow-hidden pb-20 pt-24 text-white sm:pb-24 sm:pt-28 md:pb-28 md:pt-32"
-    >
-      <WaveDivider fill="var(--fl-white)" position="top" />
-      <WaveDivider fill="var(--fl-bg)" position="bottom" />
-
-      <div
-        aria-hidden="true"
-        className="fl-blob fl-blob-pink -right-24 top-1/3 h-[24rem] w-[24rem] opacity-60"
-        style={cv({ '--d': '30px' })}
-      />
-      <div
-        aria-hidden="true"
-        className="fl-blob fl-blob-lav -left-28 bottom-10 h-[22rem] w-[22rem] opacity-50"
-        style={cv({ '--d': '-26px' })}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <div className="max-w-xl">
-              <span className="fl-eyebrow fl-eyebrow-dark">Our Specialties</span>
-
-              <h2 className="mt-5 text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
-                Transforming Houses
-                <br />
-                into <em className="fl-accent-light">Homes.</em>
-              </h2>
-
-              <p className="fl-on-plum mt-6 text-sm leading-7 sm:text-base">
-                At Flourish Interiors, we believe a home is more than walls and
-                floors — it is the canvas of a life well lived. Every material
-                we source, every panel we install, every finish we recommend, is
-                a quiet promise of comfort, durability and timeless taste.
-              </p>
-
-              <p className="fl-on-plum mt-4 text-sm leading-7 sm:text-base">
-                From sourcing the finest imported materials to the final brush
-                of finish, our team treats your space with the reverence it
-                deserves. Serving Pakistan with premium interior solutions.
-              </p>
-
-              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <button
-                  type="button"
-                  onClick={() =>
-                    openWhatsApp(
-                      'Hi! I would like to chat about my interior project.'
-                    )
-                  }
-                  className="fl-btn fl-btn-primary"
-                >
-                  <MessageCircle className="h-4 w-4" />
-                  WhatsApp Chat
-                </button>
-
-                <a
-                  href={`tel:+${WHATSAPP_NUMBER}`}
-                  className="fl-btn fl-btn-ghost"
-                >
-                  <Phone className="h-4 w-4" />
-                  {PHONE_DISPLAY}
-                </a>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal delay={150}>
-            <VerticalImageMarquee images={collageImages} />
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 /* =========================================================
    FINAL CTA
@@ -1484,18 +685,10 @@ function CtaSection() {
 ========================================================= */
 
 export default function HomePage() {
-  const [activeCategory, setActiveCategory] = useState<string>('all');
   const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [testimonialsPaused, setTestimonialsPaused] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const progressRef = useRef<HTMLDivElement>(null);
-
-  const filteredProducts = useMemo(() => {
-    if (activeCategory === 'all') return PRODUCTS;
-    return PRODUCTS.filter((product) => product.category === activeCategory);
-  }, [activeCategory]);
-
-  const featuredProducts = filteredProducts.slice(0, 12);
 
   const testimonialGroups = useMemo(() => {
     const groups: (typeof TESTIMONIALS)[] = [];
@@ -1553,8 +746,6 @@ export default function HomePage() {
     };
   }, []);
 
-  const transformationProducts = PRODUCTS.slice(0, 6);
-
   return (
     <main className="fl-root min-h-screen font-sans antialiased">
       <style dangerouslySetInnerHTML={{ __html: THEME_CSS }} />
@@ -1562,325 +753,65 @@ export default function HomePage() {
 
       <MaterialHero />
 
-      {/* SPECIALTIES — LIGHT */}
-      <SpecialtiesSection />
+      <div id="services">
+        <ServiceOptions />
+      </div>
 
-      {/* CURATED COLLECTIONS — arched "doorway" cards */}
-      <section className="fl-bg-white relative py-16 sm:py-20 md:py-24">
+      {/* PROJECT SHOWCASE */}
+      <section
+        id="projects"
+        className="fl-bg-soft relative py-16 sm:py-20 md:py-24"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="mb-10 text-center sm:mb-12">
-              <span className="fl-eyebrow">Service Showcase</span>
+              <span className="fl-eyebrow">Project Showcase</span>
 
               <h2 className="fl-ink mt-4 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-                Curated Collections
+                Spaces We’ve Helped Shape
               </h2>
-            </div>
-          </Reveal>
 
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
-            {CATEGORIES.map((category, i) => {
-              const image = getCategoryImage(category.slug);
-
-              return (
-                <Reveal key={category.slug} delay={i * 80}>
-                  <Tilt>
-                    <Link
-                      href={`/catalog?category=${category.slug}`}
-                      className="group fl-bg-lav relative block aspect-[3/4] overflow-hidden fl-arch-34 shadow-[0_24px_40px_-24px_rgba(157,127,181,0.7)]"
-                    >
-                      {image && (
-                        <Image
-                          src={image}
-                          alt={category.title}
-                          fill
-                          sizes="(max-width: 768px) 50vw, 20vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                      )}
-
-                      <div className="fl-scrim absolute inset-0" />
-
-                      <div className="absolute inset-x-0 bottom-0 p-4 text-center sm:p-5">
-                        <span className="text-[11px] font-medium text-white/80">
-                          {category.count}
-                        </span>
-
-                        <h3 className="mt-1 text-base font-semibold text-white sm:text-lg">
-                          {category.title}
-                        </h3>
-
-                        <div className="fl-ink mt-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold transition-colors group-hover:bg-[#FFC8DD]">
-                          Explore
-                          <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                        </div>
-                      </div>
-                    </Link>
-                  </Tilt>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* SPECIALTIES — DEEP PLUM MARQUEE */}
-      <SpecialtiesDarkSection />
-
-      {/* PRODUCT SHOWCASE — CAROUSEL */}
-      <section className="fl-bg-soft relative py-16 sm:py-20 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-              <div>
-                <span className="fl-eyebrow">Latest</span>
-
-                <h2 className="fl-ink mt-4 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-                  Popular Finishes
-                </h2>
-
-                <p className="fl-body mt-3 max-w-xl text-sm">
-                  Compare materials, finishes, origins, and styles before you
-                  decide.
-                </p>
-              </div>
-
-              <Link href="/catalog" className="fl-link w-fit text-sm">
-                View Full Catalog
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <div className="mb-6 flex flex-wrap gap-2 sm:mb-8">
-              {[
-                { label: 'All Products', value: 'all' },
-                { label: 'Flooring', value: 'flooring' },
-                { label: 'Wall Coverings', value: 'wall-coverings' },
-                { label: 'Ceilings', value: 'ceiling' },
-                { label: 'Window Coverings', value: 'window-coverings' },
-                { label: 'Doors', value: 'doors' },
-              ].map((tab) => (
-                <button
-                  key={tab.value}
-                  type="button"
-                  onClick={() => setActiveCategory(tab.value)}
-                  aria-pressed={activeCategory === tab.value}
-                  className={`fl-tab ${
-                    activeCategory === tab.value ? 'fl-tab-active' : ''
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
-          </Reveal>
-
-          {featuredProducts.length > 0 ? (
-            <ProductCarousel products={featuredProducts} />
-          ) : (
-            <div className="fl-card rounded-3xl py-16 text-center">
-              <p className="fl-body text-sm">
-                No products found in this category.
+              <p className="fl-body mx-auto mt-3 max-w-2xl text-sm sm:text-base">
+                Explore a few finished spaces featuring Flourish materials and
+                thoughtful interior details.
               </p>
-
-              <button
-                type="button"
-                onClick={() => setActiveCategory('all')}
-                className="fl-btn fl-btn-primary mt-4"
-              >
-                View All Products
-              </button>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* WHY FLOURISH */}
-      <section className="fl-bg-baby fl-tex fl-tex-parquet relative overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-28 md:pb-24 md:pt-32">
-        <WaveDivider fill="var(--fl-bg)" position="top" />
-
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="mb-10 max-w-2xl sm:mb-12">
-              <span className="fl-eyebrow">Why Flourish</span>
-
-              <h2 className="fl-ink mt-4 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-                More than materials.
-                <br />A complete interior finish.
-              </h2>
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {WHY.map((item, i) => {
-              const Icon = item.icon;
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+            {PROJECT_SHOWCASES.map((project, i) => (
+              <Reveal key={project.title} delay={i * 80}>
+                <Tilt>
+                  <Link
+                    href={`/catalog?category=${project.slug}`}
+                    className="group fl-bg-lav relative block aspect-[3/4] overflow-hidden fl-arch-34 shadow-[0_24px_40px_-24px_rgba(157,127,181,0.7)]"
+                  >
+                    <Image
+                      src={project.image}
+                      alt={project.imageAlt}
+                      fill
+                      sizes="(max-width: 768px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
 
-              return (
-                <Reveal key={item.t} delay={i * 120} className="h-full">
-                  <Spotlight className="fl-card h-full rounded-3xl p-6 sm:p-7">
-                    <span className="fl-icon-badge">
-                      <Icon className="h-5 w-5" />
-                    </span>
+                    <div className="fl-scrim absolute inset-0" />
 
-                    <h3 className="fl-ink mt-6 text-lg font-semibold sm:text-xl">
-                      {item.t}
-                    </h3>
+                    <div className="absolute inset-x-0 bottom-0 p-4 text-center sm:p-5">
+                      <span className="text-[11px] font-medium text-white/80">
+                        {project.category}
+                      </span>
 
-                    <p className="fl-body mt-3 text-sm leading-6">{item.d}</p>
-                  </Spotlight>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+                      <h3 className="mt-1 text-base font-semibold text-white sm:text-lg">
+                        {project.title}
+                      </h3>
 
-      {/* FOUNDER */}
-      <section className="fl-bg-white py-16 sm:py-20 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
-            <Reveal>
-              <div className="relative">
-                <div
-                  aria-hidden="true"
-                  className="fl-frame absolute inset-0 translate-x-3 translate-y-3 rounded-[2rem] sm:translate-x-4 sm:translate-y-4"
-                />
-                <div className="fl-bg-lav relative aspect-[4/3] w-full overflow-hidden rounded-[2rem]">
-                  <Image
-                    src="/images/ceo-photo.svg"
-                    alt="Omar Zulfiqar, Founder & Creative Director"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </Reveal>
-
-            <Reveal delay={150}>
-              <div className="max-w-xl">
-                <span className="fl-eyebrow">Leadership</span>
-
-                <h2 className="fl-ink mt-5 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-                  A different perspective on interior materials.
-                </h2>
-
-                <div className="fl-body mt-7 space-y-5 text-sm leading-7 sm:text-base">
-                  <p>
-                    For me, interior design has never been just about filling a
-                    space. It is about how colors, textures, and light transform
-                    the way we experience a place.
-                  </p>
-
-                  <p>
-                    We founded Flourish Interiors to challenge the standard
-                    approach to interior finishes. Every material and palette in
-                    our collection is selected to encourage curiosity and make
-                    more considered design choices possible.
-                  </p>
-
-                  <p>
-                    We do not simply supply materials. We work with our clients
-                    to understand the space, explore the right finishes, and
-                    bring the final vision together.
-                  </p>
-                </div>
-
-                <div
-                  className="mt-8 border-t pt-5"
-                  style={{ borderColor: 'var(--fl-border)' }}
-                >
-                  <div className="fl-display fl-ink text-xl font-semibold italic">
-                    Omar Zulfiqar
-                  </div>
-
-                  <div className="fl-muted mt-1 text-sm">
-                    Founder & Creative Director
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* RECENT TRANSFORMATIONS */}
-      <section className="fl-bg-soft relative py-16 sm:py-20 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <Reveal>
-            <div className="mb-10 flex flex-col justify-between gap-5 sm:mb-12 md:flex-row md:items-end">
-              <div>
-                <span className="fl-eyebrow">Inspiration</span>
-
-                <h2 className="fl-ink mt-4 text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl">
-                  Recent Transformations
-                </h2>
-
-                <p className="fl-body mt-4 max-w-2xl text-sm leading-6">
-                  Explore materials and finishes through the textures,
-                  patterns, and surfaces that define an interior.
-                </p>
-              </div>
-
-              <Link href="/catalog" className="fl-link w-fit text-sm">
-                Explore Materials
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </Reveal>
-
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
-            {transformationProducts.map((product, index) => (
-              <Reveal
-                key={product.id}
-                delay={index * 80}
-                className={index === 0 ? 'lg:col-span-2 lg:row-span-2' : ''}
-              >
-                <Link
-                  href={`/catalog/${product.slug}`}
-                  className={`group fl-bg-lav relative block h-full overflow-hidden ${
-                    index === 0 ? 'rounded-[2.25rem]' : 'rounded-3xl'
-                  } ${
-                    index === 0
-                      ? 'min-h-[320px] sm:min-h-[420px] lg:min-h-[500px]'
-                      : 'min-h-[220px] sm:min-h-[245px]'
-                  }`}
-                >
-                  <Image
-                    src={product.image}
-                    alt={product.title}
-                    fill
-                    sizes={
-                      index === 0
-                        ? '(max-width: 1024px) 100vw, 66vw'
-                        : '(max-width: 1024px) 50vw, 33vw'
-                    }
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  <div className="fl-scrim absolute inset-0" />
-
-                  <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-                    <span className="fl-chip">{product.subCategory}</span>
-
-                    <h3
-                      className={`mt-3 font-semibold text-white ${
-                        index === 0
-                          ? 'text-2xl sm:text-3xl'
-                          : 'text-lg sm:text-xl'
-                      }`}
-                    >
-                      {product.title}
-                    </h3>
-
-                    <span className="mt-3 inline-flex items-center gap-2 text-xs font-semibold text-white sm:mt-4">
-                      View Material
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
+                      <div className="fl-ink mt-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold transition-colors group-hover:bg-[#FFC8DD]">
+                        Explore
+                        <ArrowUpRight className="h-3 w-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </div>
+                    </div>
+                  </Link>
+                </Tilt>
               </Reveal>
             ))}
           </div>

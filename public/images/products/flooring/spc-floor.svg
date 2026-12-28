@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrated rigid-core SPC flooring planks</title>
+  <defs>
+    <linearGradient id="stone" x2="1" y2="1">
+      <stop stop-color="#d7d2c8"/>
+      <stop offset=".5" stop-color="#aaa69d"/>
+      <stop offset="1" stop-color="#777972"/>
+    </linearGradient>
+    <pattern id="mineral" width="170" height="130" patternUnits="userSpaceOnUse">
+      <path d="M-20 32q55-38 115 4t100 1M-10 94q54-28 100 8t110-4M36-10q-18 50 12 95t-4 60" fill="none" stroke="#f4f0e9" stroke-opacity=".38" stroke-width="5"/>
+      <circle cx="45" cy="50" r="3" fill="#555b58" opacity=".32"/>
+      <circle cx="130" cy="110" r="4" fill="#555b58" opacity=".28"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="#5b5e5a"/>
+  <g fill="url(#stone)" stroke="#646761" stroke-width="8">
+    <path d="M0 0h395v260H0zM405 0h395v260H405zM810 0h390v260H810z"/>
+    <path d="M0 270h260v260H0zM270 270h395v260H270zM675 270h525v260H675z"/>
+    <path d="M0 540h395v260H0zM405 540h395v260H405zM810 540h390v260H810z"/>
+  </g>
+  <g fill="url(#mineral)" opacity=".9">
+    <path d="M0 0h395v260H0zM405 0h395v260H405zM810 0h390v260H810z"/>
+    <path d="M0 270h260v260H0zM270 270h395v260H270zM675 270h525v260H675z"/>
+    <path d="M0 540h395v260H0zM405 540h395v260H405zM810 540h390v260H810z"/>
+  </g>
+</svg>

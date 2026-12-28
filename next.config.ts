@@ -1,5 +1,8 @@
 /** @type {import('next').NextType} */
 const nextConfig = {
+  turbopack: {
+    root: process.cwd(),
+  },
   images: {
     remotePatterns: [
       {

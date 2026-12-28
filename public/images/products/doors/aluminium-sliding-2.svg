@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrated silver aluminium sliding patio door</title>
+  <defs>
+    <linearGradient id="exterior" x2="0" y2="1"><stop stop-color="#bcd1cf"/><stop offset=".58" stop-color="#dfe4dc"/><stop offset="1" stop-color="#b3a68f"/></linearGradient>
+    <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#f5f8ee" stop-opacity=".9"/><stop offset=".55" stop-color="#91b5b2" stop-opacity=".58"/><stop offset="1" stop-color="#e7eee6" stop-opacity=".86"/></linearGradient>
+    <linearGradient id="frame" x2="1"><stop stop-color="#77817e"/><stop offset=".45" stop-color="#e1e4df"/><stop offset="1" stop-color="#919b97"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#exterior)"/>
+  <path d="M0 570q190-100 390 4t390-2 420 0v228H0z" fill="#879b78" opacity=".82"/>
+  <path d="M190 65h820v660H190z" fill="#6a716c"/>
+  <path d="M210 85h385v620H210z" fill="url(#glass)" stroke="url(#frame)" stroke-width="18"/>
+  <path d="M605 85h385v620H605z" fill="url(#glass)" stroke="url(#frame)" stroke-width="18"/>
+  <path d="M240 110h320l-210 555h-110zM635 110h320L745 665H635z" fill="#fff" opacity=".23"/>
+  <path d="M590 75v650M610 75v650" stroke="#7c8581" stroke-width="13"/>
+  <path d="M570 360h17v110h-17z" fill="#505955"/>
+  <path d="M170 725h860" stroke="#72736e" stroke-width="16"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrated warm beige PVC folding room divider</title>
+  <defs>
+    <linearGradient id="back" x2="0" y2="1"><stop stop-color="#e8e3d9"/><stop offset="1" stop-color="#c9c1b4"/></linearGradient>
+    <linearGradient id="slat" x2="1"><stop stop-color="#ded0b8"/><stop offset=".5" stop-color="#f3eadb"/><stop offset="1" stop-color="#b8a78d"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#back)"/>
+  <path d="M250 90h700v620H250z" fill="#554d42" opacity=".3"/>
+  <path d="M285 120h630v560H285z" fill="#725f4b"/>
+  <g stroke="#aa9a81" stroke-width="8">
+    <path d="M300 135 420 150v505l-120 10z" fill="url(#slat)"/>
+    <path d="M420 150 540 125v520l-120 10z" fill="#e7dcc9"/>
+    <path d="M540 125 660 155v490l-120 0z" fill="url(#slat)"/>
+    <path d="M660 155 780 130v515l-120 0z" fill="#e7dcc9"/>
+    <path d="M780 130 900 155v490l-120 0z" fill="url(#slat)"/>
+  </g>
+  <g stroke="#b6a58a" stroke-width="4" opacity=".75">
+    <path d="M310 180h90M310 230h90M310 280h90M310 330h90M310 380h90M310 430h90M310 480h90M310 530h90M310 580h90"/>
+    <path d="M550 180h90M550 230h90M550 280h90M550 330h90M550 380h90M550 430h90M550 480h90M550 530h90M550 580h90"/>
+    <path d="M790 180h90M790 230h90M790 280h90M790 330h90M790 380h90M790 430h90M790 480h90M790 530h90M790 580h90"/>
+  </g>
+  <path d="M300 705h600" stroke="#8f816e" stroke-width="12"/>
+</svg>

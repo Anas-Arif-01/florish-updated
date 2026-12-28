@@ -29,6 +29,35 @@ body {
   overscroll-behavior-y: none;
 }
 
+.service-project-preview {
+  margin-top: 1rem;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 1.25rem;
+  padding: 1rem;
+  background:
+    radial-gradient(80% 75% at 100% 0%, rgba(255, 175, 204, 0.3), transparent 70%),
+    radial-gradient(75% 75% at 0% 100%, rgba(162, 210, 255, 0.2), transparent 70%),
+    linear-gradient(135deg, #2E1F42 0%, #50345F 55%, #7C3A6C 100%);
+  box-shadow: 0 18px 38px -20px rgba(46, 31, 66, 0.75);
+}
+
+.service-project-reveal {
+  animation: service-project-reveal 220ms ease-out both;
+}
+
+@keyframes service-project-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* =========================================================
    ANIMATION KEYFRAMES
 ========================================================= */
@@ -124,6 +153,12 @@ a:focus-visible,
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  .service-project-preview,
+  .service-project-reveal {
+    transition: none;
+    animation: none;
+  }
+
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;

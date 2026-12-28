@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustrated walnut wooden interior door</title>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#ede7df"/><stop offset="1" stop-color="#cfc5b9"/></linearGradient>
+    <linearGradient id="wood" x2="1"><stop stop-color="#482b20"/><stop offset=".25" stop-color="#80513a"/><stop offset=".55" stop-color="#603923"/><stop offset=".78" stop-color="#966849"/><stop offset="1" stop-color="#4c2b1d"/></linearGradient>
+    <pattern id="grain" width="90" height="720" patternUnits="userSpaceOnUse">
+      <path d="M20 0q22 130 2 260t16 230q18 110-2 230M58 0q-15 110 8 250t-4 240q-10 120 12 230" fill="none" stroke="#d7a47a" stroke-opacity=".26" stroke-width="5"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#wall)"/>
+  <path d="M315 55h570v690H315z" fill="#51443a"/>
+  <path d="M345 80h510v650H345z" fill="url(#wood)" stroke="#3b261d" stroke-width="12"/>
+  <path d="M375 110h450v590H375z" fill="url(#grain)" opacity=".7"/>
+  <g fill="none" stroke="#bc8a62" stroke-width="9">
+    <path d="M395 135h410v245H395zM395 410h410v260H395z"/>
+    <path d="M410 150h380v215H410zM410 425h380v230H410z" stroke="#42281d" stroke-width="5"/>
+  </g>
+  <circle cx="780" cy="410" r="13" fill="#d5b17a"/>
+  <path d="M780 410v65" stroke="#d5b17a" stroke-width="10" stroke-linecap="round"/>
+</svg>
